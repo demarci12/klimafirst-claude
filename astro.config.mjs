@@ -22,7 +22,7 @@ export default defineConfig({
           return { ...item, priority: 0.9, changefreq: 'weekly' };
         }
         // District pages
-        if (item.url.includes('/budapest/')) {
+        if (/\/(budapest|pest-megye|fejer-megye|teruletek)/.test(item.url)) {
           return { ...item, priority: 0.8, changefreq: 'monthly' };
         }
         // Blog posts

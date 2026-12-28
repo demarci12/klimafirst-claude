@@ -1,0 +1,1512 @@
+{
+ "towns": [
+  {
+   "slug": "abony",
+   "name": "Abony",
+   "loc": "Abonyban",
+   "adj": "abonyi",
+   "county": "Pest",
+   "district": "Ceglédi",
+   "zip": "2740",
+   "lat": 47.1892,
+   "lng": 20.0053,
+   "topics": [
+    "csaladi",
+    "por"
+   ],
+   "parts": [],
+   "text": "Abony a megye délkeleti szélén, Cegléd és Szolnok között fekszik, Budapesttől nagyjából 85 kilométerre. Ekkora távolságnál sokat számít az előkészítés: fotók és méretek alapján már telefonon átbeszéljük a gép helyét és a csövezés útját, hogy a szerelés egy kiszállással meglegyen.",
+   "near": [
+    "cegled",
+    "tapioszele",
+    "nagykoros",
+    "albertirsa",
+    "nagykata"
+   ]
+  },
+  {
+   "slug": "albertirsa",
+   "name": "Albertirsa",
+   "loc": "Albertirsán",
+   "adj": "albertirsai",
+   "county": "Pest",
+   "district": "Ceglédi",
+   "zip": "2730",
+   "lat": 47.24,
+   "lng": 19.6067,
+   "topics": [
+    "csaladi",
+    "futes"
+   ],
+   "parts": [],
+   "text": "Albertirsa a homokhátság és a Monor–Irsai-dombság találkozásánál, a 4-es főút mentén terül el. A családi házaknál általában szabadon megválasztható a kültéri egység helye, ezért érdemes az árnyékosabb, a hálószobáktól távolabbi falat keresni, akkor is, ha emiatt kicsit hosszabb lesz a csőpár.",
+   "near": [
+    "pilis",
+    "cegled",
+    "ujhartyan",
+    "monor",
+    "orkeny"
+   ]
+  },
+  {
+   "slug": "aszod",
+   "name": "Aszód",
+   "loc": "Aszódon",
+   "adj": "aszódi",
+   "county": "Pest",
+   "district": "Aszódi",
+   "zip": "2170",
+   "lat": 47.6514,
+   "lng": 19.4894,
+   "topics": [
+    "memlek",
+    "futes"
+   ],
+   "parts": [],
+   "text": "Aszód a Galga völgyében, Gödöllő és Hatvan között fekszik, a határában 120 és 250 méter közötti magasságkülönbséggel. A völgyben télen könnyebben megül a hideg, párás levegő, ezért fűtésre is használt klímánál a leolvasztásra és a kültéri egység alatti vízelvezetésre külön figyelni kell.",
+   "near": [
+    "tura",
+    "godollo",
+    "isaszeg",
+    "veresegyhaz",
+    "orbottyan"
+   ]
+  },
+  {
+   "slug": "biatorbagy",
+   "name": "Biatorbágy",
+   "loc": "Biatorbágyon",
+   "adj": "biatorbágyi",
+   "county": "Pest",
+   "district": "Budakeszi",
+   "zip": "2051",
+   "lat": 47.4742,
+   "lng": 18.8236,
+   "topics": [
+    "uj",
+    "ceg"
+   ],
+   "parts": [
+    "Bia",
+    "Torbágy",
+    "Füzes",
+    "Iharos",
+    "Szarvasugrás"
+   ],
+   "text": "Biatorbágy a Zsámbéki-medence legnépesebb települése, keleti, ipari negyede pedig már a Budaörsi-medencébe nyúlik. Emiatt egészen eltérő igényekkel találkozni: a lakóövezetben csendes hálószobai gép kell, a telephelyeken és irodákban egész napos, egyenletes hűtés.",
+   "near": [
+    "torokbalint",
+    "budakeszi",
+    "budaors",
+    "zsambek",
+    "diosd"
+   ]
+  },
+  {
+   "slug": "budakalasz",
+   "name": "Budakalász",
+   "loc": "Budakalászon",
+   "adj": "budakalászi",
+   "county": "Pest",
+   "district": "Szentendrei",
+   "zip": "2011",
+   "lat": 47.6215,
+   "lng": 19.046,
+   "topics": [
+    "csaladi",
+    "nyaralo"
+   ],
+   "parts": [],
+   "text": "Budakalász közvetlenül Budapest mellett, a Szentendrei-Duna partján fekszik. A vízhez közeli telkeken párásabb a levegő, a dombosabb részeken szintkülönbségek vannak. Mindkettő befolyásolja, hova kerüljön a kültéri egység, és merre folyjon el a kondenzvíz.",
+   "near": [
+    "pomaz",
+    "szentendre",
+    "dunakeszi",
+    "pilisvorosvar",
+    "god"
+   ]
+  },
+  {
+   "slug": "budakeszi",
+   "name": "Budakeszi",
+   "loc": "Budakeszin",
+   "adj": "budakeszi",
+   "county": "Pest",
+   "district": "Budakeszi",
+   "zip": "2092",
+   "lat": 47.5111,
+   "lng": 18.93,
+   "topics": [
+    "erdo",
+    "futes"
+   ],
+   "parts": [],
+   "text": "Budakeszit három oldalról hegyek veszik körül, köztük a János-hegy és a Nagy-Hárs-hegy. Az erdő közelében a kültéri egység hőcserélőjét hamarabb eltömi a lomb és a virágpor, az árnyékos fekvés viszont nyáron segít. Itt a jól hozzáférhető, tisztítható elhelyezés többet ér, mint a teljesen eldugott.",
+   "near": [
+    "budaors",
+    "torokbalint",
+    "biatorbagy",
+    "diosd",
+    "pilisvorosvar"
+   ]
+  },
+  {
+   "slug": "budaors",
+   "name": "Budaörs",
+   "loc": "Budaörsön",
+   "adj": "budaörsi",
+   "county": "Pest",
+   "district": "Budakeszi",
+   "zip": "2040",
+   "lat": 47.4606,
+   "lng": 18.9578,
+   "topics": [
+    "ceg",
+    "tarsashaz"
+   ],
+   "parts": [],
+   "text": "Budaörs az M1-es és M7-es autópálya közös szakasza mellett, a Budaörsi-medencében terül el, ezért is hívják Budapest nyugati kapujának. A sok iroda, üzlet és raktár mellett társasházi lakások és hegyoldali családi házak is vannak, így itt a lakossági és az üzleti klíma egyaránt gyakori kérdés.",
+   "near": [
+    "torokbalint",
+    "budakeszi",
+    "diosd",
+    "erd",
+    "biatorbagy"
+   ]
+  },
+  {
+   "slug": "cegled",
+   "name": "Cegléd",
+   "loc": "Cegléden",
+   "adj": "ceglédi",
+   "county": "Pest",
+   "district": "Ceglédi",
+   "zip": "2700",
+   "lat": 47.1716,
+   "lng": 19.7978,
+   "topics": [
+    "tarsashaz",
+    "csaladi"
+   ],
+   "parts": [
+    "Belváros",
+    "Északi lakótelep",
+    "Keleti kertváros",
+    "Déli kertváros",
+    "Öregszőlő",
+    "Budai út"
+   ],
+   "text": "Cegléd egyszerre alföldi nagyváros és kertes település: a Széchenyi és a Vásárhelyi Pál lakótelep lakásaiban más a feladat, mint az Öregszőlő vagy a Keleti kertváros házaiban. A lakótelepen a homlokzat és a társasházi hozzájárulás, a kertvárosban a helyiségek elosztása dönti el, milyen rendszer éri meg.",
+   "near": [
+    "nagykoros",
+    "abony",
+    "albertirsa",
+    "tapioszele",
+    "pilis"
+   ]
+  },
+  {
+   "slug": "dabas",
+   "name": "Dabas",
+   "loc": "Dabason",
+   "adj": "dabasi",
+   "county": "Pest",
+   "district": "Dabasi",
+   "zip": "2370",
+   "lat": 47.1833,
+   "lng": 19.3167,
+   "topics": [
+    "csaladi",
+    "por"
+   ],
+   "parts": [
+    "Gyón",
+    "Alsódabas",
+    "Felsődabas",
+    "Sári",
+    "Dabasi Szőlők",
+    "Sáribesnyő"
+   ],
+   "text": "Dabas négy egykori faluból, Gyónból, Alsó- és Felsődabasból, valamint Sáriból nőtt össze, és mintegy 15 kilométer hosszan húzódik az 5-ös főút mentén. Időpont-egyeztetéskor ezért a városrészt is kérjük, hogy pontosabban tervezhessük az érkezést.",
+   "near": [
+    "ujhartyan",
+    "orkeny",
+    "ocsa",
+    "pilis",
+    "monor"
+   ]
+  },
+  {
+   "slug": "diosd",
+   "name": "Diósd",
+   "loc": "Diósdon",
+   "adj": "diósdi",
+   "county": "Pest",
+   "district": "Érdi",
+   "zip": "2049",
+   "lat": 47.4042,
+   "lng": 18.9458,
+   "topics": [
+    "csaladi",
+    "tetoter"
+   ],
+   "parts": [],
+   "text": "Diósd a Tétényi-fennsík déli lejtőin épült, Érddel teljesen egybenőtt. A déli fekvésű, lejtős telkeken álló házakat egész nap éri a nap, a felső szint ilyenkor jóval melegebb lehet a földszintnél. A méretezést ezért szintenként érdemes elvégezni, nem az alapterület egyszerű összeadásával.",
+   "near": [
+    "erd",
+    "torokbalint",
+    "halasztelek",
+    "budaors",
+    "tokol"
+   ]
+  },
+  {
+   "slug": "dunaharaszti",
+   "name": "Dunaharaszti",
+   "loc": "Dunaharasztiban",
+   "adj": "dunaharaszti",
+   "county": "Pest",
+   "district": "Szigetszentmiklósi",
+   "zip": "2330",
+   "lat": 47.3553,
+   "lng": 19.0844,
+   "topics": [
+    "csaladi",
+    "ceg"
+   ],
+   "parts": [],
+   "text": "Dunaharaszti Budapest XXIII. kerületével határos, a Ráckevei-Duna bal partján. A csendes, vízparti utcákban a kültéri egység hangja jobban hallatszik, mint egy forgalmas út mellett, ezért itt az éjszakai zajszintet és a szomszéd ablakainak távolságát is nézni kell.",
+   "near": [
+    "szigetszentmiklos",
+    "szigethalom",
+    "halasztelek",
+    "dunavarsany",
+    "tokol"
+   ]
+  },
+  {
+   "slug": "dunakeszi",
+   "name": "Dunakeszi",
+   "loc": "Dunakeszin",
+   "adj": "dunakeszi",
+   "county": "Pest",
+   "district": "Dunakeszi",
+   "zip": "2120",
+   "lat": 47.6297,
+   "lng": 19.1381,
+   "topics": [
+    "tarsashaz",
+    "uj"
+   ],
+   "parts": [],
+   "text": "Dunakeszi több mint negyvenezer lakosával az agglomeráció egyik legnagyobb városa, Budapesttől északra, a Duna bal partján. A társasházi lakásoknál az első kérdés mindig az, hova kerülhet a kültéri egység: erkélyre, homlokzatra vagy tetőre. Erre a gép kiválasztása előtt kell választ kapni.",
+   "near": [
+    "fot",
+    "god",
+    "szentendre",
+    "budakalasz",
+    "pomaz"
+   ]
+  },
+  {
+   "slug": "dunavarsany",
+   "name": "Dunavarsány",
+   "loc": "Dunavarsányban",
+   "adj": "dunavarsányi",
+   "county": "Pest",
+   "district": "Szigetszentmiklósi",
+   "zip": "2336",
+   "lat": 47.2828,
+   "lng": 19.0661,
+   "topics": [
+    "uj",
+    "nyaralo"
+   ],
+   "parts": [
+    "Kisvarsány",
+    "Kelet-Kisvarsány",
+    "Nyugat-Kisvarsány"
+   ],
+   "text": "Dunavarsány nyolc, egymástól részben külön fekvő városrészből áll a Ráckevei-Duna mentén. Az állandóan lakott házaknál a napi komfort és a fűtés a fő szempont, a vízparti ingatlanoknál pedig az, hogy a gép a ritkább használatot és a téli szüneteket is jól bírja.",
+   "near": [
+    "szigethalom",
+    "szigetszentmiklos",
+    "dunaharaszti",
+    "tokol",
+    "kiskunlachaza"
+   ]
+  },
+  {
+   "slug": "erd",
+   "name": "Érd",
+   "loc": "Érden",
+   "adj": "érdi",
+   "county": "Pest",
+   "district": "Érdi",
+   "zip": "2030",
+   "lat": 47.3783,
+   "lng": 18.9219,
+   "topics": [
+    "csaladi",
+    "futes"
+   ],
+   "parts": [
+    "Parkváros",
+    "Érdliget",
+    "Ófalu"
+   ],
+   "text": "Érd közel hetvenezer lakosával Pest megye legnépesebb városa. Nagy részét családi házak adják, és a fennsíkra épült Parkváros egészen más fekvésű, mint a Duna közelében lévő Érdliget vagy Ófalu. Itt gyakran több helyiséget kell egyszerre hűteni, ezért mindig összevetjük a multisplit és a külön gépek árát.",
+   "near": [
+    "diosd",
+    "halasztelek",
+    "torokbalint",
+    "szazhalombatta",
+    "tokol"
+   ]
+  },
+  {
+   "slug": "fot",
+   "name": "Fót",
+   "loc": "Fóton",
+   "adj": "fóti",
+   "county": "Pest",
+   "district": "Dunakeszi",
+   "zip": "2151",
+   "lat": 47.6092,
+   "lng": 19.1928,
+   "topics": [
+    "csaladi",
+    "erdo"
+   ],
+   "parts": [
+    "Fótújfalu",
+    "Régifót",
+    "Kisalag",
+    "Fótliget",
+    "Sikátorpuszta"
+   ],
+   "text": "Fót a Gödöllői-dombság peremén, a 287 méteres Fóti-Somlyó lábánál fekszik. Kisalag, Régifót és Fótújfalu beépítése eltér egymástól: a régebbi házaknál a falazat és az elektromos hálózat állapota, az újabbaknál a minél rejtettebb csövezés a kulcskérdés.",
+   "near": [
+    "dunakeszi",
+    "kerepes",
+    "kistarcsa",
+    "veresegyhaz",
+    "god"
+   ]
+  },
+  {
+   "slug": "god",
+   "name": "Göd",
+   "loc": "Gödön",
+   "adj": "gödi",
+   "county": "Pest",
+   "district": "Dunakeszi",
+   "zip": "2131",
+   "lat": 47.6906,
+   "lng": 19.1344,
+   "topics": [
+    "nyaralo",
+    "csaladi"
+   ],
+   "parts": [],
+   "text": "Göd Budapest és Vác között, közvetlenül a Duna partján nyúlik el, ezért a Dunakanyar kapujaként is emlegetik. A folyóparti telkeken a párás levegő miatt a beltéri egység rendszeres tisztítása és a kondenzvíz szabad lefolyása különösen fontos, mert a pangó víz hamar kellemetlen szagot okoz.",
+   "near": [
+    "szentendre",
+    "dunakeszi",
+    "pomaz",
+    "vac",
+    "fot"
+   ]
+  },
+  {
+   "slug": "godollo",
+   "name": "Gödöllő",
+   "loc": "Gödöllőn",
+   "adj": "gödöllői",
+   "county": "Pest",
+   "district": "Gödöllői",
+   "zip": "2100",
+   "lat": 47.6,
+   "lng": 19.3667,
+   "topics": [
+    "tarsashaz",
+    "csaladi"
+   ],
+   "parts": [
+    "Központ",
+    "Kertváros",
+    "Blaha",
+    "Fenyves",
+    "Haraszt",
+    "Máriabesnyő",
+    "Alvég"
+   ],
+   "text": "Gödöllőn a belváros társasházai mellett nagy, zöldövezeti részek is vannak, például a Fenyves, a Haraszt vagy Máriabesnyő. A fák árnyéka csökkenti a hőterhelést, így egy zöldövezeti ház kisebb géppel is beérheti, mint egy ugyanakkora, tűző napon álló épület.",
+   "near": [
+    "kerepes",
+    "isaszeg",
+    "veresegyhaz",
+    "kistarcsa",
+    "aszod"
+   ]
+  },
+  {
+   "slug": "gyal",
+   "name": "Gyál",
+   "loc": "Gyálon",
+   "adj": "gyáli",
+   "county": "Pest",
+   "district": "Gyáli",
+   "zip": "2360",
+   "lat": 47.3822,
+   "lng": 19.2136,
+   "topics": [
+    "csaladi",
+    "por"
+   ],
+   "parts": [],
+   "text": "Gyál közvetlenül Budapest határában, az M0-s és az M5-ös találkozása közelében fekszik, így a fővárosból könnyen elérhető. A forgalmas utak közelében lévő házaknál a kültéri egység hőcserélője gyorsabban porosodik, ezért itt az évi egyszeri átmosás nem felesleges kiadás.",
+   "near": [
+    "vecses",
+    "ullo",
+    "ocsa",
+    "dunaharaszti",
+    "maglod"
+   ]
+  },
+  {
+   "slug": "gyomro",
+   "name": "Gyömrő",
+   "loc": "Gyömrőn",
+   "adj": "gyömrői",
+   "county": "Pest",
+   "district": "Monori",
+   "zip": "2230",
+   "lat": 47.4223,
+   "lng": 19.3945,
+   "topics": [
+    "uj",
+    "csaladi"
+   ],
+   "parts": [],
+   "text": "Gyömrő Budapest határától nagyjából 7 kilométerre keletre van, ott, ahol a Gödöllői-dombság az Alföldbe simul. Ha felújítás vagy építkezés közben jár, most a legolcsóbb kiépíteni a csövezést és az elektromos kiállást, akkor is, ha a gépet csak egy-két év múlva venné meg.",
+   "near": [
+    "maglod",
+    "ullo",
+    "pecel",
+    "monor",
+    "vecses"
+   ]
+  },
+  {
+   "slug": "halasztelek",
+   "name": "Halásztelek",
+   "loc": "Halásztelken",
+   "adj": "halásztelki",
+   "county": "Pest",
+   "district": "Szigetszentmiklósi",
+   "zip": "2314",
+   "lat": 47.3608,
+   "lng": 18.9878,
+   "topics": [
+    "csaladi",
+    "futes"
+   ],
+   "parts": [],
+   "text": "Halásztelek a Csepel-sziget északi részén, a Duna mellett fekszik, Érddel szemben, és az M0-s felől Lakihegyen át érhető el. Kertes házaknál a legtöbbször a nappali és egy hálószoba klímája a kiindulópont, amit később úgy lehet bővíteni, ha a helyet és az áramellátást már az elején jól választjuk meg.",
+   "near": [
+    "szigethalom",
+    "tokol",
+    "szigetszentmiklos",
+    "erd",
+    "diosd"
+   ]
+  },
+  {
+   "slug": "isaszeg",
+   "name": "Isaszeg",
+   "loc": "Isaszegen",
+   "adj": "isaszegi",
+   "county": "Pest",
+   "district": "Gödöllői",
+   "zip": "2117",
+   "lat": 47.5333,
+   "lng": 19.4,
+   "topics": [
+    "erdo",
+    "futes"
+   ],
+   "parts": [],
+   "text": "Isaszeg a Gödöllői-dombságban, a Rákos-patak mentén, Gödöllő és Pécel szomszédságában terül el. A dombos, erdőkkel övezett fekvés hűvösebb estéket ad, így sok háznál nyáron elég egy jól elhelyezett gép, viszont ősszel és tavasszal ugyanez a klíma a fűtésbe is besegíthet.",
+   "near": [
+    "pecel",
+    "godollo",
+    "kerepes",
+    "kistarcsa",
+    "maglod"
+   ]
+  },
+  {
+   "slug": "kerepes",
+   "name": "Kerepes",
+   "loc": "Kerepesen",
+   "adj": "kerepesi",
+   "county": "Pest",
+   "district": "Gödöllői",
+   "zip": "2144",
+   "lat": 47.5663,
+   "lng": 19.2763,
+   "topics": [
+    "csaladi",
+    "erdo"
+   ],
+   "parts": [
+    "Szilasliget"
+   ],
+   "text": "Kerepes a 3-as főút mellett, Budapest és Gödöllő között félúton fekszik, Kistarcsával teljesen összeépülve. Szilasligeten és a dombokra futó utcákban gyakori a szintkülönbség a ház és a kert között: ilyenkor meg kell nézni, hogy a kondenzvíz szivattyú nélkül is el tud-e folyni.",
+   "near": [
+    "kistarcsa",
+    "godollo",
+    "fot",
+    "pecel",
+    "isaszeg"
+   ]
+  },
+  {
+   "slug": "kiskunlachaza",
+   "name": "Kiskunlacháza",
+   "loc": "Kiskunlacházán",
+   "adj": "kiskunlacházi",
+   "county": "Pest",
+   "district": "Ráckevei",
+   "zip": "2340",
+   "lat": 47.2,
+   "lng": 19.0167,
+   "topics": [
+    "por",
+    "nyaralo"
+   ],
+   "parts": [
+    "Lacháza",
+    "Pereg",
+    "Bankháza"
+   ],
+   "text": "Kiskunlacháza a Ráckevei-Duna bal partján, a Csepeli-síkon fekszik, külterületén sok tanyával. A tanyákon és a szélső utcákban először az elektromos hálózatot kell ellenőrizni: egy régi, gyenge vezetékre nem szabad gondolkodás nélkül klímát kötni.",
+   "near": [
+    "rackeve",
+    "dunavarsany",
+    "szigethalom",
+    "tokol",
+    "szazhalombatta"
+   ]
+  },
+  {
+   "slug": "kistarcsa",
+   "name": "Kistarcsa",
+   "loc": "Kistarcsán",
+   "adj": "kistarcsai",
+   "county": "Pest",
+   "district": "Gödöllői",
+   "zip": "2143",
+   "lat": 47.5478,
+   "lng": 19.2633,
+   "topics": [
+    "tarsashaz",
+    "csaladi"
+   ],
+   "parts": [],
+   "text": "Kistarcsa Budapest XVI. kerületétől keletre, a 3-as főút és az M0-s mentén, egy fennsíkon fekszik. A szeles, nyitott részeken a kültéri egységet nem mindegy, melyik falra tesszük: a szemből érkező erős szél zajosabbá és kevésbé hatékonnyá teheti a működést.",
+   "near": [
+    "kerepes",
+    "fot",
+    "pecel",
+    "godollo",
+    "isaszeg"
+   ]
+  },
+  {
+   "slug": "maglod",
+   "name": "Maglód",
+   "loc": "Maglódon",
+   "adj": "maglódi",
+   "county": "Pest",
+   "district": "Vecsési",
+   "zip": "2234",
+   "lat": 47.4439,
+   "lng": 19.3525,
+   "topics": [
+    "uj",
+    "csaladi"
+   ],
+   "parts": [],
+   "text": "Maglód a főváros XVII. kerületének határától mindössze 3 kilométerre, átlagosan 180 méteres magasságban fekszik. A jól szigetelt, újabb házaknál gyakori hiba a túlméretezés: a túl nagy gép sokszor ki-be kapcsol, és kevésbé szárítja a levegőt, mint a pontosan kiszámolt.",
+   "near": [
+    "gyomro",
+    "pecel",
+    "ullo",
+    "vecses",
+    "isaszeg"
+   ]
+  },
+  {
+   "slug": "monor",
+   "name": "Monor",
+   "loc": "Monoron",
+   "adj": "monori",
+   "county": "Pest",
+   "district": "Monori",
+   "zip": "2200",
+   "lat": 47.3475,
+   "lng": 19.4489,
+   "topics": [
+    "csaladi",
+    "ceg"
+   ],
+   "parts": [],
+   "text": "Monor Budapesttől délkeletre, a 4-es főút és az M4-es között található. Járásközpontként a lakóházak mellett üzletek, rendelők és irodák is működnek benne. Ügyféltérben a huzatmentes légbefúvás számít igazán, mert kevesen maradnak szívesen a hideg légáram alatt.",
+   "near": [
+    "ullo",
+    "gyomro",
+    "pilis",
+    "maglod",
+    "sulysap"
+   ]
+  },
+  {
+   "slug": "nagykata",
+   "name": "Nagykáta",
+   "loc": "Nagykátán",
+   "adj": "nagykátai",
+   "county": "Pest",
+   "district": "Nagykátai",
+   "zip": "2760",
+   "lat": 47.4178,
+   "lng": 19.7414,
+   "topics": [
+    "csaladi",
+    "futes"
+   ],
+   "parts": [],
+   "text": "Nagykáta a Tápió-vidéken, a Gödöllői-dombság és az Alföld találkozásánál terül el. A régebbi, vastag falú házak lassan melegszenek fel, de lassan is hűlnek vissza, ezért itt a folyamatos, alacsony fokozaton futó inverteres üzem kényelmesebb, mint az esti gyors lehűtés.",
+   "near": [
+    "tapioszele",
+    "sulysap",
+    "pilis",
+    "albertirsa",
+    "monor"
+   ]
+  },
+  {
+   "slug": "nagykoros",
+   "name": "Nagykőrös",
+   "loc": "Nagykőrösön",
+   "adj": "nagykőrösi",
+   "county": "Pest",
+   "district": "Nagykőrösi",
+   "zip": "2750",
+   "lat": 47.0331,
+   "lng": 19.7839,
+   "topics": [
+    "por",
+    "csaladi"
+   ],
+   "parts": [],
+   "text": "Nagykőrös Cegléd és Kecskemét között, Budapesttől nagyjából 80 kilométerre, a homokhátságon fekszik. A száraz, homokos környezetben a szűrők és a hőcserélő gyorsabban telítődnek porral, ezért a kéthetenkénti szűrőtisztítás a nyári szezonban sokat javít a hűtésen.",
+   "near": [
+    "cegled",
+    "abony",
+    "albertirsa",
+    "orkeny",
+    "pilis"
+   ]
+  },
+  {
+   "slug": "nagymaros",
+   "name": "Nagymaros",
+   "loc": "Nagymaroson",
+   "adj": "nagymarosi",
+   "county": "Pest",
+   "district": "Szobi",
+   "zip": "2626",
+   "lat": 47.7867,
+   "lng": 18.9586,
+   "topics": [
+    "nyaralo",
+    "erdo"
+   ],
+   "parts": [],
+   "text": "Nagymaros a 12-es főút mentén, Visegráddal szemben, a Duna és a hegyek közé szorulva épült. A keskeny, meredek telkeken a kültéri egység és a cső útja gondos tervezést kíván, a hétvégi házaknál pedig a téli leállás és a tavaszi újraindítás a legfontosabb.",
+   "near": [
+    "visegrad",
+    "szob",
+    "vac",
+    "szentendre",
+    "pomaz"
+   ]
+  },
+  {
+   "slug": "ocsa",
+   "name": "Ócsa",
+   "loc": "Ócsán",
+   "adj": "ócsai",
+   "county": "Pest",
+   "district": "Gyáli",
+   "zip": "2364",
+   "lat": 47.2933,
+   "lng": 19.2258,
+   "topics": [
+    "csaladi",
+    "memlek"
+   ],
+   "parts": [],
+   "text": "Ócsán az M5-ös autópálya és az 5-ös főút is keresztülhalad, így Budapestről és Dabas felől egyaránt jól elérhető. Hagyományos, hosszú házaknál a helyiségek egymásból nyílnak, ezért egyetlen gép levegője ritkán jut el mindenhova: itt a két kisebb egység sokszor jobb, mint egy nagy.",
+   "near": [
+    "gyal",
+    "dunavarsany",
+    "dunaharaszti",
+    "ullo",
+    "vecses"
+   ]
+  },
+  {
+   "slug": "orbottyan",
+   "name": "Őrbottyán",
+   "loc": "Őrbottyánban",
+   "adj": "őrbottyáni",
+   "county": "Pest",
+   "district": "Váci",
+   "zip": "2162",
+   "lat": 47.6872,
+   "lng": 19.2832,
+   "topics": [
+    "csaladi",
+    "futes"
+   ],
+   "parts": [],
+   "text": "Őrbottyán Budapesttől mintegy 30 kilométerre északkeletre, két patak sekély völgye között fekszik. A völgyi, párás téli levegőben a hőszivattyús üzem gyakrabban olvaszt le, ezért fűtésnél a gép valós téli teljesítményét nézzük, nem csak a dobozon szereplő számot.",
+   "near": [
+    "veresegyhaz",
+    "fot",
+    "god",
+    "godollo",
+    "dunakeszi"
+   ]
+  },
+  {
+   "slug": "orkeny",
+   "name": "Örkény",
+   "loc": "Örkényben",
+   "adj": "örkényi",
+   "county": "Pest",
+   "district": "Dabasi",
+   "zip": "2377",
+   "lat": 47.1272,
+   "lng": 19.4278,
+   "topics": [
+    "por",
+    "csaladi"
+   ],
+   "parts": [],
+   "text": "Örkény a Kiskunsági-homokháton, az 5-ös főút mentén, Budapesttől 53 kilométerre található. A finom futóhomok a szeles napokon a kültéri egységbe is bejut, ezért jobb a gépet a talajszint fölé, konzolra vagy magasabb alapra tenni, mint közvetlenül a földre.",
+   "near": [
+    "dabas",
+    "ujhartyan",
+    "albertirsa",
+    "pilis",
+    "ocsa"
+   ]
+  },
+  {
+   "slug": "pecel",
+   "name": "Pécel",
+   "loc": "Pécelen",
+   "adj": "péceli",
+   "county": "Pest",
+   "district": "Gödöllői",
+   "zip": "2119",
+   "lat": 47.4911,
+   "lng": 19.3419,
+   "topics": [
+    "csaladi",
+    "tetoter"
+   ],
+   "parts": [],
+   "text": "Pécel a Rákos-patak völgyében, Budapest XVII. kerületének szomszédságában terül el, a házak egy része a dombokra kapaszkodik. A beépített tetőterekben nyáron a legnagyobb a hőség, és itt a legnehezebb a jó helyet megtalálni a beltéri egységnek a ferde falak miatt.",
+   "near": [
+    "maglod",
+    "isaszeg",
+    "gyomro",
+    "kistarcsa",
+    "kerepes"
+   ]
+  },
+  {
+   "slug": "pilis",
+   "name": "Pilis",
+   "loc": "Pilisen",
+   "adj": "pilisi",
+   "county": "Pest",
+   "district": "Monori",
+   "zip": "2721",
+   "lat": 47.2858,
+   "lng": 19.5469,
+   "topics": [
+    "csaladi",
+    "futes"
+   ],
+   "parts": [],
+   "text": "Pilis a 4-es főút mellett, a Monor–Irsai-dombság és a homokhátság találkozásánál fekszik, Budapesttől 46 kilométerre. A név könnyen összekeverhető a Pilis hegységgel és a pilisi településekkel, ezért ajánlatkéréskor kérjük, írja mellé az irányítószámot is: 2721.",
+   "near": [
+    "albertirsa",
+    "monor",
+    "ujhartyan",
+    "sulysap",
+    "ullo"
+   ]
+  },
+  {
+   "slug": "piliscsaba",
+   "name": "Piliscsaba",
+   "loc": "Piliscsabán",
+   "adj": "piliscsabai",
+   "county": "Pest",
+   "district": "Pilisvörösvári",
+   "zip": "2081",
+   "lat": 47.6336,
+   "lng": 18.8269,
+   "topics": [
+    "erdo",
+    "futes"
+   ],
+   "parts": [],
+   "text": "Piliscsaba a Pilis, a Gerecse és a Budai-hegység között, a 10-es főút mentén fekszik. A hegyek közötti fekvés miatt hűvösebbek az éjszakák, így nyáron rövidebb ideig kell hűteni, a klíma fűtési teljesítménye viszont fontosabb szempont, mint egy belvárosi lakásnál.",
+   "near": [
+    "pilisvorosvar",
+    "zsambek",
+    "pomaz",
+    "budakeszi",
+    "budakalasz"
+   ]
+  },
+  {
+   "slug": "pilisvorosvar",
+   "name": "Pilisvörösvár",
+   "loc": "Pilisvörösváron",
+   "adj": "pilisvörösvári",
+   "county": "Pest",
+   "district": "Pilisvörösvári",
+   "zip": "2085",
+   "lat": 47.6211,
+   "lng": 18.9108,
+   "topics": [
+    "csaladi",
+    "ceg"
+   ],
+   "parts": [],
+   "text": "Pilisvörösvár a 10-es főút két oldalán, a hosszanti völgyben fejlődött várossá. A főút menti üzleteknél és műhelyeknél a gyakran nyíló ajtó miatt több hűtési teljesítmény kell, mint amennyit az alapterület sugall, a csendesebb lakóutcákban pedig a halk működés az első.",
+   "near": [
+    "piliscsaba",
+    "pomaz",
+    "budakalasz",
+    "budakeszi",
+    "szentendre"
+   ]
+  },
+  {
+   "slug": "pomaz",
+   "name": "Pomáz",
+   "loc": "Pomázon",
+   "adj": "pomázi",
+   "county": "Pest",
+   "district": "Szentendrei",
+   "zip": "2013",
+   "lat": 47.6472,
+   "lng": 19.0269,
+   "topics": [
+    "erdo",
+    "csaladi"
+   ],
+   "parts": [],
+   "text": "Pomáz a Nagy- és a Kis-Kevély lábánál, Budakalász és Szentendre szomszédságában terül el. A hegyoldali házaknál gyakran csak az egyik homlokzat közelíthető meg biztonságosan, ezért a felmérésnél a szerelés és a későbbi tisztítás hozzáférését is megnézzük.",
+   "near": [
+    "budakalasz",
+    "szentendre",
+    "dunakeszi",
+    "pilisvorosvar",
+    "god"
+   ]
+  },
+  {
+   "slug": "rackeve",
+   "name": "Ráckeve",
+   "loc": "Ráckevén",
+   "adj": "ráckevei",
+   "county": "Pest",
+   "district": "Ráckevei",
+   "zip": "2300",
+   "lat": 47.1608,
+   "lng": 18.9456,
+   "topics": [
+    "nyaralo",
+    "memlek"
+   ],
+   "parts": [
+    "Belváros",
+    "Újtelep"
+   ],
+   "text": "Ráckeve a Ráckevei-Duna mindkét partján fekszik: a városközpont a Csepel-szigeten, Újtelep a túloldalon van. A szigeteken és a partok mentén sok az üdülő, ahol a gépet hosszabb szünetek után kell újraindítani. Szezon előtt érdemes tisztítással és próbaüzemmel kezdeni.",
+   "near": [
+    "kiskunlachaza",
+    "dunavarsany",
+    "szazhalombatta",
+    "tokol",
+    "szigethalom"
+   ]
+  },
+  {
+   "slug": "sulysap",
+   "name": "Sülysáp",
+   "loc": "Sülysápon",
+   "adj": "sülysápi",
+   "county": "Pest",
+   "district": "Nagykátai",
+   "zip": "2241",
+   "lat": 47.452,
+   "lng": 19.534,
+   "topics": [
+    "csaladi",
+    "futes"
+   ],
+   "parts": [
+    "Tápiósüly",
+    "Tápiósáp"
+   ],
+   "text": "Sülysáp két egykori településből, Tápiósülyből és Tápiósápból jött létre az Alsó-Tápió völgyében. A dombok közé épült házaknál eltérő a napsütés és a szélvédettség, így két hasonló méretű épület is más teljesítményű klímát kívánhat.",
+   "near": [
+    "gyomro",
+    "monor",
+    "isaszeg",
+    "maglod",
+    "pecel"
+   ]
+  },
+  {
+   "slug": "szazhalombatta",
+   "name": "Százhalombatta",
+   "loc": "Százhalombattán",
+   "adj": "százhalombattai",
+   "county": "Pest",
+   "district": "Érdi",
+   "zip": "2440",
+   "lat": 47.3167,
+   "lng": 18.9114,
+   "topics": [
+    "tarsashaz",
+    "ceg"
+   ],
+   "parts": [],
+   "text": "Százhalombatta a Duna jobb partján, Budapesttől 27 kilométerre délnyugatra fekszik. A társasházi lakásoknál a közös képviselővel való egyeztetés idejét is bele kell számolni, ezért nem érdemes az első hőhullámig várni: tavasszal kérvényezve a szezon elejére kész lehet a klíma.",
+   "near": [
+    "tokol",
+    "erd",
+    "halasztelek",
+    "szigethalom",
+    "diosd"
+   ]
+  },
+  {
+   "slug": "szentendre",
+   "name": "Szentendre",
+   "loc": "Szentendrén",
+   "adj": "szentendrei",
+   "county": "Pest",
+   "district": "Szentendrei",
+   "zip": "2000",
+   "lat": 47.6733,
+   "lng": 19.0725,
+   "topics": [
+    "memlek",
+    "erdo"
+   ],
+   "parts": [],
+   "text": "Szentendre a Visegrádi-hegység keleti lejtőin és a Duna partján terül el, történelmi óvárossal. A régi városmagban az utcáról látható kültéri egység engedélyezési kérdés is lehet, ezért itt a rejtett, udvari vagy tetősíkon belüli elhelyezést vizsgáljuk meg először.",
+   "near": [
+    "pomaz",
+    "god",
+    "budakalasz",
+    "dunakeszi",
+    "fot"
+   ]
+  },
+  {
+   "slug": "szigethalom",
+   "name": "Szigethalom",
+   "loc": "Szigethalmon",
+   "adj": "szigethalmi",
+   "county": "Pest",
+   "district": "Szigetszentmiklósi",
+   "zip": "2315",
+   "lat": 47.3228,
+   "lng": 19.0128,
+   "topics": [
+    "csaladi",
+    "uj"
+   ],
+   "parts": [],
+   "text": "Szigethalom kertvárosias, sakktáblaszerű utcahálózattal épült a Csepel-sziget közepén, Budapesttől 12 kilométerre. A szabályos telkeken közel vannak egymáshoz a házak, ezért a kültéri egységet úgy kell elhelyezni, hogy ne a szomszéd hálószobája felé fújjon.",
+   "near": [
+    "szigetszentmiklos",
+    "tokol",
+    "halasztelek",
+    "dunavarsany",
+    "dunaharaszti"
+   ]
+  },
+  {
+   "slug": "szigetszentmiklos",
+   "name": "Szigetszentmiklós",
+   "loc": "Szigetszentmiklóson",
+   "adj": "szigetszentmiklósi",
+   "county": "Pest",
+   "district": "Szigetszentmiklósi",
+   "zip": "2310",
+   "lat": 47.3453,
+   "lng": 19.0483,
+   "topics": [
+    "tarsashaz",
+    "uj"
+   ],
+   "parts": [
+    "Bucka",
+    "Lakihegy"
+   ],
+   "text": "Szigetszentmiklós több mint negyvenezer lakosával a Csepel-sziget legnagyobb városa, közvetlenül Budapest déli határán. Társasházban, új lakóparkban és családi háznál is más az eljárás: új lakásnál először azt nézzük meg, készült-e előcsövezés, és az valóban használható-e.",
+   "near": [
+    "dunaharaszti",
+    "szigethalom",
+    "halasztelek",
+    "tokol",
+    "dunavarsany"
+   ]
+  },
+  {
+   "slug": "szob",
+   "name": "Szob",
+   "loc": "Szobon",
+   "adj": "szobi",
+   "county": "Pest",
+   "district": "Szobi",
+   "zip": "2628",
+   "lat": 47.8178,
+   "lng": 18.8667,
+   "topics": [
+    "nyaralo",
+    "futes"
+   ],
+   "parts": [],
+   "text": "Szob a megye északnyugati csücskében, az Ipoly torkolatánál, a szlovák határ mellett fekszik. A nagyobb távolság miatt a kiszállást előre egyeztetjük, és a kisebb munkákat igyekszünk összevonni: például a tisztítást és az ellenőrzést ugyanarra az alkalomra tenni.",
+   "near": [
+    "nagymaros",
+    "visegrad",
+    "vac",
+    "piliscsaba",
+    "pilisvorosvar"
+   ]
+  },
+  {
+   "slug": "tapioszele",
+   "name": "Tápiószele",
+   "loc": "Tápiószelén",
+   "adj": "tápiószelei",
+   "county": "Pest",
+   "district": "Nagykátai",
+   "zip": "2766",
+   "lat": 47.3333,
+   "lng": 19.8833,
+   "topics": [
+    "csaladi",
+    "por"
+   ],
+   "parts": [],
+   "text": "Tápiószele a megye keleti szélén, Nagykátától délkeletre fekszik, nagy külterülettel. A nyitott, alföldi fekvésben a délutáni nap és a szél is akadálytalanul éri a házakat, ezért a nyugati oldal helyett inkább az északi vagy keleti falat javasoljuk a kültéri egységnek.",
+   "near": [
+    "nagykata",
+    "abony",
+    "cegled",
+    "albertirsa",
+    "pilis"
+   ]
+  },
+  {
+   "slug": "tokol",
+   "name": "Tököl",
+   "loc": "Tökölön",
+   "adj": "tököli",
+   "county": "Pest",
+   "district": "Szigetszentmiklósi",
+   "zip": "2316",
+   "lat": 47.3219,
+   "lng": 18.9619,
+   "topics": [
+    "csaladi",
+    "futes"
+   ],
+   "parts": [],
+   "text": "Tököl a Csepel-sziget középső részén, Budapesttől körülbelül 20 kilométerre délre található, Szigethalommal szinte egybeépülve. Ha a ház eddig csak gázzal fűtött, a klíma az átmeneti hónapokban kiegészítő fűtésként is használható, így a kazánt később kell elindítani.",
+   "near": [
+    "szigethalom",
+    "szazhalombatta",
+    "halasztelek",
+    "erd",
+    "szigetszentmiklos"
+   ]
+  },
+  {
+   "slug": "torokbalint",
+   "name": "Törökbálint",
+   "loc": "Törökbálinton",
+   "adj": "törökbálinti",
+   "county": "Pest",
+   "district": "Érdi",
+   "zip": "2045",
+   "lat": 47.4356,
+   "lng": 18.9156,
+   "topics": [
+    "ceg",
+    "csaladi"
+   ],
+   "parts": [],
+   "text": "Törökbálint a Budaörsi-medence szélén és a Tétényi-fennsík északi részén, Budapest központjától mintegy 15 kilométerre fekszik. Itt az irodák és üzletek gépei egész nyáron megállás nélkül futnak, ezért a szezon előtti karbantartás olcsóbb, mint egy júliusi leállás.",
+   "near": [
+    "diosd",
+    "budaors",
+    "erd",
+    "biatorbagy",
+    "budakeszi"
+   ]
+  },
+  {
+   "slug": "tura",
+   "name": "Tura",
+   "loc": "Turán",
+   "adj": "turai",
+   "county": "Pest",
+   "district": "Aszódi",
+   "zip": "2194",
+   "lat": 47.6067,
+   "lng": 19.5967,
+   "topics": [
+    "csaladi",
+    "por"
+   ],
+   "parts": [],
+   "text": "Tura a Galga-patak partján, a megye keleti szélén, Hatvan közelében terül el. A sík, nyílt határ felől érkező por a nyári szezonban gyorsan lerakódik, így a tisztítást a pollenszezon után, a nagy meleg előtt a legjobb elvégezni.",
+   "near": [
+    "aszod",
+    "isaszeg",
+    "godollo",
+    "sulysap",
+    "pecel"
+   ]
+  },
+  {
+   "slug": "ujhartyan",
+   "name": "Újhartyán",
+   "loc": "Újhartyánban",
+   "adj": "újhartyáni",
+   "county": "Pest",
+   "district": "Dabasi",
+   "zip": "2367",
+   "lat": 47.2192,
+   "lng": 19.3908,
+   "topics": [
+    "csaladi",
+    "ceg"
+   ],
+   "parts": [],
+   "text": "Újhartyán alig háromezer lakosú kisváros az M5-ös autópálya mellett, Budapest központjától 43 kilométerre. Az autópálya miatt gyorsan elérhető, így akár egy lakás, akár egy vállalkozás klímájáról van szó, a kiszállás könnyen tervezhető.",
+   "near": [
+    "dabas",
+    "orkeny",
+    "pilis",
+    "monor",
+    "ocsa"
+   ]
+  },
+  {
+   "slug": "ullo",
+   "name": "Üllő",
+   "loc": "Üllőn",
+   "adj": "üllői",
+   "county": "Pest",
+   "district": "Vecsési",
+   "zip": "2225",
+   "lat": 47.3842,
+   "lng": 19.3444,
+   "topics": [
+    "uj",
+    "csaladi"
+   ],
+   "parts": [],
+   "text": "Üllő az M0-s és az M4-es mellett, a repülőtértől 5 kilométerre található. Aki a zajosabb irányban lakik, az zárt ablak mellett alszik, és ilyenkor a klíma mellett a rendszeres szellőztetésre is gondolni kell, mert a split klíma nem hoz be friss levegőt.",
+   "near": [
+    "gyomro",
+    "vecses",
+    "maglod",
+    "monor",
+    "gyal"
+   ]
+  },
+  {
+   "slug": "vac",
+   "name": "Vác",
+   "loc": "Vácon",
+   "adj": "váci",
+   "county": "Pest",
+   "district": "Váci",
+   "zip": "2600",
+   "lat": 47.7753,
+   "lng": 19.1311,
+   "topics": [
+    "memlek",
+    "tarsashaz"
+   ],
+   "parts": [
+    "Belváros",
+    "Alsóváros",
+    "Kisvác",
+    "Deákvár"
+   ],
+   "text": "Vác a Dunakanyarban, a Naszály lábánál fekszik, közel ezeréves múlttal. A belvárosban és Kisvácon a régi homlokzatok, Deákváron inkább a családi házak és a kertes részek adják a feladatot, ezért ugyanaz a gép két váci címen egészen más szerelést jelenthet.",
+   "near": [
+    "god",
+    "visegrad",
+    "szentendre",
+    "nagymaros",
+    "orbottyan"
+   ]
+  },
+  {
+   "slug": "vecses",
+   "name": "Vecsés",
+   "loc": "Vecsésen",
+   "adj": "vecsési",
+   "county": "Pest",
+   "district": "Vecsési",
+   "zip": "2220",
+   "lat": 47.4108,
+   "lng": 19.2722,
+   "topics": [
+    "csaladi",
+    "tarsashaz"
+   ],
+   "parts": [
+    "Felsőtelep",
+    "Felsőhalom",
+    "Halmitelep",
+    "Andrássytelep",
+    "Falu"
+   ],
+   "text": "Vecsés Budapest mellett, a repülőtér szomszédságában terül el. A Felsőtelep 1970-es években épült társasházaiban a homlokzat és az elektromos hálózat a kérdés, a Halmitelep vagy Andrássytelep házainál inkább az, hogy egy vagy több helyiséget kell-e hűteni.",
+   "near": [
+    "gyal",
+    "ullo",
+    "maglod",
+    "gyomro",
+    "pecel"
+   ]
+  },
+  {
+   "slug": "veresegyhaz",
+   "name": "Veresegyház",
+   "loc": "Veresegyházon",
+   "adj": "veresegyházi",
+   "county": "Pest",
+   "district": "Gödöllői",
+   "zip": "2112",
+   "lat": 47.6569,
+   "lng": 19.2847,
+   "topics": [
+    "uj",
+    "futes"
+   ],
+   "parts": [],
+   "text": "Veresegyház a Gödöllői-dombságban, a Sződ–Rákos-patak széles völgyében fekszik, Budapesttől 30 kilométerre. Új építésű háznál a hőszigetelés miatt kisebb gép is elég lehet, ezért a régi ökölszabály helyett a falak, az üvegfelület és a tájolás alapján számolunk.",
+   "near": [
+    "orbottyan",
+    "fot",
+    "godollo",
+    "kerepes",
+    "dunakeszi"
+   ]
+  },
+  {
+   "slug": "visegrad",
+   "name": "Visegrád",
+   "loc": "Visegrádon",
+   "adj": "visegrádi",
+   "county": "Pest",
+   "district": "Szentendrei",
+   "zip": "2025",
+   "lat": 47.7858,
+   "lng": 18.9702,
+   "topics": [
+    "nyaralo",
+    "memlek"
+   ],
+   "parts": [],
+   "text": "Visegrád kevesebb mint kétezer lakosával Pest megye legkisebb városa, a Duna és a Várhegy között. A vendéglátóhelyeknél és vendégszobáknál a csendes működés és a gyors felfűtés a fontos, a védett környezetben pedig a kültéri egység látványa is számít.",
+   "near": [
+    "nagymaros",
+    "szob",
+    "vac",
+    "szentendre",
+    "pomaz"
+   ]
+  },
+  {
+   "slug": "zsambek",
+   "name": "Zsámbék",
+   "loc": "Zsámbékon",
+   "adj": "zsámbéki",
+   "county": "Pest",
+   "district": "Budakeszi",
+   "zip": "2072",
+   "lat": 47.5483,
+   "lng": 18.7186,
+   "topics": [
+    "memlek",
+    "csaladi"
+   ],
+   "parts": [],
+   "text": "Zsámbék a Nyakas-hegy lábánál, Budapesttől nyugatra 35 kilométerre fekszik. Telente jobban lehűl, mint a főváros, ezért ha a klímával fűteni is szeretne, olyan modellt válasszunk, amelynek a gyártó fagypont alatti hőmérsékletre is megadja a teljesítményét.",
+   "near": [
+    "biatorbagy",
+    "piliscsaba",
+    "budakeszi",
+    "pilisvorosvar",
+    "torokbalint"
+   ]
+  },
+  {
+   "slug": "szekesfehervar",
+   "name": "Székesfehérvár",
+   "loc": "Székesfehérváron",
+   "adj": "székesfehérvári",
+   "county": "Fejér",
+   "district": "Székesfehérvári",
+   "zip": "8000",
+   "lat": 47.191,
+   "lng": 18.4108,
+   "topics": [
+    "tarsashaz",
+    "csaladi",
+    "ceg"
+   ],
+   "parts": [
+    "Belváros",
+    "Palotaváros",
+    "Tóváros",
+    "Víziváros",
+    "Felsőváros",
+    "Fecskepart",
+    "Öreghegy",
+    "Feketehegy",
+    "Maroshegy",
+    "Vezérutcák",
+    "Szárazrét",
+    "Alsóváros"
+   ],
+   "text": "Székesfehérvár Budapest és a Balaton között félúton, a Bakony, a Vértes és a Velencei-hegység ölelésében fekszik. A Palotaváros, a Víziváros vagy a Fecskepart lakótelepi lakásaiban a kültéri egység helye és a társasházi hozzájárulás az első kérdés. Öreghegyen, Feketehegyen és Maroshegyen a családi házaknál inkább az, hogy egy erősebb gép vagy több kisebb egység adja-e a jobb komfortot. A történelmi Belvárosban a homlokzat védelme miatt az udvari elhelyezéssel kezdjük a tervezést.",
+   "near": [
+    "szazhalombatta",
+    "rackeve",
+    "erd",
+    "tokol",
+    "biatorbagy"
+   ]
+  }
+ ],
+ "fejer": [
+  {
+   "name": "Aba",
+   "zip": "8127",
+   "place": "a Sárvíz völgyében, a 63-as főút mentén"
+  },
+  {
+   "name": "Adony",
+   "zip": "2457",
+   "place": "a Duna mentén, a megye keleti szélén"
+  },
+  {
+   "name": "Bicske",
+   "zip": "2060",
+   "place": "a megye északi részén, járási székhely"
+  },
+  {
+   "name": "Bodajk",
+   "zip": "8053",
+   "place": "a Bakony alján, a Móri-árok peremén"
+  },
+  {
+   "name": "Csákvár",
+   "zip": "8083",
+   "place": "a Vértes szélén, a Zámolyi-medencében"
+  },
+  {
+   "name": "Dunaújváros",
+   "zip": "2400",
+   "place": "a Duna jobb partján, a megye második legnagyobb városa"
+  },
+  {
+   "name": "Enying",
+   "zip": "8130",
+   "place": "a Mezőföld nyugati peremén, a Balaton közelében"
+  },
+  {
+   "name": "Ercsi",
+   "zip": "2451",
+   "place": "a Duna mellett, Százhalombattától délre"
+  },
+  {
+   "name": "Gárdony",
+   "zip": "2483",
+   "place": "a Velencei-tónál, Székesfehérvártól 17 kilométerre"
+  },
+  {
+   "name": "Martonvásár",
+   "zip": "2462",
+   "place": "félúton Budapest és Székesfehérvár között"
+  },
+  {
+   "name": "Mór",
+   "zip": "8060",
+   "place": "a Vértes és a Bakony között, a Móri-árokban"
+  },
+  {
+   "name": "Polgárdi",
+   "zip": "8154",
+   "place": "a Balaton keleti végétől mintegy 12 kilométerre"
+  },
+  {
+   "name": "Pusztaszabolcs",
+   "zip": "2490",
+   "place": "a Közép-Mezőföldön, Adony szomszédságában"
+  },
+  {
+   "name": "Rácalmás",
+   "zip": "2459",
+   "place": "a Duna partján, Dunaújvárostól 4 kilométerre"
+  },
+  {
+   "name": "Sárbogárd",
+   "zip": "7000",
+   "place": "a megye déli részén, a Sárvíz közelében"
+  },
+  {
+   "name": "Velence",
+   "zip": "2481",
+   "place": "a Velencei-tó északkeleti végénél"
+  }
+ ]
+}

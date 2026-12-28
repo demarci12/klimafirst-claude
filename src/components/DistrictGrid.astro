@@ -9,7 +9,7 @@ export interface Props {
 }
 
 const {
-  title = 'Klímaszerelés Budapest és környékén',
+  title = 'Budapest, Pest és Fejér megye',
   limit,
   showAll = true,
 } = Astro.props;
@@ -22,7 +22,7 @@ const displayDistricts = limit ? districts.slice(0, limit) : districts;
     <div class="head center" data-reveal>
       <Tag>Hol dolgozunk</Tag>
       <h2 id="district-grid-heading" class="h2">{title}</h2>
-      <p class="lead">Budapesten és környékén kiszállási díj nélkül vállalunk klímaszerelési, javítási és karbantartási munkákat.</p>
+      <p class="lead">Budapest minden kerületében kiszállási díj nélkül dolgozunk, és vállalunk munkát Pest megye összes városában, Székesfehérváron és Fejér megyében is.</p>
     </div>
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3" data-reveal>
       {displayDistricts.map((d) => (
@@ -32,8 +32,13 @@ const displayDistricts = limit ? districts.slice(0, limit) : districts;
         </a>
       ))}
     </div>
+    <div class="flex flex-wrap justify-center gap-3 mt-8" data-reveal>
+      <a href="/pest-megye" class="btn btn-outline">Pest megye városai</a>
+      <a href="/fejer-megye/szekesfehervar" class="btn btn-outline">Székesfehérvár</a>
+      <a href="/fejer-megye" class="btn btn-outline">Fejér megye</a>
+    </div>
     {!showAll && limit && districts.length > limit && (
-      <div class="center mt-8"><a href="/budapest/i-kerulet" class="btn btn-outline">Összes kerület megtekintése</a></div>
+      <div class="center mt-8"><a href="/teruletek" class="btn btn-outline">Összes kerület megtekintése</a></div>
     )}
   </div>
 </section>

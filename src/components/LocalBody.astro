@@ -1,0 +1,61 @@
+---
+// Kerületi és városi oldalak közös törzse: helyi szöveg, városrészek, jellemző helyzetek, árak, ajánlatkérő
+import QuizForm from './QuizForm.astro';
+import { topics } from '../data/topics';
+import pricing from '../data/pricing.json';
+export interface Props {
+  place: string; loc: string; paragraphs: string[]; parts: string[]; topicKeys: string[];
+  info: [string, string][]; photo: number; review?: { name: string; location: string; text: string };
+}
+const { place, loc, paragraphs, parts, topicKeys, info, photo, review } = Astro.props;
+const photos: Record<number, string> = {
+  1: 'Kültéri klímaegység szerelése létráról', 2: 'Beltéri klímaegység tisztítása', 3: 'Kültéri egység rögzítése konzolra', 4: 'Falfúrás a klíma csövezéséhez',
+  5: 'Hűtőkör ellenőrzése mérőórával', 6: 'Klímaszerelés panelház tetején', 7: 'Tetőn végzett szerelés biztosítókötéllel', 8: 'Hűtőkör vákuumozása bekötés közben',
+  9: 'Beltéri klímaegység felszerelése', 10: 'A Klímaépítő.hu szervizautója',
+};
+const n = (photo % 10) + 1;
+const all = [...pricing.installPrices, ...pricing.servicePrices];
+const rows = ['Split klíma telepítés 3,5 kW', 'Multisplit telepítés', 'Klíma mosás és fertőtlenítés', 'Hibafeltárás'].map((s) => all.find((p) => p.service === s)!);
+---
+<section class="section">
+  <div class="wrap layout">
+    <div class="prose-klima">
+      <h2>Klímaszerelés {loc}: mire figyeljen?</h2>
+      {paragraphs.map((p) => <p>{p}</p>)}
+      <figure>
+        <img src={`/images/site/munka-${n}.webp`} alt={photos[n]} width="800" height="560" loading="lazy" />
+        <figcaption>{photos[n]}. Saját fotó egy munkánkról.</figcaption>
+      </figure>
+      {parts.length > 0 && <><h2>Városrészek, ahol dolgozunk</h2><ul class="parts">{parts.map((p) => <li>{p}</li>)}</ul></>}
+      {topicKeys.slice(0, 1).map((k) => { const t = topics[k]; return (
+        <><h2>{t.title}</h2><p>{t.text}</p><p><a href={t.link[1]}>{t.link[0]}</a></p></>
+      ); })}
+      {topicKeys.length > 1 && <><h3>Ez is érdekelheti</h3><ul>{topicKeys.slice(1).map((k) => <li><a href={topics[k].link[1]}>{topics[k].title}</a></li>)}</ul></>}
+      <h2>Mennyibe kerül?</h2>
+      <table>
+        <thead><tr><th>Munka</th><th>Munkadíj</th></tr></thead>
+        <tbody>{rows.map((r) => <tr><td>{r.service}</td><td>{r.price} Ft {r.note}</td></tr>)}</tbody>
+      </table>
+      <p>Tájékoztató munkadíjak, a készülék ára nélkül. <a href="/arak">Teljes árlista</a></p>
+      {review && <blockquote><p>„{review.text}”</p><p><strong>{review.name}</strong>, {review.location}</p></blockquote>}
+    </div>
+    <aside>
+      <QuizForm title={`Árajánlat: ${place}`} />
+      <dl>{info.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </aside>
+  </div>
+</section>
+<style>
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 56px; align-items: start; }
+  aside { position: sticky; top: 110px; display: grid; gap: 16px; }
+  figure { margin: 32px 0; }
+  figure img { width: 100%; height: auto; border-radius: 20px; }
+  figcaption { margin-top: 10px; font-size: 14px; }
+  ul.parts { display: flex; flex-wrap: wrap; gap: 8px; }
+  ul.parts li { padding: 8px 16px; border-radius: 100px; background: var(--surface); color: var(--ink); font-size: 15px; }
+  ul.parts li::before { display: none; }
+  dl { display: grid; gap: 12px; padding: 24px; border-radius: 20px; background: var(--surface); }
+  dt { font-size: 14px; color: var(--muted); }
+  dd { margin: 0; font-weight: 500; }
+  @media (max-width: 1099px) { .layout { grid-template-columns: minmax(0, 1fr); } aside { position: static; } }
+</style>

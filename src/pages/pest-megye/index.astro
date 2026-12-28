@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PlaceLinks from '../../components/PlaceLinks.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { pestTowns, townUrl } from '../../lib/towns';
+import { getSite } from '../../lib/getSite';
+const SITE = await getSite();
+const groups = [
+  { title: 'Buda környéke és a Zsámbéki-medence', d: ['Budakeszi', 'Érdi', 'Pilisvörösvári'], text: 'Dombos fekvés, sok családi ház és a nagy utak mentén irodák, üzletek.' },
+  { title: 'Dunakanyar és észak', d: ['Szentendrei', 'Váci', 'Szobi', 'Dunakeszi'], text: 'Vízparti házak, régi városmagok és gyorsan növő agglomerációs városok.' },
+  { title: 'Gödöllő és a Galga mente', d: ['Gödöllői', 'Aszódi'], text: 'Kertvárosok és dombvidéki települések Budapesttől északkeletre.' },
+  { title: 'Csepel-sziget és dél', d: ['Szigetszentmiklósi', 'Ráckevei', 'Gyáli', 'Dabasi'], text: 'Sík, kertes települések, a Ráckevei-Duna mentén nyaralókkal.' },
+  { title: 'Délkelet és a Tápió-vidék', d: ['Vecsési', 'Monori', 'Nagykátai', 'Ceglédi', 'Nagykőrösi'], text: 'Családi házas városok a 4-es út és az Alföld felé.' },
+].map((g) => ({ ...g, items: pestTowns.filter((t) => g.d.includes(t.district)) }));
+if (groups.reduce((n, g) => n + g.items.length, 0) !== pestTowns.length) throw new Error('Kimaradt egy Pest megyei város');
+const schema = { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Klímaszerelés', name: 'Klímaszerelés Pest megye', url: 'https://klimaepito.hu/pest-megye', provider: { '@type': 'HVACBusiness', name: SITE.name, telephone: SITE.phoneTel, url: 'https://klimaepito.hu/' }, areaServed: { '@type': 'AdministrativeArea', name: 'Pest megye' } };
+---
+<BaseLayout title="Klímaszerelés Pest megye minden városában | Klímaépítő.hu" description={`Klíma telepítés, javítás és tisztítás Pest megye mind az ${pestTowns.length} városában. Válassza ki a települést, és kérjen tételes árajánlatot. ${SITE.phone}`} canonical="/pest-megye" schema={schema} breadcrumbs={[{ name: 'Pest megye', url: '/pest-megye' }]}>
+  <PageHero label="Hol dolgozunk" image="/images/site/hero-telepites.webp" imageAlt="Klímaszerelő munka közben" crumbs={[{ name: 'Pest megye', href: '/pest-megye' }]}>
+    <Fragment slot="title">Klímaszerelés Pest megye</Fragment>
+    <Fragment slot="sub">Pest megye mind az {pestTowns.length} városában vállalunk klímatelepítést, javítást és tisztítást. Válassza ki a települést.</Fragment>
+  </PageHero>
+  <section class="section"><div class="wrap list">
+    {groups.map((g) => (
+      <div class="card" data-reveal>
+        <h2 class="h3">{g.title}</h2><p>{g.text}</p>
+        <ul>{g.items.map((t) => <li><a href={townUrl(t)}>{t.name}</a></li>)}</ul>
+      </div>
+    ))}
+    <div class="card" data-reveal><h2 class="h3">Kisebb községben lakik?</h2><p>A városok közötti településekre is kimegyünk. Írja meg a címet az ajánlatkérőben, és megmondjuk, mikor tudunk érkezni, és milyen feltételekkel.</p><a href="/ajanlatkeres" class="btn btn-primary">Ajánlatot kérek</a></div>
+  </div></section>
+  <PlaceLinks title="További területek" links={[{ name: 'Budapest kerületei', href: '/teruletek' }, { name: 'Fejér megye', href: '/fejer-megye' }, { name: 'Székesfehérvár', href: '/fejer-megye/szekesfehervar' }]} />
+  <CtaBanner title="Melyik városban kellene a klíma?" text="Hívjon minket, vagy kérjen tételes, kötelezettségmentes ajánlatot." />
+</BaseLayout>
+<style>
+  .list { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .card { padding: 32px; border-radius: 24px; background: var(--surface); }
+  .card p { color: var(--muted); margin: 10px 0 20px; }
+  ul { display: flex; flex-wrap: wrap; gap: 8px; }
+  li a { display: block; padding: 10px 16px; border-radius: 100px; background: #fff; transition: background 0.3s var(--ease), color 0.3s var(--ease); }
+  li a:hover { background: var(--ember); color: #fff; }
+  @media (max-width: 809px) { .list { grid-template-columns: 1fr; } .card { padding: 24px 20px; } }
+</style>

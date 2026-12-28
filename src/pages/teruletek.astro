@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import PlaceLinks from '../components/PlaceLinks.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { districts } from '../data/districts';
+import { fejerTowns, pestTowns, townUrl } from '../lib/towns';
+---
+<BaseLayout title="Hol dolgozunk? Budapest, Pest és Fejér megye | Klímaépítő.hu" description="Klímaszerelés Budapest mind a 23 kerületében, Pest megye összes városában, Székesfehérváron és Fejér megyében. Keresse meg a települését." canonical="/teruletek" breadcrumbs={[{ name: 'Területek', url: '/teruletek' }]}>
+  <PageHero label="Hol dolgozunk" image="/images/site/hero-kerulet.webp" imageAlt="Kültéri klímaegység egy ház homlokzatán" crumbs={[{ name: 'Területek', href: '/teruletek' }]}>
+    <Fragment slot="title">Budapest, Pest és Fejér megye</Fragment>
+    <Fragment slot="sub">Válassza ki a kerületet vagy a várost, és nézze meg, mire érdemes ott figyelni klímaszerelésnél.</Fragment>
+  </PageHero>
+  <PlaceLinks title="Budapest kerületei" links={districts.map((d) => ({ name: `${d.name}, ${d.neighborhoods[0]}`, href: `/budapest/${d.slug}` }))} />
+  <PlaceLinks title="Pest megye városai" links={pestTowns.map((t) => ({ name: t.name, href: townUrl(t) }))} />
+  <PlaceLinks title="Fejér megye" links={[{ name: 'Székesfehérvár', href: '/fejer-megye/szekesfehervar' }, { name: `Fejér megye további ${fejerTowns.length} városa`, href: '/fejer-megye' }]} />
+  <CtaBanner title="Nem találja a települését?" text="Hívjon minket, és megmondjuk, ki tudunk-e menni, és mikor." />
+</BaseLayout>

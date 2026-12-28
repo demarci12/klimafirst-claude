@@ -50,10 +50,12 @@ const localBusinessSchema = {
     latitude: 47.4979,
     longitude: 19.0402,
   },
-  areaServed: {
-    '@type': 'City',
-    name: 'Budapest és környéke',
-  },
+  areaServed: [
+    { '@type': 'City', name: 'Budapest' },
+    { '@type': 'City', name: 'Székesfehérvár' },
+    { '@type': 'AdministrativeArea', name: 'Pest megye' },
+    { '@type': 'AdministrativeArea', name: 'Fejér megye' },
+  ],
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',

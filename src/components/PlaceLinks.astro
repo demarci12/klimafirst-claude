@@ -1,0 +1,15 @@
+---
+export interface Props { title: string; links: { name: string; href: string }[]; tight?: boolean }
+const { title, links } = Astro.props;
+---
+<section class="section">
+  <div class="wrap">
+    <h2 class="h3">{title}</h2>
+    <ul>{links.map((l) => <li><a href={l.href}>{l.name}</a></li>)}</ul>
+  </div>
+</section>
+<style>
+  ul { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  a { display: block; padding: 11px 20px; border-radius: 100px; background: var(--surface); transition: background 0.3s var(--ease), color 0.3s var(--ease); }
+  a:hover { background: var(--ember); color: #fff; }
+</style>

@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PlaceLinks from '../../components/PlaceLinks.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { fejerTowns } from '../../lib/towns';
+import { getSite } from '../../lib/getSite';
+const SITE = await getSite();
+const schema = { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Klímaszerelés', name: 'Klímaszerelés Fejér megye', url: 'https://klimaepito.hu/fejer-megye', provider: { '@type': 'HVACBusiness', name: SITE.name, telephone: SITE.phoneTel, url: 'https://klimaepito.hu/' }, areaServed: { '@type': 'AdministrativeArea', name: 'Fejér megye' } };
+---
+<BaseLayout title="Klímaszerelés Fejér megye: telepítés, javítás | Klímaépítő.hu" description={`Klíma telepítés, javítás és tisztítás Fejér megyében: Székesfehérvár, Dunaújváros, Mór, Bicske, Gárdony és környéke. ${SITE.phone}`} canonical="/fejer-megye" schema={schema} breadcrumbs={[{ name: 'Fejér megye', url: '/fejer-megye' }]}>
+  <PageHero label="Hol dolgozunk" image="/images/site/hero-telepites.webp" imageAlt="Klímaszerelő munka közben" crumbs={[{ name: 'Fejér megye', href: '/fejer-megye' }]}>
+    <Fragment slot="title">Klímaszerelés Fejér megye</Fragment>
+    <Fragment slot="sub">Klímatelepítés, javítás és tisztítás Székesfehérváron és a megye többi városában, előre egyeztetett időpontban.</Fragment>
+  </PageHero>
+  <section class="section"><div class="wrap">
+    <div class="prose-klima intro">
+      <h2>A Velencei-tótól Dunaújvárosig</h2>
+      <p>Fejér megyében nagyon eltérő épületekbe kell klíma. Székesfehérváron és Dunaújvárosban a lakótelepi lakásoknál a homlokzat és a társasházi hozzájárulás a kiindulópont. A Velencei-tó környékén sok a nyaraló, ahol a hosszabb szünet utáni tisztítás és újraindítás fontos. A Mezőföld nyílt, szeles településein a por miatt kell gyakrabban átmosni a gépet.</p>
+      <p>A legtöbb kérdést már telefonon, fotók alapján tisztázni lehet: hova kerüljön a kültéri egység, mekkora a helyiség, és van-e hozzá külön elektromos áramkör. Így a kiszállás ténylegesen a munkával telik.</p>
+      <p><a href="/fejer-megye/szekesfehervar">Klímaszerelés Székesfehérváron, részletesen</a></p>
+    </div>
+    <h2 class="h3">Városok, ahol vállalunk munkát</h2>
+    <ul>{fejerTowns.map((t) => <li><strong>{t.name}</strong><span>{t.place}</span></li>)}</ul>
+  </div></section>
+  <PlaceLinks title="További területek" links={[{ name: 'Székesfehérvár', href: '/fejer-megye/szekesfehervar' }, { name: 'Pest megye', href: '/pest-megye' }, { name: 'Budapest kerületei', href: '/teruletek' }]} />
+  <CtaBanner title="Fejér megyében kellene a klíma?" text="Hívjon minket, vagy kérjen tételes, kötelezettségmentes ajánlatot." />
+</BaseLayout>
+<style>
+  .intro { max-width: 800px; margin-bottom: 56px; }
+  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 24px; }
+  li { display: grid; gap: 4px; padding: 20px; border-radius: 16px; background: var(--surface); }
+  li strong { font-weight: 500; }
+  li span { font-size: 15px; color: var(--muted); }
+</style>

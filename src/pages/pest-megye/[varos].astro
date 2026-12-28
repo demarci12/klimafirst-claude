@@ -1,0 +1,7 @@
+---
+import TownPage from '../../components/TownPage.astro';
+import { pestTowns, type Town } from '../../lib/towns';
+export const getStaticPaths = () => pestTowns.map((town) => ({ params: { varos: town.slug }, props: { town } }));
+const { town } = Astro.props as { town: Town };
+---
+<TownPage town={town} />

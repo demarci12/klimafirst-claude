@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import LocalBody from './LocalBody.astro';
+import PlaceLinks from './PlaceLinks.astro';
+import FAQ from './FAQ.astro';
+import CtaBanner from './CtaBanner.astro';
+import pricing from '../data/pricing.json';
+import { getSite } from '../lib/getSite';
+import { bySlug, towns, townUrl, type Town } from '../lib/towns';
+export interface Props { town: Town }
+const { town: t } = Astro.props;
+const SITE = await getSite();
+const county = `${t.county} megye`;
+const hub = t.county === 'Pest' ? '/pest-megye' : '/fejer-megye';
+const url = townUrl(t);
+const near = t.near.map(bySlug);
+const install = pricing.installPrices[0];
+const wash = pricing.servicePrices.find((p) => p.service === 'Klíma mosás és fertőtlenítés')!;
+const has = (k: string) => t.topics.includes(k);
+const adj = t.adj.charAt(0).toUpperCase() + t.adj.slice(1);
+
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Klímaszerelés, klímajavítás és klímatisztítás',
+  name: `Klímaszerelés ${t.name}`, url: `https://klimaepito.hu${url}`,
+  provider: { '@type': 'HVACBusiness', name: SITE.name, telephone: SITE.phoneTel, email: SITE.email, url: 'https://klimaepito.hu/' },
+  areaServed: { '@type': 'City', name: t.name, geo: { '@type': 'GeoCoordinates', latitude: t.lat, longitude: t.lng }, containedInPlace: { '@type': 'AdministrativeArea', name: county } },
+};
+const faqs = [
+  { question: `Mennyibe kerül a klímaszerelés ${t.loc}?`, answer: `Egy 3,5 kW-os split klíma telepítésének munkadíja ${install.price} Ft ${install.note}, a készülék ára nélkül. A pontos összeg a csövezés hosszától, a falazattól és a kültéri egység helyétől függ, ezért tételes ajánlatot adunk.` },
+  { question: `Hogyan zajlik a kiszállás ${t.loc}?`, answer: `Telefonon vagy az űrlapon egyeztetünk időpontot. ${adj} címnél a felmérés és a kiszállás feltételeit a látogatás előtt megmondjuk, így nem éri meglepetés.` },
+  has('tarsashaz')
+    ? { question: `Kell engedély a klímához egy ${t.adj} társasházban?`, answer: 'Ha a kültéri egység a homlokzatra vagy más közös részre kerül, társasházi hozzájárulás kellhet. A pontos szabályt a közös képviselő és a társasház szabályzata adja meg, ezért a gép megvétele előtt kérdezzen rá.' }
+    : has('memlek')
+    ? { question: `Felszerelhető a kültéri egység ${t.loc} az utcai homlokzatra?`, answer: 'Védett épületnél vagy településképi szempontból kiemelt területen ez korlátozott lehet. Az önkormányzat településképi előírásait érdemes előre megnézni. Sokszor az udvari oldal a legegyszerűbb megoldás.' }
+    : { question: `Mekkora klíma kell egy ${t.adj} házba?`, answer: 'Az alapterület csak kiindulópont. Számít a szigetelés, az ablakok mérete, a tájolás, a belmagasság és az is, hogy fűtésre is használná-e. A felmérésnél helyiségenként számolunk.' },
+  { question: `Klímatisztítást és javítást is vállalnak ${t.loc}?`, answer: `Igen. A klíma mosása és fertőtlenítése ${wash.price} Ft ${wash.note} beltéri egységenként. Hiba esetén írja meg a készülék márkáját és a kijelzett hibakódot, mert ez felgyorsítja a javítást.` },
+];
+---
+<BaseLayout
+  title={`Klímaszerelés, klímatisztítás ${t.name} | Klímaépítő.hu`}
+  description={`Klímaszerelés ${t.loc}: telepítés, javítás, tisztítás és fűtés klímával. Tételes, ingyenes árajánlat. Hívjon: ${SITE.phone}`}
+  canonical={url} schema={schema} breadcrumbs={[{ name: county, url: hub }, { name: t.name, url }]}
+>
+  <PageHero label={county} image="/images/site/hero-kerulet.webp" imageAlt="Kültéri klímaegység egy ház homlokzatán" crumbs={[{ name: county, href: hub }, { name: t.name, href: url }]}>
+    <Fragment slot="title">Klímaszerelés {t.name}</Fragment>
+    <Fragment slot="sub">Klíma telepítés, javítás és tisztítás {t.loc}. Előre egyeztetett időpont, tételes árajánlat, 2 év garancia a munkára.</Fragment>
+  </PageHero>
+  <LocalBody place={t.name} loc={t.loc} paragraphs={[t.text]} parts={t.parts} topicKeys={t.topics} photo={towns.indexOf(t)}
+    info={[['Település', `${t.zip} ${t.name}`], ['Járás', `${t.district} járás, ${county}`], ['Időpont', 'Előzetes egyeztetéssel'], ['Garancia a munkára', '2 év']]} />
+  <FAQ items={faqs} title={`Gyakori kérdések: ${t.name}`} />
+  <PlaceLinks title={t.county === 'Pest' ? 'Klímaszerelés a közelben' : 'További területek'} links={[...(t.county === 'Pest' ? near.map((x) => ({ name: x.name, href: townUrl(x) })) : [{ name: 'Pest megye városai', href: '/pest-megye' }]), { name: `${county} összes városa`, href: hub }, { name: 'Budapest kerületei', href: '/teruletek' }]} />
+  <CtaBanner title={`Klímát szeretne ${t.loc}?`} text="Írja meg, milyen helyiségbe kellene, vagy hívjon minket. Tételes, kötelezettségmentes ajánlatot adunk." />
+</BaseLayout>
