@@ -101,6 +101,7 @@ const uid = Math.random().toString(36).slice(2, 8);
         <button type="button" class="quiz-submit w-full bg-orange-500 hover:bg-orange-600 text-white btn btn-primary">
           Árajánlatot Kérek 
         </button>
+        <p data-error role="alert" class="hidden rounded-xl bg-orange-50 px-4 py-3 text-sm text-gray-900"></p>
         <p class="text-xs text-gray-400 text-center">Adatait bizalmasan kezeljük</p>
       </div>
     </div>
@@ -118,6 +119,8 @@ const uid = Math.random().toString(36).slice(2, 8);
 </div>
 
 <script>
+  import { sendLead } from '../lib/sendLead';
+
   document.querySelectorAll('[data-quiz-uid]').forEach((card) => {
     const answers: Record<string, string> = {};
     let current = 1;
@@ -169,26 +172,18 @@ const uid = Math.random().toString(36).slice(2, 8);
     card.querySelector('.quiz-submit')?.addEventListener('click', async () => {
       const name = (card.querySelector('.quiz-name') as HTMLInputElement).value.trim();
       const phone = (card.querySelector('.quiz-phone') as HTMLInputElement).value.trim();
-      if (!name || !phone) {
-        alert('Kérem adja meg nevét és telefonszámát!');
-        return;
-      }
+      const errorBox = card.querySelector('[data-error]') as HTMLElement;
+      const fail = (msg: string) => { errorBox.textContent = msg; errorBox.classList.remove('hidden'); };
+      errorBox.classList.add('hidden');
+      if (!name || !phone) return fail('Kérjük, adja meg a nevét és a telefonszámát.');
+
       const submitBtn = card.querySelector('.quiz-submit') as HTMLButtonElement;
       submitBtn.textContent = 'Küldés...';
       submitBtn.disabled = true;
-
-      try {
-        await fetch('/api/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            ...answers,
-            name,
-            phone,
-            email: (card.querySelector('.quiz-email') as HTMLInputElement).value,
-          }),
-        });
-      } catch {}
+      const error = await sendLead({ ...answers, name, phone, email: (card.querySelector('.quiz-email') as HTMLInputElement).value });
+      submitBtn.textContent = 'Árajánlatot Kérek';
+      submitBtn.disabled = false;
+      if (error) return fail(error);
 
       show('success');
     });

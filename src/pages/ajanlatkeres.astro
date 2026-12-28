@@ -130,16 +130,12 @@ const SITE = await getSite();
                 <input type="email" id="q-email" name="email" placeholder="E-mail (opcionális)" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 text-sm focus:outline-none focus:border-orange-400 transition-colors" />
               </div>
               <div>
-                <select id="q-district" name="district" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 text-sm focus:outline-none focus:border-orange-400 bg-white transition-colors text-gray-500">
-                  <option value="">Budapest – kerület (opcionális)</option>
-                  {Array.from({ length: 23 }, (_, i) => i + 1).map((n) => (
-                    <option value={`${n}. kerület`}>Budapest {n}. kerület</option>
-                  ))}
-                </select>
+                <input type="text" id="q-place" name="place" placeholder="Település vagy kerület (opcionális)" autocomplete="address-level2" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 text-sm focus:outline-none focus:border-orange-400 transition-colors" />
               </div>
               <button id="submit-btn" type="button" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3.5 px-6 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg mt-1">
                 Árajánlatot Kérek 
               </button>
+              <p id="q-error" role="alert" class="hidden rounded-xl bg-orange-50 px-4 py-3 text-sm text-gray-900"></p>
               <p class="text-xs text-gray-400 text-center">Adatait bizalmasan kezeljük. Telefonos vagy e-mailes visszahívást is vállalunk.</p>
             </div>
           </div>
@@ -186,6 +182,8 @@ const SITE = await getSite();
   </section>
 
   <script>
+    import { sendLead } from '../lib/sendLead';
+
     const answers: Record<string, string> = {};
     let currentStep = 1;
     const totalSteps = 4;
@@ -239,30 +237,19 @@ const SITE = await getSite();
       const name = (document.getElementById('q-name') as HTMLInputElement).value.trim();
       const phone = (document.getElementById('q-phone') as HTMLInputElement).value.trim();
 
-      if (!name || !phone) {
-        alert('Kérem adja meg nevét és telefonszámát!');
-        return;
-      }
+      const errorBox = document.getElementById('q-error') as HTMLElement;
+      const fail = (msg: string) => { errorBox.textContent = msg; errorBox.classList.remove('hidden'); };
+      errorBox.classList.add('hidden');
+      if (!name || !phone) return fail('Kérjük, adja meg a nevét és a telefonszámát.');
 
       const btn = document.getElementById('submit-btn') as HTMLButtonElement;
       btn.textContent = 'Küldés...';
       btn.disabled = true;
-
-      const payload = {
-        ...answers,
-        name,
-        phone,
-        email: (document.getElementById('q-email') as HTMLInputElement).value,
-        district: (document.getElementById('q-district') as HTMLSelectElement).value,
-      };
-
-      try {
-        await fetch('/api/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        });
-      } catch {}
+      const value = (id: string) => (document.getElementById(id) as HTMLInputElement).value;
+      const error = await sendLead({ ...answers, name, phone, email: value('q-email'), place: value('q-place'), website: (document.querySelector('input[name="website"]') as HTMLInputElement).value });
+      btn.textContent = 'Árajánlatot Kérek';
+      btn.disabled = false;
+      if (error) return fail(error);
 
       showStep(5);
     });
