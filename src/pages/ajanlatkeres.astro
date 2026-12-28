@@ -1,4 +1,6 @@
 ---
+import Tag from '../components/Tag.astro';
+import { Icon } from 'astro-icon/components';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getSite } from '../lib/getSite';
 const SITE = await getSite();
@@ -11,16 +13,15 @@ const SITE = await getSite();
   breadcrumbs={[{ name: 'Árajánlat Kérés', url: '/ajanlatkeres' }]}
 >
 
-  <section class="min-h-screen bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800 flex items-center justify-center px-4 py-12">
-    <div class="w-full max-w-lg">
+  <section class="quote-hero flex items-center justify-center px-4 py-12">
+    <div class="waves"></div><div class="fan"></div>
+    <div class="relative w-full max-w-xl">
 
       <!-- Header -->
       <div class="text-center mb-8">
-        <div class="inline-flex items-center gap-2 bg-orange-500/20 text-orange-300 text-xs font-semibold px-3 py-1.5 rounded-full mb-4 uppercase tracking-widest">
-          Ingyenes · Kötelezettségmentes
-        </div>
-        <h1 class="text-2xl md:text-3xl font-extrabold text-white mb-2">Klíma Árajánlat Kérése</h1>
-        <p class="text-blue-300 text-sm">3 gyors kérdés + elérhetőség → mihamarabb visszahívjuk</p>
+        <div class="mb-5"><Tag light>Ingyenes · Kötelezettségmentes</Tag></div>
+        <h1 class="h1-page text-white mb-3">Klíma Árajánlat Kérése</h1>
+        <p class="text-mist">3 gyors kérdés + elérhetőség → mihamarabb visszahívjuk</p>
       </div>
 
       <!-- Quiz card -->
@@ -48,10 +49,10 @@ const SITE = await getSite();
             <h2 class="text-lg font-bold text-gray-900 mb-4">Milyen szolgáltatásra van szüksége?</h2>
             <div class="grid grid-cols-2 gap-3">
               {[
-                { val: 'telepites', icon: '🔧', label: 'Klíma telepítés' },
-                { val: 'javitas', icon: '⚙️', label: 'Klíma javítás' },
-                { val: 'tisztitas', icon: '✨', label: 'Klíma tisztítás' },
-                { val: 'futes', icon: '🔥', label: 'Fűtés klímával' },
+                { val: 'telepites', icon: 'lucide:wrench', label: 'Klíma telepítés' },
+                { val: 'javitas', icon: 'lucide:settings', label: 'Klíma javítás' },
+                { val: 'tisztitas', icon: 'lucide:sparkles', label: 'Klíma tisztítás' },
+                { val: 'futes', icon: 'lucide:flame', label: 'Fűtés klímával' },
               ].map(opt => (
                 <button
                   type="button"
@@ -59,7 +60,7 @@ const SITE = await getSite();
                   data-step="1"
                   data-value={opt.val}
                 >
-                  <span class="text-2xl">{opt.icon}</span>
+                  <span class="badge"><Icon name={opt.icon} aria-hidden="true" /></span>
                   <span class="text-sm font-semibold text-gray-700 group-hover:text-orange-700 leading-tight">{opt.label}</span>
                 </button>
               ))}
@@ -71,10 +72,10 @@ const SITE = await getSite();
             <h2 class="text-lg font-bold text-gray-900 mb-4">Hány helyiségbe kerülne a klíma?</h2>
             <div class="grid grid-cols-2 gap-3">
               {[
-                { val: '1', icon: '🏠', label: '1 helyiség' },
-                { val: '2', icon: '🏡', label: '2 helyiség' },
-                { val: '3', icon: '🏘️', label: '3 helyiség' },
-                { val: '4+', icon: '🏢', label: '4 vagy több' },
+                { val: '1', icon: 'lucide:house', label: '1 helyiség' },
+                { val: '2', icon: 'lucide:house-plus', label: '2 helyiség' },
+                { val: '3', icon: 'lucide:building', label: '3 helyiség' },
+                { val: '4+', icon: 'lucide:building-2', label: '4 vagy több' },
               ].map(opt => (
                 <button
                   type="button"
@@ -82,7 +83,7 @@ const SITE = await getSite();
                   data-step="2"
                   data-value={opt.val}
                 >
-                  <span class="text-2xl">{opt.icon}</span>
+                  <span class="badge"><Icon name={opt.icon} aria-hidden="true" /></span>
                   <span class="text-sm font-semibold text-gray-700 group-hover:text-orange-700">{opt.label}</span>
                 </button>
               ))}
@@ -94,10 +95,10 @@ const SITE = await getSite();
             <h2 class="text-lg font-bold text-gray-900 mb-4">Mikor lenne szükséges?</h2>
             <div class="grid grid-cols-2 gap-3">
               {[
-                { val: 'asap', icon: '⚡', label: 'Minél előbb' },
-                { val: '1het', icon: '📅', label: '1 héten belül' },
-                { val: '1ho', icon: '🗓️', label: '1 hónapon belül' },
-                { val: 'kesobb', icon: '💭', label: 'Csak tájékozódnék' },
+                { val: 'asap', icon: 'lucide:zap', label: 'Minél előbb' },
+                { val: '1het', icon: 'lucide:calendar', label: '1 héten belül' },
+                { val: '1ho', icon: 'lucide:calendar-days', label: '1 hónapon belül' },
+                { val: 'kesobb', icon: 'lucide:message-circle', label: 'Csak tájékozódnék' },
               ].map(opt => (
                 <button
                   type="button"
@@ -105,7 +106,7 @@ const SITE = await getSite();
                   data-step="3"
                   data-value={opt.val}
                 >
-                  <span class="text-2xl">{opt.icon}</span>
+                  <span class="badge"><Icon name={opt.icon} aria-hidden="true" /></span>
                   <span class="text-sm font-semibold text-gray-700 group-hover:text-orange-700">{opt.label}</span>
                 </button>
               ))}
@@ -137,18 +138,18 @@ const SITE = await getSite();
                 </select>
               </div>
               <button id="submit-btn" type="button" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3.5 px-6 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg mt-1">
-                Árajánlatot Kérek →
+                Árajánlatot Kérek 
               </button>
-              <p class="text-xs text-gray-400 text-center">🔒 Adatait bizalmasan kezeljük. Telefonos vagy e-mailes visszahívást is vállalunk.</p>
+              <p class="text-xs text-gray-400 text-center">Adatait bizalmasan kezeljük. Telefonos vagy e-mailes visszahívást is vállalunk.</p>
             </div>
           </div>
 
           <!-- SUCCESS -->
           <div id="step-success" class="quiz-step hidden text-center py-4">
-            <div class="text-5xl mb-4">✅</div>
+            <span class="badge mb-4"><Icon name="lucide:check" aria-hidden="true" /></span>
             <h2 class="text-xl font-bold text-gray-900 mb-2">Köszönjük!</h2>
             <p class="text-gray-600 text-sm mb-6">Árajánlatkérését megkaptuk. Mihamarabb felvesszük Önnel a kapcsolatot a megadott elérhetőségen.</p>
-            <a href="/" class="inline-block bg-blue-900 text-white px-6 py-3 rounded-xl text-sm font-bold hover:bg-blue-800 transition-colors">← Vissza a főoldalra</a>
+            <a href="/" class="inline-block bg-blue-900 text-white px-6 py-3 rounded-full text-sm font-bold hover:bg-blue-800 transition-colors">← Vissza a főoldalra</a>
           </div>
 
           <!-- Back button -->
@@ -205,7 +206,7 @@ const SITE = await getSite();
       stepLabel.textContent = n <= totalSteps ? `${n}. lépés / ${totalSteps}` : 'Kész!';
 
       dots.forEach((dot, i) => {
-        dot.style.backgroundColor = i < n ? '#f97316' : '#e5e7eb';
+        dot.style.backgroundColor = i < n ? '#d03a10' : '#e3e5e8';
       });
 
       backBtn?.classList.toggle('hidden', n <= 1 || n > totalSteps);
@@ -269,4 +270,8 @@ const SITE = await getSite();
     showStep(1);
   </script>
 
+  <style>
+    .quote-hero { position: relative; overflow: hidden; margin: 16px 24px; padding-block: 72px; border-radius: 28px; background: var(--ink-2); }
+    @media (max-width: 809px) { .quote-hero { margin: 8px 12px; padding-block: 40px; border-radius: 24px; } }
+  </style>
 </BaseLayout>

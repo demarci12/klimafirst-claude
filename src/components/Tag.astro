@@ -1,0 +1,6 @@
+---
+import { Icon } from 'astro-icon/components';
+export interface Props { light?: boolean }
+const { light = false } = Astro.props;
+---
+<span class:list={['tag', { light }]}><Icon name="lucide:snowflake" aria-hidden="true" /><slot /></span>

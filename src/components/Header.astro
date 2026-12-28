@@ -1,277 +1,186 @@
 ---
+import { Icon } from 'astro-icon/components';
+import Logo from './Logo.astro';
 import { getSite } from '../lib/getSite';
 const SITE = await getSite();
 
 const navLinks = [
   {
     label: 'Szolgáltatások',
-    href: '/szolgaltatasok/klima-telepites',
+    match: '/szolgaltatasok',
     children: [
-      { label: 'Klíma Telepítés', href: '/szolgaltatasok/klima-telepites', icon: '🔧' },
-      { label: 'Klíma Javítás', href: '/szolgaltatasok/klima-javitas', icon: '⚙️' },
-      { label: 'Klíma Tisztítás', href: '/szolgaltatasok/klima-tisztitas', icon: '✨' },
-      { label: 'Fűtés Klímával', href: '/szolgaltatasok/futes-klimaval', icon: '🔥' },
+      { label: 'Klíma telepítés', href: '/szolgaltatasok/klima-telepites' },
+      { label: 'Klíma javítás', href: '/szolgaltatasok/klima-javitas' },
+      { label: 'Klíma tisztítás', href: '/szolgaltatasok/klima-tisztitas' },
+      { label: 'Fűtés klímával', href: '/szolgaltatasok/futes-klimaval' },
     ],
   },
-  { label: 'Árak', href: '/arak' },
+  { label: 'Árak', match: '/arak', href: '/arak' },
   {
     label: 'Készülékek',
-    href: '/keszulekek',
+    match: '/keszulekek',
     children: [
-      { label: 'Összes márka', href: '/keszulekek', icon: '📋' },
-      { label: 'Fisher Klíma', href: '/keszulekek/fisher-klima', icon: '❄️' },
-      { label: 'Fujitsu Klíma', href: '/keszulekek/fujitsu-klima', icon: '❄️' },
-      { label: 'Toshiba Klíma', href: '/keszulekek/toshiba-klima', icon: '❄️' },
+      { label: 'Összes márka', href: '/keszulekek' },
+      { label: 'Fisher klíma', href: '/keszulekek/fisher-klima' },
+      { label: 'Fujitsu klíma', href: '/keszulekek/fujitsu-klima' },
+      { label: 'Toshiba klíma', href: '/keszulekek/toshiba-klima' },
     ],
   },
-  { label: 'Referenciák', href: '/referenciak' },
-  { label: 'Tudástár', href: '/tudastar' },
-  { label: 'Rólunk', href: '/rolunk' },
+  { label: 'Referenciák', match: '/referenciak', href: '/referenciak' },
+  { label: 'Tudástár', match: '/tudastar', href: '/tudastar' },
+  { label: 'Rólunk', match: '/rolunk', href: '/rolunk' },
+  { label: 'Kapcsolat', match: '/kapcsolat', href: '/kapcsolat' },
 ];
 
-const currentPath = Astro.url.pathname;
+const path = Astro.url.pathname.replace(/\/$/, '');
+const active = (m: string) => path === m || path.startsWith(`${m}/`);
 ---
 
-<header class="w-full bg-white sticky top-0 z-50 border-b border-slate-100" id="site-header">
-  <!-- Top bar -->
-  <div class="bg-blue-900 text-white text-xs py-2">
-    <div class="container mx-auto px-4 flex justify-between items-center">
-      <div class="hidden sm:flex items-center gap-4 text-blue-200">
-        <span class="flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-orange-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
-          </svg>
-          Budapest – mind a 23 kerületben
-        </span>
-        <span class="text-blue-600">|</span>
-        <span class="flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          H–P 8:00–18:00 · Szo 9:00–14:00
-        </span>
-      </div>
-      <a
-        href={`tel:${SITE.phoneTel}`}
-        class="font-bold text-orange-400 hover:text-orange-300 transition-colors flex items-center gap-1.5 ml-auto sm:ml-0"
-        aria-label={`Hívjon minket: ${SITE.phone}`}
-      >
-        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-          <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
-        </svg>
-        {SITE.phone}
-      </a>
-    </div>
-  </div>
+<div class="announce">
+  <p>Klímát szereltetne? Kérjen ingyenes helyszíni felmérést.</p>
+  <a href={`tel:${SITE.phoneTel}`}>Hívjon: {SITE.phone}</a>
+</div>
 
-  <!-- Main nav -->
-  <nav class="container mx-auto px-4 h-16 flex items-center justify-between" aria-label="Főnavigáció">
-    <!-- Logo -->
-    <a href="/" class="flex items-center gap-3 group flex-shrink-0" aria-label="Klímaépítő.hu – Főoldal">
-      <div class="relative w-10 h-10 flex-shrink-0">
-        <div class="absolute inset-0 rounded-xl bg-gradient-to-br from-blue-600 to-blue-800 shadow-md group-hover:from-blue-500 group-hover:to-blue-700 transition-all duration-300"></div>
-        <div class="absolute inset-0 flex items-center justify-center">
-          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
-          </svg>
-        </div>
-        <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-orange-500 rounded-full border-2 border-white"></span>
-      </div>
-      <div class="leading-tight">
-        <div class="text-[17px] font-extrabold text-slate-900 tracking-tight leading-none">Klímaépítő<span class="text-orange-500">.hu</span></div>
-        <div class="text-[10px] text-slate-400 font-medium uppercase tracking-widest leading-none mt-0.5">{SITE.tagline}</div>
-      </div>
-    </a>
+<header class="site-header" id="site-header">
+  <div class="bar">
+    <Logo />
 
-    <!-- Desktop nav -->
-    <ul class="hidden lg:flex items-center gap-0.5" role="list">
-      {navLinks.map((link) => (
-        <li class="relative group" role="listitem">
-          {link.children ? (
-            <>
-              <button
-                class={`px-3.5 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1 ${
-                  currentPath.startsWith(link.href)
-                    ? 'text-blue-700 bg-blue-50'
-                    : 'text-gray-700 hover:text-blue-900 hover:bg-gray-50'
-                }`}
-                aria-expanded="false"
-                aria-haspopup="true"
-              >
-                {link.label}
-                <svg class="w-3.5 h-3.5 text-gray-400 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-              <div class="absolute top-full left-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-gray-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto">
-                <ul role="menu">
-                  {link.children.map((child) => (
-                    <li role="menuitem">
-                      <a
-                        href={child.href}
-                        class={`flex items-center gap-3 px-4 py-2.5 text-sm transition-colors ${
-                          currentPath === child.href
-                            ? 'text-blue-900 bg-blue-50 font-medium'
-                            : 'text-gray-700 hover:text-blue-900 hover:bg-gray-50'
-                        }`}
-                      >
-                        <span class="text-base" aria-hidden="true">{child.icon}</span>
-                        {child.label}
-                      </a>
-                    </li>
+    <nav class="desktop" aria-label="Főnavigáció">
+      <ul>
+        {navLinks.map((l) => (
+          <li class:list={{ 'has-sub': l.children }}>
+            {l.children ? (
+              <>
+                <button type="button" class:list={['link', { on: active(l.match) }]} aria-expanded="false">
+                  {l.label}<Icon name="lucide:chevron-down" aria-hidden="true" />
+                </button>
+                <ul class="sub">
+                  {l.children.map((c) => (
+                    <li><a href={c.href} class:list={{ on: path === c.href }} aria-current={path === c.href ? 'page' : undefined}>{c.label}</a></li>
                   ))}
                 </ul>
-              </div>
-            </>
-          ) : (
-            <a
-              href={link.href}
-              class={`px-3.5 py-2 rounded-lg text-sm font-medium transition-all ${
-                currentPath === link.href
-                  ? 'text-blue-700 bg-blue-50'
-                  : 'text-gray-700 hover:text-blue-900 hover:bg-gray-50'
-              }`}
-            >
-              {link.label}
-            </a>
-          )}
-        </li>
-      ))}
-    </ul>
+              </>
+            ) : (
+              <a href={l.href} class:list={['link', { on: active(l.match) }]} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
 
-    <!-- CTA -->
-    <div class="hidden lg:flex items-center gap-2 flex-shrink-0">
-      <a href={`tel:${SITE.phoneTel}`} class="flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-blue-700 transition-colors px-3 py-2">
-        <svg class="w-4 h-4 text-orange-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-          <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
-        </svg>
-        {SITE.phone}
-      </a>
-      <a
-        href="/ajanlatkeres"
-        class="bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 shadow-sm hover:shadow-md hover:shadow-orange-100 whitespace-nowrap"
-      >
-        Ingyenes felmérés
-      </a>
-    </div>
+    <a href="/ajanlatkeres" class="btn btn-primary cta">Ingyenes felmérés</a>
 
-    <!-- Mobile hamburger -->
-    <button
-      id="mobile-menu-btn"
-      class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 transition-colors"
-      aria-label="Menü megnyitása"
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-    >
-      <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-      </svg>
-      <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-      </svg>
+    <button type="button" class="burger" id="menu-btn" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span><span></span>
     </button>
-  </nav>
+  </div>
 
-  <!-- Scroll progress indicator -->
-  <div class="h-[2px] bg-gradient-to-r from-blue-600 via-blue-500 to-orange-500 scale-x-0 origin-left transition-transform duration-100" id="scroll-progress"></div>
-
-  <!-- Mobile menu -->
-  <div
-    id="mobile-menu"
-    class="lg:hidden hidden border-t border-gray-100 bg-white"
-    role="navigation"
-    aria-label="Mobil navigáció"
-  >
-    <ul class="container mx-auto px-4 py-4 space-y-1" role="list">
-      {navLinks.map((link) => (
-        <li role="listitem">
-          {link.children ? (
-            <details class="group">
-              <summary class="flex items-center justify-between px-3 py-3 rounded-xl text-sm font-semibold text-gray-700 hover:bg-gray-50 cursor-pointer list-none">
-                {link.label}
-                <svg class="w-4 h-4 text-gray-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                </svg>
-              </summary>
-              <ul class="mt-1 ml-3 space-y-0.5 pb-2" role="list">
-                {link.children.map((child) => (
-                  <li role="menuitem">
-                    <a
-                      href={child.href}
-                      class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm text-slate-600 hover:text-blue-700 hover:bg-blue-50 transition-colors"
-                    >
-                      <span aria-hidden="true">{child.icon}</span>
-                      {child.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          ) : (
-            <a
-              href={link.href}
-              class={`block px-3 py-3 rounded-xl text-sm font-semibold transition-colors ${
-                currentPath === link.href
-                  ? 'text-blue-700 bg-blue-50'
-                  : 'text-gray-700 hover:text-blue-900 hover:bg-gray-50'
-              }`}
-            >
-              {link.label}
-            </a>
-          )}
-        </li>
-      ))}
-      <li class="pt-3 border-t border-gray-100 space-y-2">
-        <a
-          href="/ajanlatkeres"
-          class="block w-full bg-orange-500 hover:bg-orange-600 text-white px-4 py-3.5 rounded-xl text-sm font-bold text-center transition-colors shadow-sm"
-        >
-          Ingyenes felmérés kérése
-        </a>
-        <a
-          href={`tel:${SITE.phoneTel}`}
-          class="flex items-center justify-center gap-2 w-full border-2 border-gray-200 text-slate-700 px-4 py-3 rounded-xl text-sm font-bold text-center transition-colors hover:border-blue-300 hover:text-blue-700"
-        >
-          <svg class="w-4 h-4 text-orange-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
-          </svg>
-          {SITE.phone}
-        </a>
-      </li>
-    </ul>
+  <div class="mobile" id="mobile-menu" inert>
+    <nav aria-label="Mobil navigáció">
+      <ul>
+        {navLinks.map((l) => (
+          <li>
+            {l.children ? (
+              <details>
+                <summary class:list={{ on: active(l.match) }}>{l.label}<Icon name="lucide:chevron-down" aria-hidden="true" /></summary>
+                <ul>{l.children.map((c) => <li><a href={c.href} class:list={{ on: path === c.href }}>{c.label}</a></li>)}</ul>
+              </details>
+            ) : (
+              <a href={l.href} class:list={{ on: active(l.match) }}>{l.label}</a>
+            )}
+          </li>
+        ))}
+        <li class="m-cta"><a href="/ajanlatkeres" class="btn btn-primary">Ingyenes felmérés</a></li>
+      </ul>
+    </nav>
   </div>
 </header>
 
+<style>
+  .announce { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 10px; padding: 10px 20px; background: var(--ink); color: var(--mist); text-align: center; }
+  .announce p { font-size: 14px; line-height: 1.5; }
+  .announce a { font-size: 16px; line-height: 1.4; font-weight: 500; transition: color 0.3s var(--ease); }
+  .announce a:hover { color: #fff; }
+
+  .site-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 84px; padding-inline: 40px; }
+  .desktop > ul { display: flex; gap: 28px; }
+  .link { display: inline-flex; align-items: center; gap: 4px; padding-block: 12px; font-size: 16px; line-height: 1.4; font-weight: 500; letter-spacing: -0.02em; white-space: nowrap; transition: color 0.3s var(--ease); }
+  .link :global(svg) { width: 14px; height: 14px; transition: transform 0.3s var(--ease); }
+  .link:hover, .on, .sub a:hover { color: var(--ember); }
+
+  .has-sub { position: relative; }
+  .sub { position: absolute; top: 100%; left: -20px; min-width: 210px; padding: 10px; background: #fff; border: 1px solid var(--line); border-radius: 16px; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0.25s; }
+  .sub a { display: block; padding: 9px 12px; border-radius: 10px; font-size: 15px; font-weight: 500; transition: color 0.3s, background-color 0.3s; }
+  .sub a:hover { background: var(--surface); }
+  .has-sub:hover .sub, .has-sub.open .sub { opacity: 1; visibility: visible; transform: none; }
+  .has-sub:hover .link :global(svg), .has-sub.open .link :global(svg) { transform: rotate(180deg); }
+
+  .burger { display: none; position: relative; width: 44px; height: 44px; border-radius: 100px; background: var(--ink); }
+  .burger span { position: absolute; left: 14px; width: 16px; height: 1.5px; border-radius: 2px; background: #fff; transition: transform 0.35s var(--ease), opacity 0.2s; }
+  .burger span:nth-child(1) { top: 16px; }
+  .burger span:nth-child(2) { top: 21px; }
+  .burger span:nth-child(3) { top: 26px; }
+  .open-menu .burger span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+  .open-menu .burger span:nth-child(2) { opacity: 0; }
+  .open-menu .burger span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+
+  .mobile { display: none; grid-template-rows: 0fr; transition: grid-template-rows 0.45s var(--ease); }
+  .mobile > nav { overflow: hidden; min-height: 0; }
+  .mobile nav > ul { padding: 4px 20px 24px; max-height: calc(100dvh - 73px); overflow-y: auto; }
+  .mobile a:not(.btn), .mobile summary { display: flex; align-items: center; justify-content: space-between; padding-block: 10px; font-size: 16px; line-height: 1.4; font-weight: 500; cursor: pointer; list-style: none; }
+  .mobile summary::-webkit-details-marker { display: none; }
+  .mobile summary :global(svg) { width: 18px; height: 18px; transition: transform 0.3s var(--ease); }
+  .mobile details[open] summary :global(svg) { transform: rotate(180deg); }
+  .mobile details ul { padding-left: 16px; border-left: 1px solid var(--ember); margin-bottom: 8px; }
+  .mobile details a:not(.btn) { color: var(--muted); }
+  .mobile .on, .mobile details a.on { color: var(--ember); }
+  .m-cta { padding-top: 14px; }
+  .m-cta .btn { width: 100%; }
+
+  @media (max-width: 1220px) { .desktop > ul { gap: 20px; } .bar { padding-inline: 24px; } }
+  @media (max-width: 1099px) {
+    .desktop, .cta { display: none; }
+    .burger { display: block; }
+    .bar { height: 72px; padding-inline: 20px; }
+    .mobile { display: grid; }
+    .open-menu .mobile { grid-template-rows: 1fr; }
+  }
+</style>
+
 <script>
-  const btn = document.getElementById('mobile-menu-btn');
-  const menu = document.getElementById('mobile-menu');
-  const hamburger = document.getElementById('hamburger-icon');
-  const closeIcon = document.getElementById('close-icon');
-  const progressBar = document.getElementById('scroll-progress');
+  const header = document.getElementById('site-header')!;
+  const btn = document.getElementById('menu-btn')!;
+  const menu = document.getElementById('mobile-menu')!;
 
-  // Scroll progress bar
-  window.addEventListener('scroll', () => {
-    const total = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = total > 0 ? window.scrollY / total : 0;
-    if (progressBar) {
-      (progressBar as HTMLElement).style.transform = `scaleX(${progress})`;
-    }
+  function setMenu(open: boolean) {
+    header.classList.toggle('open-menu', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Menü bezárása' : 'Menü megnyitása');
+    menu.inert = !open;
+  }
+  btn.addEventListener('click', () => setMenu(!header.classList.contains('open-menu')));
+
+  const subs = [...header.querySelectorAll<HTMLElement>('.has-sub')];
+  function setSub(li: HTMLElement, open: boolean) {
+    li.classList.toggle('open', open);
+    li.querySelector('button')!.setAttribute('aria-expanded', String(open));
+  }
+  subs.forEach((li) => {
+    li.querySelector('button')!.addEventListener('click', () => {
+      const open = !li.classList.contains('open');
+      subs.forEach((s) => setSub(s, s === li && open));
+    });
+    li.addEventListener('focusout', (e) => {
+      if (!li.contains(e.relatedTarget as Node)) setSub(li, false);
+    });
   });
-
-  btn?.addEventListener('click', () => {
-    const isOpen = !menu?.classList.contains('hidden');
-    menu?.classList.toggle('hidden');
-    hamburger?.classList.toggle('hidden', isOpen === false);
-    closeIcon?.classList.toggle('hidden', isOpen === true);
-    btn?.setAttribute('aria-expanded', String(!isOpen));
-  });
-
   document.addEventListener('click', (e) => {
-    if (!btn?.contains(e.target as Node) && !menu?.contains(e.target as Node)) {
-      menu?.classList.add('hidden');
-      hamburger?.classList.remove('hidden');
-      closeIcon?.classList.add('hidden');
-      btn?.setAttribute('aria-expanded', 'false');
-    }
+    if (!header.contains(e.target as Node)) { setMenu(false); subs.forEach((s) => setSub(s, false)); }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (header.classList.contains('open-menu')) { setMenu(false); btn.focus(); }
+    subs.forEach((s) => setSub(s, false));
   });
 </script>

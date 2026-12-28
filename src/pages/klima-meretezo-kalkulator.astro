@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Breadcrumb from '../components/Breadcrumb.astro';
+import PageHero from '../components/PageHero.astro';
 import KlimaCalculator from '../components/KlimaCalculator.astro';
 import FAQ from '../components/FAQ.astro';
 import { SITE } from '../data/site';
@@ -31,20 +31,10 @@ const faqs = [
   canonical="/klima-meretezo-kalkulator"
   breadcrumbs={[{ name: 'Klíma Méretező Kalkulátor', url: '/klima-meretezo-kalkulator' }]}
 >
-  <div class="bg-gray-50 border-b border-gray-200">
-    <div class="container mx-auto px-4">
-      <Breadcrumb items={[{ name: 'Klíma Méretező Kalkulátor', href: '/klima-meretezo-kalkulator' }]} />
-    </div>
-  </div>
-
-  <section class="bg-gradient-to-br from-blue-900 to-blue-800 text-white py-12">
-    <div class="container mx-auto px-4 max-w-4xl text-center">
-      <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Klíma Méretező Kalkulátor</h1>
-      <p class="text-blue-100 text-lg max-w-2xl mx-auto">
-        Számítsa ki, mekkora teljesítményű klíma szükséges az Ön helyiségébe – ingyenesen, azonnal.
-      </p>
-    </div>
-  </section>
+  <PageHero label="Kalkulátor" image="/images/site/hero-kalkulator.webp" imageAlt="Beltéri klíma világos nappaliban" crumbs={[{ name: 'Klíma Méretező Kalkulátor', href: '/klima-meretezo-kalkulator' }]}>
+    <Fragment slot="title">Klíma Méretező Kalkulátor</Fragment>
+    <Fragment slot="sub">Számítsa ki, mekkora teljesítményű klíma szükséges az Ön helyiségébe – ingyenesen, azonnal.</Fragment>
+  </PageHero>
 
   <section class="py-10 bg-gray-50">
     <div class="container mx-auto px-4 max-w-2xl">

@@ -1,4 +1,5 @@
 ---
+import Tag from './Tag.astro';
 import { districts } from '../data/districts';
 
 export interface Props {
@@ -16,45 +17,23 @@ const {
 const displayDistricts = limit ? districts.slice(0, limit) : districts;
 ---
 
-<section class="py-12 bg-gradient-to-b from-gray-50 to-white" aria-labelledby="district-grid-heading">
-  <div class="container mx-auto px-4">
-    <div class="text-center mb-8">
-      <h2 id="district-grid-heading" class="text-2xl md:text-3xl font-bold tracking-tight text-gray-900 mb-3">
-        {title}
-      </h2>
-      <p class="text-gray-600 max-w-2xl mx-auto leading-relaxed">
-        Budapesten és környékén kiszállási díj nélkül vállalunk klímaszerelési, javítási és karbantartási munkákat.
-      </p>
+<section class="section" aria-labelledby="district-grid-heading">
+  <div class="wrap">
+    <div class="head center" data-reveal>
+      <Tag>Hol dolgozunk</Tag>
+      <h2 id="district-grid-heading" class="h2">{title}</h2>
+      <p class="lead">Budapesten és környékén kiszállási díj nélkül vállalunk klímaszerelési, javítási és karbantartási munkákat.</p>
     </div>
-
-    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
-      {displayDistricts.map((district) => (
-        <a
-          href={`/budapest/${district.slug}`}
-          class="group bg-white rounded-xl border border-gray-100 p-3 text-center shadow-sm hover:shadow-md hover:border-blue-200 hover:-translate-y-1 transition-all duration-300"
-          aria-label={`Klímaszerelés ${district.name}`}
-        >
-          <div class="text-2xl font-extrabold text-blue-900 group-hover:text-blue-700 transition-colors leading-none mb-1">
-            {district.romanNumeral}
-          </div>
-          <div class="text-xs text-gray-600 font-medium">kerület</div>
-          <div class="text-xs text-gray-400 mt-1 truncate">{district.neighborhoods[0]}</div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3" data-reveal>
+      {displayDistricts.map((d) => (
+        <a href={`/budapest/${d.slug}`} class="rounded-2xl bg-gray-50 px-4 py-4 hover:bg-ember hover:text-white transition-colors duration-300 group" aria-label={`Klímaszerelés ${d.name}`}>
+          <span class="h4 block">{d.romanNumeral}. kerület</span>
+          <span class="block text-sm text-muted group-hover:text-white truncate">{d.neighborhoods[0]}</span>
         </a>
       ))}
     </div>
-
     {!showAll && limit && districts.length > limit && (
-      <div class="text-center mt-6">
-        <a
-          href="/budapest/i-kerulet"
-          class="inline-flex items-center gap-2 text-blue-800 font-semibold hover:text-blue-600 transition-colors"
-        >
-          Összes kerület megtekintése
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-          </svg>
-        </a>
-      </div>
+      <div class="center mt-8"><a href="/budapest/i-kerulet" class="btn btn-outline">Összes kerület megtekintése</a></div>
     )}
   </div>
 </section>

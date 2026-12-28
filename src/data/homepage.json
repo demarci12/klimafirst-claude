@@ -57,7 +57,7 @@
     { "name": "Fisher", "desc": "Megbízható, megfizethető", "href": "/keszulekek/fisher-klima" },
     { "name": "Fujitsu", "desc": "Japán minőség, csendes működés", "href": "/keszulekek/fujitsu-klima" },
     { "name": "Toshiba", "desc": "Prémium technológia", "href": "/keszulekek/toshiba-klima" },
-    { "name": "Daikin", "desc": "Globális piacvezető", "href": "/keszulekek/daikin-klima" }
+    { "name": "Daikin", "desc": "Globális piacvezető", "href": "/keszulekek" }
   ],
   "faqs": [
     {

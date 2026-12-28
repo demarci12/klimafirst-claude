@@ -3,7 +3,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import RelatedPosts from '../../components/RelatedPosts.astro';
-import QuizForm from '../../components/QuizForm.astro';
+import { postImage } from '../../data/post-images';
 
 export async function getStaticPaths() {
   const mdPosts = await getCollection('tudastar');
@@ -29,10 +29,9 @@ const pubDate = mdPost.data.pubDate;
 const updatedDate = mdPost.data.updatedDate;
 const author = mdPost.data.author ?? 'Juhász Balázs';
 const tags = mdPost.data.tags ?? [];
-const image = mdPost.data.image;
-const imageAlt = mdPost.data.imageAlt;
 const keywords = mdPost.data.keywords ?? [];
 const slug = mdPost.slug;
+const cover = postImage(slug);
 
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -48,7 +47,7 @@ const articleSchema = {
   datePublished: pubDate.toISOString(),
   dateModified: (updatedDate ?? pubDate).toISOString(),
   mainEntityOfPage: { '@type': 'WebPage', '@id': `${siteUrl}/tudastar/${slug}` },
-  image: image ? `${siteUrl}${image}` : `${siteUrl}/images/og-default.jpg`,
+  image: `${siteUrl}${cover.src}`,
   keywords: keywords.join(', '),
 };
 ---
@@ -58,15 +57,14 @@ const articleSchema = {
   description={description}
   canonical={`/tudastar/${slug}`}
   ogType="article"
-  ogImage={image ?? '/images/og-default.jpg'}
+  ogImage={cover.src}
   schema={articleSchema}
   breadcrumbs={[
     { name: 'Tudástár', url: '/tudastar' },
     { name: title, url: `/tudastar/${slug}` },
   ]}
 >
-  <div class="bg-gray-50 border-b border-gray-200">
-    <div class="container mx-auto px-4">
+  <div class="container mx-auto px-4 max-w-3xl pt-8">
       <Breadcrumb
         items={[
           { name: 'Tudástár', href: '/tudastar' },
@@ -74,7 +72,6 @@ const articleSchema = {
         ]}
       />
     </div>
-  </div>
 
   <article class="py-10 bg-white">
     <div class="container mx-auto px-4 max-w-3xl">
@@ -86,7 +83,7 @@ const articleSchema = {
           ))}
         </div>
 
-        <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4 leading-tight">
+        <h1 class="h1-page mb-5">
           {title}
         </h1>
 
@@ -122,6 +119,8 @@ const articleSchema = {
         </div>
       </header>
 
+      <img src={cover.src} alt={cover.alt} width="720" height="440" class="w-full h-64 md:h-96 object-cover rounded-3xl mb-10" />
+
       <!-- Content -->
       <div class="prose-klima max-w-none">
         {MdContent && <MdContent />}
@@ -130,12 +129,12 @@ const articleSchema = {
       <!-- CTA box -->
       <div class="mt-10 bg-blue-50 border border-blue-200 rounded-2xl p-6">
         <h2 class="font-bold text-blue-900 text-lg mb-2">Kérdése van? Forduljon hozzánk!</h2>
-        <p class="text-blue-700 text-sm mb-4">Ingyenes helyszíni felmérés és kötelezettségmentes árajánlat Budapest egész területén.</p>
+        <p class="text-muted text-sm mb-4">Ingyenes helyszíni felmérés és kötelezettségmentes árajánlat Budapest egész területén.</p>
         <div class="flex flex-col sm:flex-row gap-3">
-          <a href="tel:+36203394164" class="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-xl font-semibold text-sm text-center transition-colors">
-            ☎ +36 20 339 4164
+          <a href="tel:+36203394164" class="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-full font-semibold text-sm text-center transition-colors">
+            +36 20 339 4164
           </a>
-          <a href="/ajanlatkeres" class="border border-blue-900 text-blue-900 hover:bg-blue-100 px-5 py-2.5 rounded-xl font-semibold text-sm text-center transition-colors">
+          <a href="/ajanlatkeres" class="border border-blue-900 text-blue-900 hover:bg-blue-100 px-5 py-2.5 rounded-full font-semibold text-sm text-center transition-colors">
             Online Árajánlat
           </a>
         </div>

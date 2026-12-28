@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Breadcrumb from '../components/Breadcrumb.astro';
+import PageHero from '../components/PageHero.astro';
 import TrustBar from '../components/TrustBar.astro';
 import { getSite } from '../lib/getSite';
 const SITE = await getSite();
@@ -43,49 +43,17 @@ const typedStats = stats as Array<{ value: string; label: string }>;
   canonical="/rolunk"
   breadcrumbs={[{ name: 'Rólunk', url: '/rolunk' }]}
 >
-  <div class="bg-gray-50 border-b border-gray-200">
-    <div class="container mx-auto px-4">
-      <Breadcrumb items={[{ name: 'Rólunk', href: '/rolunk' }]} />
-    </div>
-  </div>
-
-  <section class="bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800 text-white overflow-hidden">
-    <div class="container mx-auto px-4 max-w-6xl">
-      <div class="grid grid-cols-1 lg:grid-cols-2 min-h-[520px]">
-        <div class="flex flex-col justify-center py-14 pr-0 lg:pr-12">
-          <p class="text-orange-400 font-semibold text-sm uppercase tracking-widest mb-3">{heroLabel}</p>
-          <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-5">
-            {heroTitle}<br/>
-            <span class="text-blue-300">Klímaépítő.hu Budapest</span>
-          </h1>
-          <p class="text-blue-100 text-lg mb-8 leading-relaxed">{heroSubtitle}</p>
-          <div class="flex flex-wrap gap-6 mb-8">
-            {typedStats.map((s) => (
-              <div class="text-center">
-                <div class="text-3xl font-extrabold text-orange-400">{s.value}</div>
-                <div class="text-blue-200 text-xs uppercase tracking-wide">{s.label}</div>
-              </div>
-            ))}
-          </div>
-          <a href="/ajanlatkeres" class="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold px-7 py-3.5 rounded-xl transition-colors shadow-lg w-fit">
-            Ingyenes árajánlat
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-          </a>
-        </div>
-        <div class="relative hidden lg:block">
-          <img src={heroImageSrc} alt={heroImageAlt} class="absolute inset-0 w-full h-full object-cover object-center" width="600" height="520" loading="eager" />
-          <div class="absolute inset-0 bg-gradient-to-r from-blue-950/60 to-transparent"></div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <PageHero label="Rólunk" image="/images/site/hero-rolunk.webp" imageAlt="Juhász Balázs egy kültéri egység bekötése közben" crumbs={[{ name: 'Rólunk', href: '/rolunk' }]}>
+    <Fragment slot="title">{heroTitle} Klímaépítő.hu Budapest</Fragment>
+    <Fragment slot="sub">{heroSubtitle}</Fragment>
+  </PageHero>
 
   <TrustBar />
 
   <section class="py-12 bg-gray-950 overflow-hidden">
     <div class="mb-6 px-6 lg:px-12">
       <h2 class="text-white text-2xl font-bold">{filmStripTitle}</h2>
-      <p class="text-gray-400 text-sm mt-1">{filmStripSubtitle}</p>
+      <p class="text-mist text-sm mt-1">{filmStripSubtitle}</p>
     </div>
     <div class="flex gap-3 overflow-x-auto pb-4 px-6 lg:px-12 snap-x snap-mandatory scrollbar-hide">
       {typedPhotos.map((photo) => (
@@ -94,14 +62,14 @@ const typedStats = stats as Array<{ value: string; label: string }>;
         </figure>
       ))}
     </div>
-    <p class="text-gray-600 text-xs text-center mt-4">← görgess →</p>
+    <p class="text-mist text-xs text-center mt-4">← görgess →</p>
   </section>
 
   <section class="py-14 bg-white">
     <div class="container mx-auto px-4 max-w-5xl">
       <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
         <div class="lg:col-span-3">
-          <h2 class="text-2xl font-bold text-gray-900 mb-5">{aboutTitle}</h2>
+          <h2 class="h2 text-gray-900 mb-5">{aboutTitle}</h2>
           {aboutBodyHtml ? (
             <div class="prose-klima" set:html={aboutBodyHtml} />
           ) : (

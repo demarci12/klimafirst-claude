@@ -1,12 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TrustBar from '../components/TrustBar.astro';
-import ServiceCard from '../components/ServiceCard.astro';
+import Tag from '../components/Tag.astro';
+import PostCard from '../components/PostCard.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { Icon } from 'astro-icon/components';
 import FAQ from '../components/FAQ.astro';
 import DistrictGrid from '../components/DistrictGrid.astro';
 import { getSite } from '../lib/getSite';
 const SITE = await getSite();
 import { getCollection } from 'astro:content';
+import pricing from '../data/pricing.json';
+import referenciak from '../data/referenciak.json';
 import homepageJson from '../data/homepage.json';
 import { getHomepage } from '../lib/queries';
 
@@ -100,37 +105,48 @@ const websiteSchema = {
 
 const { faqs: homeFaqs, services, brands, processSteps } = homepageData;
 
-const heroBadge = homepageData.heroBadgeText ?? 'Több száz elvégzett referencia Budapesten és környékén';
 const heroTitle = homepageData.heroTitle ?? 'Klímaszerelés Budapest –\nProfi, Gyors, Megbízható';
 const heroSubtitle = homepageData.heroSubtitle ?? 'Fisher, Fujitsu, Toshiba és Daikin klímarendszerek telepítése, javítása és karbantartása. Ingyenes helyszíni felmérés, kiszállási díj nélkül Budapesten és környékén.';
 const heroTrustBadges: string[] = homepageData.heroTrustBadges ?? ['Kiszállási díj nélkül', '2 év garancia', 'Ingyenes helyszíni felmérés'];
-const jbStripLabel = homepageData.jbStripLabel ?? 'A mester maga is kiszáll';
 const jbStripTitle = homepageData.jbStripTitle ?? 'Juhász Balázs – Tulajdonos és Főszerelő';
 const jbStripText = homepageData.jbStripText ?? 'Nem call centert, hanem tapasztalt szakembert kap. Juhász Balázs 10+ éve személyesen végzi és felügyeli Budapest egész területén az összes klímaszerelési munkát.';
 const jbStripLinkText = homepageData.jbStripLinkText ?? 'Ismerjen meg minket';
 const ctaTitle = homepageData.ctaTitle ?? 'Kész a Klímaszerelésre? Hívjon Minket Most!';
 const ctaSubtitle = homepageData.ctaSubtitle ?? 'Ingyenes helyszíni felmérés, kötelezettségmentes árajánlat. Kiszállási díj nélkül Budapest egész területén.';
 const processSectionTitle = homepageData.processSectionTitle ?? 'Hogyan Dolgozunk? – 5 Egyszerű Lépés';
-const processSectionSubtitle = homepageData.processSectionSubtitle ?? 'Átlátható folyamat, meglepetések nélkül.';
 const brandsSectionTitle = homepageData.brandsSectionTitle ?? 'Forgalmazott Klíma Márkák';
 const brandsSectionSubtitle = homepageData.brandsSectionSubtitle ?? 'Csak elismert, megbízható gyártók termékeit értékesítjük és szervizeljük.';
 const servicesSectionTitle = homepageData.servicesSectionTitle ?? 'Klímaszerelési Szolgáltatásaink Budapesten';
 const servicesSectionSubtitle = homepageData.servicesSectionSubtitle ?? 'Teljes körű klímaszolgáltatás – a telepítéstől a karbantartásig. Minden munkára 2 év garanciát vállalunk.';
 
-type JbPhoto = { src: string; alt: string };
-type Service = { title: string; description: string; href: string; icon: string; image: string; imageAlt: string; highlight: boolean };
+type Service = { title: string; description: string; href: string };
 type ProcessStep = { step: string; title: string; desc: string };
 type Brand = { name: string; desc: string; href: string };
-
 const typedServices = (services ?? []) as Service[];
 const typedProcessSteps = (processSteps ?? []) as ProcessStep[];
 const typedBrands = (brands ?? []) as Brand[];
 
-const jbPhotos: JbPhoto[] = homepageData.jbPhotos ?? [
-  { src: '/images/juhasz-balazs/jb-gree-beszereles-letran-1.jpeg', alt: 'Juhász Balázs kültéri klíma beszerelése – Klímaépítő.hu Budapest' },
-  { src: '/images/juhasz-balazs/jb-belso-egyseg-telepites-mosoly.jpeg', alt: 'Juhász Balázs beltéri klíma telepítés – Klímaépítő.hu Budapest' },
-  { src: '/images/juhasz-balazs/jb-teto-munka-heveder.jpeg', alt: 'Klímaépítő.hu szerelő tetőn biztonsági hevederrel – Budapest' },
+const serviceMeta: Record<string, { img: string; alt: string; cta: string }> = {
+  '/szolgaltatasok/klima-telepites': { img: 'telepites', alt: 'Kültéri klímaegység felszerelése létráról', cta: 'Telepítés' },
+  '/szolgaltatasok/klima-javitas': { img: 'javitas', alt: 'Hűtőközeg ellenőrzése mérőórával', cta: 'Javítás' },
+  '/szolgaltatasok/klima-tisztitas': { img: 'tisztitas', alt: 'Beltéri klíma szűrőjének tisztítása', cta: 'Tisztítás' },
+  '/szolgaltatasok/futes-klimaval': { img: 'futes', alt: 'Kültéri egység bekötése vákuumszivattyúval', cta: 'Fűtés' },
+};
+
+const reasons = [
+  { icon: 'truck', title: 'Kiszállási díj nélkül', text: 'Budapesten és környékén díjmentesen érkezünk.' },
+  { icon: 'file-text', title: 'Tételes árajánlat', text: 'Amit az ajánlat tartalmaz, azt számlázzuk.' },
+  { icon: 'house', title: 'Tiszta munkavégzés', text: 'Precízen dolgozunk, rendet hagyunk magunk után.' },
+  { icon: 'shield-check', title: '2 év garancia', text: 'Minden elvégzett munkánkra vállaljuk.' },
 ];
+
+const included = ['Ingyenes helyszíni felmérés', 'Kiszállási díj nélkül', 'Beltéri és kültéri egység', '2 év garancia a munkára'];
+const plans = pricing.installPrices.slice(0, 3).map((p, i) => ({
+  ...p,
+  title: ['3,5 kW-os klíma', '5,3 kW-os klíma', '7,1 kW-os klíma'][i],
+  featured: i === 1,
+}));
+const testimonials = referenciak.testimonials;
 ---
 
 <BaseLayout
@@ -140,247 +156,329 @@ const jbPhotos: JbPhoto[] = homepageData.jbPhotos ?? [
   ogType="website"
   schema={[localBusinessSchema, websiteSchema]}
 >
-  <!-- HERO -->
-  <section class="relative bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 text-white overflow-hidden">
-    <div class="absolute inset-0 opacity-10" aria-hidden="true">
-      <div class="absolute top-0 right-0 w-96 h-96 bg-orange-400 rounded-full -translate-y-1/2 translate-x-1/3 blur-3xl"></div>
-      <div class="absolute bottom-0 left-0 w-64 h-64 bg-blue-400 rounded-full translate-y-1/2 -translate-x-1/4 blur-3xl"></div>
-    </div>
-
-    <div class="container mx-auto px-4 py-16 md:py-24 relative">
-      <div class="max-w-3xl mx-auto text-center">
-        <!-- Text content -->
-        <div>
-          <div class="inline-flex items-center gap-2 bg-blue-800/60 text-orange-300 text-xs font-semibold px-3 py-1.5 rounded-full mb-4 mx-auto">
-            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-            {heroBadge}
-          </div>
-
-          <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight mb-4">
-            {heroTitle.split('\n').map((line: string, i: number) => (
-              i === 0 ? <>{line}<br /></> : <span class="text-orange-400">{line}</span>
-            ))}
-          </h1>
-
-          <p class="text-lg text-blue-100 leading-relaxed mb-6" set:html={heroSubtitle} />
-
-          <div class="flex flex-col sm:flex-row gap-3 mb-8 justify-center">
-            <a href="/ajanlatkeres" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3.5 rounded-xl font-bold text-base shadow-lg hover:shadow-xl transition-all duration-300 text-center">
-              Ingyenes Árajánlat Kérése
-            </a>
-            <a href="tel:+36203394164" class="border-2 border-white/40 hover:border-white text-white px-6 py-3.5 rounded-xl font-bold text-base text-center hover:bg-white/10 transition-all duration-300 flex items-center justify-center gap-2">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
-              +36 20 339 4164
-            </a>
-          </div>
-
-          <div class="flex flex-wrap gap-4 text-sm text-blue-200 justify-center">
-            {heroTrustBadges.map((badge: string) => (
-              <div class="flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-green-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
-                {badge}
-              </div>
-            ))}
+  <section class="hero">
+    <picture>
+      <source media="(max-width: 809px)" srcset="/images/site/hero-mobil.webp" />
+      <img class="bg" src="/images/site/hero.webp" alt="Juhász Balázs beltéri klímaegységet szerel fel" width="1200" height="700" fetchpriority="high" />
+    </picture>
+    <div class="shade"></div><div class="waves"></div><div class="fan"></div>
+    <div class="hero-in">
+      <div data-reveal><Tag light>Klímaszerelés Budapesten</Tag></div>
+      <h1 class="h1" data-reveal style="--d:.1s">{heroTitle.replace('\n', ' ')}</h1>
+      <div class="hero-row">
+        <div data-reveal style="--d:.2s">
+          <p class="lead" set:html={heroSubtitle} />
+          <div class="actions">
+            <a href="/ajanlatkeres" class="btn btn-primary">Ingyenes árajánlat</a>
+            <a href="#szolgaltatasok" class="btn btn-light">Szolgáltatásaink</a>
           </div>
         </div>
-
-      </div>
-    </div>
-
-  </section>
-
-  <!-- TRUST BAR -->
-  <TrustBar />
-
-  <!-- JB PHOTO STRIP -->
-  <section class="py-12 bg-gray-950 overflow-hidden">
-    <div class="container mx-auto px-4 max-w-6xl">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-        <div>
-          <p class="text-orange-400 font-semibold text-xs uppercase tracking-widest mb-2">{jbStripLabel}</p>
-          <h2 class="text-2xl md:text-3xl font-extrabold text-white mb-3">{jbStripTitle}</h2>
-          <p class="text-gray-400 leading-relaxed mb-5">{jbStripText}</p>
-          <a href="/rolunk" class="inline-flex items-center gap-2 text-orange-400 hover:text-orange-300 font-semibold transition-colors">
-            {jbStripLinkText}
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-          </a>
-        </div>
-        <div class="grid grid-cols-3 gap-2">
-          <div class="overflow-hidden rounded-xl aspect-[3/4]">
-            <img src={jbPhotos[0]?.src ?? '/images/juhasz-balazs/jb-gree-beszereles-letran-1.jpeg'} alt={jbPhotos[0]?.alt ?? ''} class="w-full h-full object-cover" loading="lazy" />
-          </div>
-          <div class="overflow-hidden rounded-xl aspect-[3/4] mt-4">
-            <img src={jbPhotos[1]?.src ?? '/images/juhasz-balazs/jb-belso-egyseg-telepites-mosoly.jpeg'} alt={jbPhotos[1]?.alt ?? ''} class="w-full h-full object-cover object-top" loading="lazy" />
-          </div>
-          <div class="overflow-hidden rounded-xl aspect-[3/4]">
-            <img src={jbPhotos[2]?.src ?? '/images/juhasz-balazs/jb-teto-munka-heveder.jpeg'} alt={jbPhotos[2]?.alt ?? ''} class="w-full h-full object-cover" loading="lazy" />
-          </div>
-        </div>
+        <ul class="trust" data-reveal style="--d:.3s">
+          {heroTrustBadges.map((b: string, i: number) => (
+            <li><span class="badge on-dark"><Icon name={`lucide:${['truck', 'shield-check', 'clock'][i] ?? 'check'}`} aria-hidden="true" /></span>{b}</li>
+          ))}
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- SERVICES -->
-  <section class="py-16 bg-gradient-to-b from-white to-gray-50" aria-labelledby="services-heading">
-    <div class="container mx-auto px-4">
-      <div class="text-center mb-10">
-        <h2 id="services-heading" class="text-2xl md:text-3xl font-bold tracking-tight text-gray-900 mb-3">
-          {servicesSectionTitle}
-        </h2>
-        <p class="text-gray-600 max-w-2xl mx-auto leading-relaxed">{servicesSectionSubtitle}</p>
-      </div>
+  <section class="section promises" aria-label="Amit vállalunk">
+    <ul class="wrap">
+      {['Lakossági és irodai klímák telepítése', 'Tételes árajánlat a munka megkezdése előtt', 'Éves karbantartás és tisztítás', 'Minden elterjedt márkát javítunk'].map((t, i) => (
+        <li data-reveal style={`--d:${i * 0.1}s`}><span class="badge"><Icon name="lucide:check" aria-hidden="true" /></span>{t}</li>
+      ))}
+    </ul>
+  </section>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-        {typedServices.map((s) => (
-          <ServiceCard
-            title={s.title}
-            description={s.description}
-            href={s.href}
-            icon={s.icon}
-            highlight={s.highlight}
-            image={s.image}
-            imageAlt={s.imageAlt}
-          />
-        ))}
+  <section class="section">
+    <div class="wrap about">
+      <div data-reveal>
+        <Tag>Rólunk</Tag>
+        <h2 class="h2">{jbStripTitle}</h2>
+        <p class="lead">{jbStripText}</p>
+        <a href="/rolunk" class="btn btn-dark">{jbStripLinkText}</a>
       </div>
-
-      <div class="text-center mt-8">
-        <a href="/arak" class="inline-flex items-center gap-2 bg-blue-800 hover:bg-blue-900 text-white font-semibold py-3 px-6 rounded-xl shadow-lg hover:shadow-blue-500/30 transition-all duration-300">
-          Árlista megtekintése
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
-        </a>
-      </div>
+      <img src="/images/site/rolunk.webp" alt="Juhász Balázs egy kültéri klímaegységgel" width="1056" height="1040" loading="lazy" data-reveal style="--d:.1s" />
     </div>
   </section>
 
-  <!-- 5-STEP PROCESS -->
-  <section class="py-16 bg-gradient-to-b from-gray-50 to-white" aria-labelledby="process-heading">
-    <div class="container mx-auto px-4">
-      <div class="text-center mb-10">
-        <h2 id="process-heading" class="text-2xl md:text-3xl font-bold tracking-tight text-gray-900 mb-3">
-          {processSectionTitle}
-        </h2>
-        <p class="text-gray-600 leading-relaxed">{processSectionSubtitle}</p>
+  <section class="section" id="szolgaltatasok" aria-labelledby="services-heading">
+    <div class="wrap">
+      <div class="split" data-reveal>
+        <div><Tag>Szolgáltatásaink</Tag><h2 id="services-heading" class="h2">{servicesSectionTitle}</h2></div>
+        <p class="lead">{servicesSectionSubtitle}</p>
       </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-        {typedProcessSteps.map((step, i) => (
-          <div class="relative text-center bg-white rounded-2xl border border-gray-100 shadow-sm p-5 hover:shadow-md transition-all duration-300 group">
-            <div class="w-14 h-14 bg-blue-900 text-white rounded-2xl flex items-center justify-center text-xl font-extrabold mx-auto mb-3 shadow-md group-hover:bg-blue-800 transition-colors">
-              {step.step}
-            </div>
-            <h3 class="font-bold text-gray-900 mb-1 tracking-tight">{step.title}</h3>
-            <p class="text-sm text-gray-600 leading-relaxed">{step.desc}</p>
-            {i < typedProcessSteps.length - 1 && (
-              <div class="hidden lg:block absolute top-10 -right-2 text-gray-300 text-lg font-bold z-10">›</div>
-            )}
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- BRANDS -->
-  <section class="py-16 bg-white" aria-labelledby="brands-heading">
-    <div class="container mx-auto px-4">
-      <div class="text-center mb-8">
-        <h2 id="brands-heading" class="text-2xl md:text-3xl font-bold tracking-tight text-gray-900 mb-3">
-          {brandsSectionTitle}
-        </h2>
-        <p class="text-gray-600 leading-relaxed">{brandsSectionSubtitle}</p>
-      </div>
-
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {typedBrands.map((brand) => (
-          <a
-            href={brand.href}
-            class="group bg-white rounded-2xl border border-gray-100 p-6 text-center shadow-md hover:shadow-xl hover:border-blue-200 transition-all duration-300 hover:-translate-y-1"
-            aria-label={`${brand.name} klíma részletei`}
-          >
-            <div class="text-2xl font-extrabold tracking-tight text-blue-900 group-hover:text-blue-700 transition-colors mb-1">
-              {brand.name}
-            </div>
-            <div class="text-xs text-gray-500">{brand.desc}</div>
-            <div class="mt-3 text-xs text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity font-semibold">
-              Részletek →
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- DISTRICT GRID -->
-  <DistrictGrid />
-
-  <!-- FAQ -->
-  <FAQ items={homeFaqs} title="Klímaszerelés GYIK – Leggyakoribb Kérdések" />
-
-  <!-- BLOG POSTS -->
-  {latestPosts.length > 0 && (
-    <section class="py-16 bg-gradient-to-b from-gray-50 to-white" aria-labelledby="blog-heading">
-      <div class="container mx-auto px-4">
-        <div class="text-center mb-8">
-          <h2 id="blog-heading" class="text-2xl md:text-3xl font-bold tracking-tight text-gray-900 mb-3">
-            Tudástár – Klíma Tippek és Útmutatók
-          </h2>
-          <p class="text-gray-600 leading-relaxed">Szakértői cikkek klímaszerelésről, karbantartásról és energiatakarékosságról.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {latestPosts.map((post) => (
-            <article class="bg-white rounded-2xl border border-gray-100 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden group">
-              <div class="p-5">
-                <div class="flex flex-wrap gap-1 mb-3">
-                  {post.data.tags.slice(0, 2).map((tag: string) => (
-                    <span class="text-xs bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full">{tag}</span>
-                  ))}
-                </div>
-                <h3 class="font-bold tracking-tight text-gray-900 group-hover:text-blue-800 transition-colors mb-2 leading-snug">
-                  <a href={`/tudastar/${post.slug}`}>{post.data.title}</a>
-                </h3>
-                <p class="text-sm text-gray-600 leading-relaxed line-clamp-2 mb-3">{post.data.description}</p>
-                <div class="flex items-center justify-between text-xs text-gray-500">
-                  <span>{post.data.author}</span>
-                  <time datetime={post.data.pubDate.toISOString()}>
-                    {post.data.pubDate.toLocaleDateString('hu-HU', { year: 'numeric', month: 'long', day: 'numeric' })}
-                  </time>
-                </div>
-              </div>
+      <div class="rows">
+        {typedServices.map((s, i) => {
+          const m = serviceMeta[s.href];
+          return (
+            <article class="row arcs" data-reveal>
+              <span class="h3 num" aria-hidden="true">0{i + 1}</span>
+              <img src={`/images/site/sz-${m.img}.webp`} alt={m.alt} width="640" height="448" loading="lazy" />
+              <div class="row-text"><h3 class="h3">{s.title}</h3><p class="text">{s.description}</p></div>
+              <a href={s.href} class="btn btn-primary" aria-label={`${s.title} részletei`}>{m.cta}</a>
             </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="band process" aria-labelledby="process-heading">
+    <div class="wrap">
+      <div class="head center" data-reveal><Tag>Így dolgozunk</Tag><h2 id="process-heading" class="h2">{processSectionTitle}</h2></div>
+      <ol>
+        {typedProcessSteps.map((p, i) => (
+          <li class="arcs" data-reveal style={`--d:${i * 0.1}s`}>
+            <span class="step" aria-hidden="true">0{p.step}</span>
+            <h3 class="h4">{p.title}</h3>
+            <p class="text">{p.desc}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="why-heading">
+    <div class="wrap">
+      <div class="head center" data-reveal>
+        <Tag>Miért minket</Tag>
+        <h2 id="why-heading" class="h2">Miért a Klímaépítő?</h2>
+        <p class="lead">Érthető ajánlat, gondos munka, és garancia mindenre, amit elvégzünk.</p>
+      </div>
+      <div class="why">
+        <img src="/images/site/miert.webp" alt="Klímarendszer nyomáspróbája mérőórával" width="1100" height="1080" loading="lazy" data-reveal />
+        <div class="why-grid">
+          {reasons.map((r, i) => (
+            <div class="reason arcs" data-reveal style={`--d:${i * 0.1}s`}>
+              <span class="iconbox"><Icon name={`lucide:${r.icon}`} aria-hidden="true" /></span>
+              <h3 class="h4">{r.title}</h3>
+              <p class="text">{r.text}</p>
+            </div>
           ))}
         </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="text-center mt-6">
-          <a href="/tudastar" class="inline-flex items-center gap-2 text-blue-800 font-semibold hover:text-blue-600 transition-colors">
-            Összes cikk megtekintése
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
-          </a>
+  <TrustBar />
+
+  <section class="band plans" aria-labelledby="plans-heading">
+    <div class="wrap">
+      <div class="head center" data-reveal>
+        <Tag>Áraink</Tag>
+        <h2 id="plans-heading" class="h2">Klímatelepítés munkadíja</h2>
+        <p class="lead">A készülék ára külön értendő. A pontos árat az ingyenes helyszíni felmérés után adjuk meg.</p>
+      </div>
+      <div class="plan-grid">
+        {plans.map((p, i) => (
+          <article class:list={['plan', 'arcs', { featured: p.featured }]} data-reveal style={`--d:${i * 0.1}s`}>
+            <h3 class="h3">{p.title}</h3>
+            <p class="text">{p.description}</p>
+            <p class="price"><span class="display">{p.price}</span> Ft {p.note}</p>
+            <ul>{included.map((t) => <li><span class:list={['badge', { 'on-dark': p.featured }]}><Icon name="lucide:check" aria-hidden="true" /></span>{t}</li>)}</ul>
+            <a href="/ajanlatkeres" class:list={['btn', p.featured ? 'btn-primary' : 'btn-outline']}>Ajánlatot kérek</a>
+          </article>
+        ))}
+      </div>
+      <div class="center more"><a href="/arak" class="btn btn-dark">Teljes árlista</a></div>
+    </div>
+  </section>
+
+  <section class="band reviews" aria-labelledby="reviews-heading">
+    <div class="waves"></div><div class="fan"></div>
+    <div class="reviews-in">
+      <div data-reveal>
+        <Tag light>Vélemények</Tag>
+        <h2 id="reviews-heading" class="h2">Mit mondanak ügyfeleink?</h2>
+        <p class="lead">Telepítésről, javításról és karbantartásról, a megrendelők szavaival.</p>
+      </div>
+      <div class="track" id="reviews" tabindex="0" role="region" aria-label="Ügyfélvélemények, vízszintesen görgethető">
+        {testimonials.map((t) => (
+          <figure class="review arcs">
+            <Icon name="lucide:quote" class="q" aria-hidden="true" />
+            <blockquote>„{t.text}”</blockquote>
+            <figcaption><strong>{t.name}</strong><span>{t.location}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="arrows">
+        <button type="button" data-dir="-1" aria-label="Előző vélemény"><Icon name="lucide:arrow-left" aria-hidden="true" /></button>
+        <button type="button" data-dir="1" aria-label="Következő vélemény"><Icon name="lucide:arrow-right" aria-hidden="true" /></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="brands-heading">
+    <div class="wrap">
+      <div class="head center" data-reveal><Tag>Márkák</Tag><h2 id="brands-heading" class="h2">{brandsSectionTitle}</h2><p class="lead">{brandsSectionSubtitle}</p></div>
+      <div class="brands">
+        {typedBrands.map((b, i) => (
+          <a href={b.href} class="brand arcs" data-reveal style={`--d:${i * 0.1}s`}><span class="h3">{b.name}</span><span class="text">{b.desc}</span></a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <DistrictGrid />
+
+  <FAQ items={homeFaqs} title="Gyakori kérdések a klímaszerelésről" />
+
+  {latestPosts.length > 0 && (
+    <section class="section" aria-labelledby="blog-heading">
+      <div class="wrap">
+        <div class="split blog-head" data-reveal>
+          <div><Tag>Tudástár</Tag><h2 id="blog-heading" class="h2">Klímatippek és útmutatók</h2></div>
+          <a href="/tudastar" class="btn btn-dark">Összes cikk</a>
+        </div>
+        <div class="posts">
+          {latestPosts.map((p, i) => (
+            <div data-reveal style={`--d:${i * 0.1}s`}><PostCard slug={p.slug} title={p.data.title} description={p.data.description} tag={p.data.tags[0]} /></div>
+          ))}
         </div>
       </div>
     </section>
   )}
 
-  <!-- FINAL CTA -->
-  <section class="py-16 bg-blue-900 text-white">
-    <div class="container mx-auto px-4 text-center">
-      <h2 class="text-2xl md:text-3xl font-bold mb-3">{ctaTitle}</h2>
-      <p class="text-blue-200 mb-8 max-w-xl mx-auto">{ctaSubtitle}</p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a
-          href="tel:+36203394164"
-          class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2"
-        >
-          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
-          +36 20 339 4164
-        </a>
-        <a
-          href="/ajanlatkeres"
-          class="border-2 border-white/40 hover:border-white text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/10 transition-all duration-300"
-        >
-          Online Árajánlatkérés
-        </a>
-      </div>
-    </div>
-  </section>
+  <CtaBanner title={ctaTitle} text={ctaSubtitle} />
 </BaseLayout>
+
+<style>
+  .hero { position: relative; overflow: hidden; display: grid; min-height: 700px; margin: 16px 24px 0; border-radius: 28px; background: var(--ink-2); color: #fff; }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(rgba(18, 20, 23, 0.35), rgba(18, 20, 23, 0.9)); }
+  .hero-in { position: relative; align-self: end; width: 100%; max-width: 1184px; margin-inline: auto; padding: 120px 32px 64px; }
+  .hero h1 { max-width: 900px; margin: 16px 0 40px; }
+  .hero-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+  .hero .lead { max-width: 560px; color: #c9cdd2; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .trust { display: grid; gap: 14px; flex: none; width: 340px; padding: 24px; border-radius: 20px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .trust li { display: flex; align-items: center; gap: 12px; color: #dfe2e5; }
+
+  .promises ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .promises li { display: flex; align-items: flex-start; gap: 12px; }
+
+  .about { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; }
+  .about h2 { margin: 24px 0 20px; }
+  .about .btn { margin-top: 32px; }
+  .about img { width: 100%; height: 520px; object-fit: cover; border-radius: 24px; }
+
+  .split { display: grid; grid-template-columns: 1.7fr 1fr; align-items: end; gap: 48px; margin-bottom: 40px; }
+  .split h2 { margin-top: 20px; }
+  .blog-head { grid-template-columns: 1fr auto; }
+
+  .rows { display: grid; gap: 16px; }
+  .row { display: grid; grid-template-columns: 64px 200px 1fr auto; align-items: center; gap: 32px; padding: 24px 32px 24px 24px; border-radius: 20px; background: var(--surface); }
+  .row img { width: 200px; height: 140px; object-fit: cover; border-radius: 14px; }
+  .row-text { max-width: 540px; display: grid; gap: 8px; }
+
+  .process { background: var(--peach) url('/images/decor/pelyhek.svg'); }
+  .process ol { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .process li { padding: 24px 20px; min-height: 250px; border-radius: 20px; background: #fff; border: 1px solid rgba(208, 58, 16, 0.08); }
+  .process h3 { margin: 24px 0 8px; font-size: 19px; }
+  .step { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 100px; background: var(--ember); color: #fff; font-size: 15px; font-weight: 500; }
+
+  .why { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .why > img { width: 100%; height: 540px; object-fit: cover; border-radius: 24px; }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .reason { padding: 28px; border-radius: 20px; background: var(--surface); }
+  .reason h3 { margin: 24px 0 8px; }
+  .iconbox { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: #fff; color: var(--ember); }
+  .iconbox :global(svg) { width: 24px; height: 24px; }
+
+  .plans { background: var(--surface); }
+  .plans::before { content: ''; position: absolute; top: 0; right: 0; width: 400px; height: 560px; background: url('/images/decor/ivek-nagy.svg') no-repeat; }
+  .plans::after { content: ''; position: absolute; left: 0; bottom: 0; width: 260px; height: 250px; background: url('/images/decor/ivek-sarok.svg') no-repeat; }
+  .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .plan { display: flex; flex-direction: column; padding: 32px; border-radius: 24px; background: #fff; border: 1px solid var(--line); }
+  .plan .text { margin-top: 10px; min-height: 77px; }
+  .price { padding: 20px 0 28px; border-bottom: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+  .price span { font-size: 48px; line-height: 1; font-weight: 500; color: var(--ink); }
+  .plan ul { display: grid; gap: 14px; margin: 28px 0 40px; }
+  .plan li { display: flex; align-items: center; gap: 12px; }
+  .plan .btn { margin-top: auto; }
+  .featured { background: var(--ink-2); border-color: var(--ink-2); color: #fff; }
+  .featured .text, .featured .price, .featured li { color: var(--mist); }
+  .featured .price { border-color: rgba(255, 255, 255, 0.12); }
+  .featured .price span { color: #fff; }
+  .more { position: relative; margin-top: 48px; }
+
+  .reviews { background: var(--ember); color: #fff; padding-block: 88px; }
+  .reviews-in { position: relative; max-width: 1040px; margin-inline: auto; }
+  .reviews h2 { margin: 16px 0; }
+  .reviews .lead { color: rgba(255, 255, 255, 0.9); }
+  .track { display: flex; gap: 20px; margin-top: 40px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 20px; }
+  .track::-webkit-scrollbar { display: none; }
+  .track:focus-visible { outline-color: #fff; }
+  .review { flex: 0 0 340px; display: flex; flex-direction: column; min-height: 360px; padding: 32px; border-radius: 20px; background: var(--surface); color: var(--ink); scroll-snap-align: start; }
+  .review :global(.q) { width: 28px; height: 28px; color: var(--ember); }
+  blockquote { margin: 28px 0 24px; font-size: 18px; line-height: 1.6; }
+  figcaption { display: grid; margin-top: auto; padding-top: 20px; border-top: 1px solid #dfe2e5; }
+  figcaption strong { font-weight: 500; }
+  figcaption span { font-size: 14px; color: var(--muted); }
+  .arrows { display: flex; justify-content: flex-end; gap: 12px; margin-top: 32px; }
+  .arrows button { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 100px; background: #fff; color: var(--ember); transition: background-color 0.3s var(--ease), opacity 0.3s; }
+  .arrows button:hover { background: var(--surface); }
+  .arrows button:disabled { opacity: 0.45; cursor: default; }
+  .arrows button:focus-visible { outline-color: #fff; }
+  .arrows :global(svg) { width: 20px; height: 20px; }
+
+  .brands { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .brand { display: grid; gap: 8px; align-content: end; min-height: 170px; padding: 28px; border-radius: 20px; background: var(--surface); transition: background-color 0.3s var(--ease); }
+  .brand:hover { background: var(--peach); }
+  .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+
+  @media (max-width: 1099px) {
+    .hero h1 { font-size: 56px; }
+    .process ol, .promises ul, .brands { grid-template-columns: 1fr 1fr; }
+    .plan-grid { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
+    .plan .text { min-height: 0; }
+    .why { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 200px 1fr; }
+    .row .num { display: none; }
+    .row .btn { grid-column: 2; justify-self: start; }
+    .posts { grid-template-columns: 1fr 1fr; }
+    .posts > :nth-child(3) { display: none; }
+  }
+  @media (max-width: 809px) {
+    .hero { margin: 8px 12px 0; border-radius: 24px; min-height: 0; }
+    .shade { background: linear-gradient(rgba(18, 20, 23, 0.55), rgba(18, 20, 23, 0.88)); }
+    .hero-in { padding: 40px 20px 24px; }
+    .hero h1 { font-size: clamp(34px, 11.2vw, 44px); margin: 24px 0 28px; }
+    .hero-row { flex-direction: column; align-items: stretch; gap: 32px; }
+    .trust { width: 100%; }
+    .promises ul, .about, .split, .why-grid, .process ol, .posts { grid-template-columns: 1fr; }
+    .about { gap: 40px; }
+    .about img { height: 320px; border-radius: 20px; }
+    .split { gap: 20px; }
+    .split .btn { justify-self: start; }
+    .row { grid-template-columns: 1fr; gap: 20px; padding: 20px; }
+    .row .num { display: block; }
+    .row img { width: 100%; height: 200px; }
+    .row .btn { grid-column: auto; }
+    .process li { min-height: 0; padding: 28px; }
+    .why > img { height: 260px; border-radius: 20px; }
+    .plan { padding: 28px 24px; }
+    .price span { font-size: 42px; }
+    .review { flex-basis: min(300px, 82%); padding: 24px; }
+    .posts > :nth-child(3) { display: block; }
+    .brand { min-height: 130px; padding: 20px; }
+  }
+</style>
+
+<script>
+  const track = document.getElementById('reviews')!;
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.arrows button')];
+  const update = () => {
+    buttons[0].disabled = track.scrollLeft < 4;
+    buttons[1].disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 4;
+  };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const step = (track.firstElementChild as HTMLElement).offsetWidth + 20;
+    track.scrollBy({ left: Number(b.dataset.dir) * step, behavior: calm ? 'auto' : 'smooth' });
+  }));
+  track.addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+</script>

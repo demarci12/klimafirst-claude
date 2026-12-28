@@ -1,4 +1,5 @@
 ---
+import PostCard from './PostCard.astro';
 import { getCollection } from 'astro:content';
 
 export interface Props {
@@ -23,22 +24,12 @@ const related = allPosts
 
 {related.length > 0 && (
   <section class="py-8" aria-labelledby="related-posts-heading">
-    <h3 id="related-posts-heading" class="text-xl font-bold text-gray-900 mb-4">
+    <h3 id="related-posts-heading" class="h3 mb-6">
       Kapcsolódó Cikkek
     </h3>
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       {related.map((post) => (
-        <article class="bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow p-4">
-          <a href={`/tudastar/${post.slug}`} class="group">
-            <h4 class="font-semibold text-gray-900 group-hover:text-blue-800 transition-colors text-sm leading-snug mb-2">
-              {post.data.title}
-            </h4>
-            <p class="text-xs text-gray-500 line-clamp-2">{post.data.description}</p>
-            <span class="text-xs text-blue-700 font-medium mt-2 block group-hover:text-blue-500 transition-colors">
-              Cikk olvasása →
-            </span>
-          </a>
-        </article>
+        <PostCard slug={post.slug} title={post.data.title} description={post.data.description} tag={post.data.tags[0]} />
       ))}
     </div>
   </section>

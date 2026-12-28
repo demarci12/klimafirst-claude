@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Breadcrumb from '../../components/Breadcrumb.astro';
+import PageHero from '../../components/PageHero.astro';
 import FAQ from '../../components/FAQ.astro';
 import QuizForm from '../../components/QuizForm.astro';
 import { getBrandPage } from '../../lib/queries';
@@ -19,23 +19,10 @@ const faqs = brandData?.faqs ?? [
   canonical="/keszulekek/toshiba-klima"
   breadcrumbs={[{ name: 'Klímakészülékek', url: '/keszulekek' }, { name: 'Toshiba Klíma', url: '/keszulekek/toshiba-klima' }]}
 >
-  <div class="bg-gray-50 border-b border-gray-200">
-    <div class="container mx-auto px-4">
-      <Breadcrumb items={[{ name: 'Klímakészülékek', href: '/keszulekek' }, { name: 'Toshiba Klíma', href: '/keszulekek/toshiba-klima' }]} />
-    </div>
-  </div>
-
-  <section class="bg-gradient-to-br from-blue-900 to-blue-800 text-white py-14">
-    <div class="container mx-auto px-4 max-w-4xl text-center">
-      <h1 class="text-3xl md:text-4xl font-extrabold mb-4">Toshiba Klíma Budapest</h1>
-      <p class="text-lg text-blue-100 mb-6 max-w-2xl mx-auto">
-        Toshiba klíma értékesítés és profi telepítés Budapesten. Intelligens Wi-Fi vezérlés, öntisztító funkció és Plasma ionizátor – prémium technológia elérhető áron.
-      </p>
-      <a href="/ajanlatkeres" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-xl font-bold transition-colors inline-block">
-        Toshiba Klíma Árajánlat
-      </a>
-    </div>
-  </section>
+  <PageHero label="Toshiba" image="/images/site/hero-toshiba.webp" imageAlt="Beltéri klíma ajtó fölött" crumbs={[{ name: 'Klímakészülékek', href: '/keszulekek' }, { name: 'Toshiba Klíma', href: '/keszulekek/toshiba-klima' }]}>
+    <Fragment slot="title">Toshiba Klíma Budapest</Fragment>
+    <Fragment slot="sub">Toshiba klíma értékesítés és profi telepítés Budapesten. Intelligens Wi-Fi vezérlés, öntisztító funkció és Plasma ionizátor – prémium technológia elérhető áron.</Fragment>
+  </PageHero>
 
   <section class="py-12 bg-white">
     <div class="container mx-auto px-4 max-w-4xl">

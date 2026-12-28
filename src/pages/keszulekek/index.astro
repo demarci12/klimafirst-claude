@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Breadcrumb from '../../components/Breadcrumb.astro';
+import PageHero from '../../components/PageHero.astro';
 import { getBrandPages } from '../../lib/queries';
 
 const sanityBrands = await getBrandPages();
@@ -8,39 +8,31 @@ const sanityBrands = await getBrandPages();
 const hardcodedBrands = [
   {
     name: 'Gree',
-    slug: 'gree-klima',
+    slug: '#',
     description: 'Kategóriák: Lakossági modellek, Prestige széria, Kereskedelmi klímák. Széles választék minden igényre.',
     pros: ['Lakossági modellek', 'Prestige széria', 'Kereskedelmi klímák', 'Kiváló ár-érték arány'],
     range: 'Már 250 000 Ft-tól',
-    icon: '🟣',
-    logoUrl: 'https://logo.clearbit.com/gree.com',
   },
   {
     name: 'Midea',
-    slug: 'midea-klima',
+    slug: '#',
     description: 'Lakossági klímák és Multisplit rendszerek – egyetlen kültéri egységgel akár 5 beltéri is csatlakoztatható.',
     pros: ['Lakossági klímák', 'Multisplit rendszer', 'Akár 5 beltéri egy kültérihez', 'Megfizethető árak'],
     range: 'Már 220 000 Ft-tól',
-    icon: '🔵',
-    logoUrl: 'https://logo.clearbit.com/midea.com',
   },
   {
     name: 'Daikin',
-    slug: 'daikin-klima',
+    slug: '#',
     description: 'Korszerű és energiahatékony megoldások otthonra. A világ klímapiaci vezető márkája, páratlan megbízhatósággal.',
     pros: ['Világ piacvezető', 'Kiemelkedő megbízhatóság', '-25°C fűtési teljesítmény', 'A++++ energiaosztály'],
     range: 'Már 320 000 Ft-tól',
-    icon: '🟡',
-    logoUrl: 'https://logo.clearbit.com/daikin.com',
   },
   {
     name: 'Syen',
-    slug: 'syen-klima',
+    slug: '#',
     description: 'Teljes lakossági termékpaletta. Megbízható és megfizethető klímák minden otthonba.',
     pros: ['Teljes lakossági paletta', 'Megfizethető árak', 'Megbízható minőség', 'Kiváló ár-érték arány'],
     range: 'Már 230 000 Ft-tól',
-    icon: '🟤',
-    logoUrl: 'https://logo.clearbit.com/syen.hu',
   },
   {
     name: 'Fisher',
@@ -48,8 +40,6 @@ const hardcodedBrands = [
     description: 'Lakossági légkondicionálók, innovatív és extra funkciókkal rendelkező modellek széles választékban.',
     pros: ['Kiváló ár-érték arány', 'Innovatív funkciók', 'Megbízható alkatrészek', 'Könnyű kezelhetőség'],
     range: 'Már 260 000 Ft-tól',
-    icon: '🔵',
-    logoUrl: 'https://logo.clearbit.com/fisherklima.hu',
   },
   {
     name: 'Toshiba',
@@ -57,8 +47,6 @@ const hardcodedBrands = [
     description: 'Japán minőség és megbízhatóság, prémium és magas energiahatékonyságú lakossági modellek.',
     pros: ['Japán minőség', 'Prémium energiahatékonyság', 'Megbízható tartósság', 'Beépített Wi-Fi'],
     range: 'Már 300 000 Ft-tól',
-    icon: '🔴',
-    logoUrl: 'https://logo.clearbit.com/toshiba-climate.com',
   },
   {
     name: 'Fujitsu',
@@ -66,53 +54,41 @@ const hardcodedBrands = [
     description: 'Kiemelkedően halk működés, japán technológia és megbízható lakossági hűtési és fűtési megoldások.',
     pros: ['Rendkívül csendes működés', 'Japán technológia', 'A+++ energiaosztály', 'Hosszú élettartam'],
     range: 'Már 290 000 Ft-tól',
-    icon: '🟢',
-    logoUrl: 'https://logo.clearbit.com/fujitsu.com',
   },
   {
     name: 'LG',
-    slug: 'lg-klima',
+    slug: '#',
     description: 'Letisztult dizájn, fejlett okosotthon funkciók és csendes, Dual Inverter technológia.',
     pros: ['Dual Inverter technológia', 'Okosotthon integráció', 'Csendes működés', 'Letisztult dizájn'],
     range: 'Már 280 000 Ft-tól',
-    icon: '🔴',
-    logoUrl: 'https://logo.clearbit.com/lg.com',
   },
   {
     name: 'Samsung',
-    slug: 'samsung-klima',
+    slug: '#',
     description: 'Innovatív WindFree™ technológia a huzatmentes hűtésért és kiemelkedő okos vezérlés.',
     pros: ['WindFree™ technológia', 'Huzatmentes hűtés', 'Okos vezérlés', 'Energiahatékony'],
     range: 'Már 270 000 Ft-tól',
-    icon: '🔵',
-    logoUrl: 'https://logo.clearbit.com/samsung.com',
   },
   {
     name: 'Panasonic',
-    slug: 'panasonic-klima',
+    slug: '#',
     description: 'Fejlett nanoe™ X légtisztító rendszer és maximális energiahatékonyság egészségesebb légkörért.',
     pros: ['nanoe™ X légtisztítás', 'Maximális energiahatékonyság', 'Japán megbízhatóság', 'Egészséges levegő'],
     range: 'Már 300 000 Ft-tól',
-    icon: '🔵',
-    logoUrl: 'https://logo.clearbit.com/panasonic.com',
   },
   {
     name: 'Mitsubishi Electric',
-    slug: 'mitsubishi-electric-klima',
+    slug: '#',
     description: 'Csúcskategóriás japán prémium minőség, extrém tartósság és rendkívül csendes üzem.',
     pros: ['Csúcskategóriás minőség', 'Extrém tartósság', 'Rendkívül csendes üzem', 'Japán prémium'],
     range: 'Már 330 000 Ft-tól',
-    icon: '🔴',
-    logoUrl: 'https://logo.clearbit.com/mitsubishielectric.com',
   },
   {
     name: 'Polar',
-    slug: 'polar-klima',
+    slug: '#',
     description: 'Pénztárcabarát, megbízható hűtési és fűtési megoldások, kiváló ár-érték aránnyal.',
     pros: ['Legjobb ár-érték', 'Pénztárcabarát', 'Megbízható minőség', 'Ideális belépő klíma'],
     range: 'Már 210 000 Ft-tól',
-    icon: '⚪',
-    logoUrl: 'https://logo.clearbit.com/polarklima.hu',
   },
 ];
 
@@ -123,8 +99,6 @@ const brands = (sanityBrands && sanityBrands.length > 0)
       description: b.description ?? '',
       pros: b.pros ?? [],
       range: b.priceRange ?? '',
-      icon: b.icon ?? '⚡',
-      logoUrl: b.logoUrl ?? null,
     }))
   : hardcodedBrands;
 ---
@@ -135,51 +109,22 @@ const brands = (sanityBrands && sanityBrands.length > 0)
   canonical="/keszulekek"
   breadcrumbs={[{ name: 'Klímakészülékek', url: '/keszulekek' }]}
 >
-  <div class="bg-gray-50 border-b border-gray-200">
-    <div class="container mx-auto px-4">
-      <Breadcrumb items={[{ name: 'Klímakészülékek', href: '/keszulekek' }]} />
-    </div>
-  </div>
-
-  <section class="bg-gradient-to-br from-blue-900 to-blue-800 text-white py-14">
-    <div class="container mx-auto px-4 max-w-4xl text-center">
-      <h1 class="text-3xl md:text-4xl font-extrabold mb-4">Forgalmazott Klímamárkák</h1>
-      <p class="text-lg text-blue-100 max-w-2xl mx-auto">
-        12 vezető márka – segítünk megtalálni az Önnek legjobb klímát. Telepítéssel, garanciával, szakértői tanácsadással.
-      </p>
-    </div>
-  </section>
+  <PageHero label="Készülékek" image="/images/site/hero-keszulekek.webp" imageAlt="Kültéri klímaegység erkélyen" crumbs={[{ name: 'Klímakészülékek', href: '/keszulekek' }]}>
+    <Fragment slot="title">Forgalmazott Klímamárkák</Fragment>
+    <Fragment slot="sub">12 vezető márka – segítünk megtalálni az Önnek legjobb klímát. Telepítéssel, garanciával, szakértői tanácsadással.</Fragment>
+  </PageHero>
 
   <section class="py-12 bg-white">
     <div class="container mx-auto px-4 max-w-6xl">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {brands.map((brand) => (
-          <article class="bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow p-6 flex flex-col">
-            <div class="flex flex-col items-center mb-4">
-              {brand.logoUrl ? (
-                <img
-                  src={brand.logoUrl}
-                  alt={`${brand.name} logó`}
-                  width="120"
-                  height="60"
-                  class="h-14 w-auto object-contain mb-3"
-                  loading="lazy"
-                  onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
-                />
-              ) : null}
-              <div
-                class={`items-center gap-2 ${brand.logoUrl ? 'hidden' : 'flex'}`}
-                aria-hidden={brand.logoUrl ? 'true' : 'false'}
-              >
-                <span class="text-3xl">{brand.icon}</span>
-              </div>
-              <h2 class="text-xl font-extrabold text-gray-900 text-center">{brand.name} klíma</h2>
-            </div>
+          <article class="arcs bg-gray-50 rounded-2xl p-7 flex flex-col">
+            <h2 class="h3 mb-3">{brand.name} klíma</h2>
             <p class="text-gray-600 text-sm mb-4 flex-grow">{brand.description}</p>
             <ul class="space-y-1 mb-5">
               {brand.pros.map((pro) => (
                 <li class="flex items-center gap-2 text-sm text-gray-700">
-                  <svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                  <svg class="w-4 h-4 text-ember flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                     <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
                   </svg>
                   {pro}
@@ -190,9 +135,9 @@ const brands = (sanityBrands && sanityBrands.length > 0)
               <span class="text-blue-900 font-bold text-sm">{brand.range}</span>
               <a
                 href={brand.slug !== '#' ? `/keszulekek/${brand.slug}` : '/ajanlatkeres'}
-                class="bg-blue-900 hover:bg-blue-800 text-white px-4 py-2 rounded-xl text-sm font-semibold transition-colors"
+                class="bg-ink hover:bg-ember text-white px-5 py-2.5 rounded-full text-sm font-semibold transition-colors"
               >
-                {brand.slug !== '#' ? 'Részletek →' : 'Árajánlat →'}
+                {brand.slug !== '#' ? 'Részletek' : 'Árajánlat'}
               </a>
             </div>
           </article>
@@ -201,8 +146,8 @@ const brands = (sanityBrands && sanityBrands.length > 0)
 
       <div class="mt-10 bg-blue-50 border border-blue-200 rounded-2xl p-6 text-center">
         <h2 class="text-xl font-bold text-blue-900 mb-2">Nem tudja melyiket válassza?</h2>
-        <p class="text-blue-700 mb-4">Ingyenes szakértői tanácsadás keretében segítünk kiválasztani az Ön igényeinek és otthonának legjobban megfelelő klímát.</p>
-        <a href="/ajanlatkeres" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-xl font-bold inline-block transition-colors">
+        <p class="text-muted mb-4">Ingyenes szakértői tanácsadás keretében segítünk kiválasztani az Ön igényeinek és otthonának legjobban megfelelő klímát.</p>
+        <a href="/ajanlatkeres" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-full font-bold inline-block transition-colors">
           Ingyenes Tanácsadás Kérése
         </a>
       </div>
