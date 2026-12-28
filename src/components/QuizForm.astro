@@ -1,4 +1,5 @@
 ---
+import CallLine from './CallLine.astro';
 import { Icon } from 'astro-icon/components';
 export interface Props {
   title?: string;
@@ -112,6 +113,7 @@ const uid = Math.random().toString(36).slice(2, 8);
     </div>
 
     <button type="button" class="quiz-back hidden mt-3 text-xs text-gray-400 hover:text-gray-600 transition-colors">← Vissza</button>
+    <div class="mt-6 border-t border-gray-200"><CallLine text="Inkább telefonálna?" /></div>
   </div>
 </div>
 

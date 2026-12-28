@@ -1,0 +1,17 @@
+---
+// Hívásra ösztönző sor: rövid szöveg + nagy telefonszám
+import { Icon } from 'astro-icon/components';
+import { getSite } from '../lib/getSite';
+const SITE = await getSite();
+export interface Props { text?: string }
+const { text = 'Inkább telefonálna? Hívjon minket közvetlenül:' } = Astro.props;
+---
+<div class="call">
+  <span class="text">{text}</span>
+  <a href={`tel:${SITE.phoneTel}`} class="display"><span class="badge"><Icon name="lucide:phone" aria-hidden="true" /></span>{SITE.phone}</a>
+</div>
+<style>
+  .call { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; margin-top: 32px; text-align: center; }
+  a { display: inline-flex; align-items: center; gap: 10px; font-size: 24px; line-height: 1.3; font-weight: 500; white-space: nowrap; color: var(--ink); transition: color 0.3s var(--ease); }
+  a:hover { color: var(--ember); }
+</style>

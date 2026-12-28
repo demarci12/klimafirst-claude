@@ -45,6 +45,7 @@ const cols = [
         <h2 class="h4">Ingyenes felmérés</h2>
         <p>Kiszállunk, felmérjük a helyszínt, és tételes ajánlatot adunk. Kötelezettség nélkül.</p>
         <a href="/ajanlatkeres" class="btn btn-primary">Árajánlatot kérek</a>
+        <a href={`tel:${SITE.phoneTel}`} class="btn btn-light">Hívjon: {SITE.phone}</a>
       </div>
     </div>
     <div class="legal">
@@ -67,7 +68,7 @@ const cols = [
   .col li a { display: block; padding-block: 7px; }
   .offer img { width: 100%; height: 150px; object-fit: cover; border-radius: 16px; }
   .offer h2 { color: #fff; margin: 16px 0 8px; }
-  .offer .btn { width: 100%; margin-top: 16px; }
+  .offer .btn { width: 100%; margin-top: 12px; }
   .legal { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; max-width: 1400px; margin: 56px auto 0; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 14px; }
   @media (max-width: 1240px) {
     .grid { grid-template-columns: repeat(3, 1fr); }

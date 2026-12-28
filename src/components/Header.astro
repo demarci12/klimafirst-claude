@@ -68,11 +68,14 @@ const active = (m: string) => path === m || path.startsWith(`${m}/`);
       </ul>
     </nav>
 
-    <a href="/ajanlatkeres" class="btn btn-primary cta">Ingyenes felmérés</a>
+    <div class="right">
+      <a href={`tel:${SITE.phoneTel}`} class="tel" aria-label={`Hívjon: ${SITE.phone}`}><span class="badge"><Icon name="lucide:phone" aria-hidden="true" /></span><span class="num">{SITE.phone}</span></a>
+      <a href="/ajanlatkeres" class="btn btn-primary cta">Ingyenes felmérés</a>
 
     <button type="button" class="burger" id="menu-btn" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="mobile-menu">
       <span></span><span></span><span></span>
     </button>
+    </div>
   </div>
 
   <div class="mobile" id="mobile-menu" inert>
@@ -90,7 +93,7 @@ const active = (m: string) => path === m || path.startsWith(`${m}/`);
             )}
           </li>
         ))}
-        <li class="m-cta"><a href="/ajanlatkeres" class="btn btn-primary">Ingyenes felmérés</a></li>
+        <li class="m-cta"><a href="/ajanlatkeres" class="btn btn-primary">Ingyenes felmérés</a><a href={`tel:${SITE.phoneTel}`} class="btn btn-dark">Hívjon: {SITE.phone}</a></li>
       </ul>
     </nav>
   </div>
@@ -99,8 +102,8 @@ const active = (m: string) => path === m || path.startsWith(`${m}/`);
 <style>
   .announce { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 10px; padding: 10px 20px; background: var(--ink); color: var(--mist); text-align: center; }
   .announce p { font-size: 14px; line-height: 1.5; }
-  .announce a { font-size: 16px; line-height: 1.4; font-weight: 500; transition: color 0.3s var(--ease); }
-  .announce a:hover { color: #fff; }
+  .announce a { font-size: 16px; line-height: 1.4; font-weight: 500; color: #fff; transition: color 0.3s var(--ease); }
+  .announce a:hover { color: #f0a58c; }
 
   .site-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
   .bar { display: flex; align-items: center; justify-content: space-between; height: 84px; padding-inline: 40px; }
@@ -135,17 +138,25 @@ const active = (m: string) => path === m || path.startsWith(`${m}/`);
   .mobile details ul { padding-left: 16px; border-left: 1px solid var(--ember); margin-bottom: 8px; }
   .mobile details a:not(.btn) { color: var(--muted); }
   .mobile .on, .mobile details a.on { color: var(--ember); }
-  .m-cta { padding-top: 14px; }
+  .right { display: flex; align-items: center; gap: 20px; }
+  .tel { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; white-space: nowrap; transition: color 0.3s var(--ease); }
+  .tel:hover { color: var(--ember); }
+  .m-cta { display: grid; gap: 10px; padding-top: 14px; }
   .m-cta .btn { width: 100%; }
 
-  @media (max-width: 1220px) { .desktop > ul { gap: 20px; } .bar { padding-inline: 24px; } }
-  @media (max-width: 1099px) {
+  @media (max-width: 1379px) { .desktop > ul { gap: 20px; } .bar { padding-inline: 24px; } }
+  @media (min-width: 1280px) and (max-width: 1379px) { .num { display: none; } .tel .badge { width: 44px; height: 44px; } }
+  @media (max-width: 1279px) {
+    .right { gap: 12px; }
+    .tel .badge { width: 44px; height: 44px; }
     .desktop, .cta { display: none; }
     .burger { display: block; }
+    .num { font-size: 15px; }
     .bar { height: 72px; padding-inline: 20px; }
     .mobile { display: grid; }
     .open-menu .mobile { grid-template-rows: 1fr; }
   }
+  @media (max-width: 520px) { .num { display: none; } }
 </style>
 
 <script>

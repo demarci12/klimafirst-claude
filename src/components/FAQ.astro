@@ -1,5 +1,6 @@
 ---
 import Tag from './Tag.astro';
+import CallLine from './CallLine.astro';
 export interface FAQItem {
   question: string;
   answer: string;
@@ -45,6 +46,7 @@ const faqSchema = {
         </details>
       ))}
     </div>
+  <CallLine text="Nem találta meg a választ? Hívjon minket:" />
   </div>
 </section>
 
