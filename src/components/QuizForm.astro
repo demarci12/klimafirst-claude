@@ -119,7 +119,7 @@ const uid = Math.random().toString(36).slice(2, 8);
 </div>
 
 <script>
-  import { sendLead } from '../lib/sendLead';
+  import { sendLead, showLeadError } from '../lib/sendLead';
 
   document.querySelectorAll('[data-quiz-uid]').forEach((card) => {
     const answers: Record<string, string> = {};
@@ -173,9 +173,8 @@ const uid = Math.random().toString(36).slice(2, 8);
       const name = (card.querySelector('.quiz-name') as HTMLInputElement).value.trim();
       const phone = (card.querySelector('.quiz-phone') as HTMLInputElement).value.trim();
       const errorBox = card.querySelector('[data-error]') as HTMLElement;
-      const fail = (msg: string) => { errorBox.textContent = msg; errorBox.classList.remove('hidden'); };
       errorBox.classList.add('hidden');
-      if (!name || !phone) return fail('Kérjük, adja meg a nevét és a telefonszámát.');
+      if (!name || !phone) return showLeadError(errorBox, { message: 'Kérjük, adja meg a nevét és a telefonszámát.' });
 
       const submitBtn = card.querySelector('.quiz-submit') as HTMLButtonElement;
       submitBtn.textContent = 'Küldés...';
@@ -183,7 +182,7 @@ const uid = Math.random().toString(36).slice(2, 8);
       const error = await sendLead({ ...answers, name, phone, email: (card.querySelector('.quiz-email') as HTMLInputElement).value });
       submitBtn.textContent = 'Árajánlatot Kérek';
       submitBtn.disabled = false;
-      if (error) return fail(error);
+      if (error) return showLeadError(errorBox, error);
 
       show('success');
     });

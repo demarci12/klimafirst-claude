@@ -30,7 +30,7 @@ const wash = pricing.servicePrices.find((p) => p.service === 'Klíma mosás és 
 const schema = {
   '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Klímaszerelés, klímajavítás és klímatisztítás',
   name: `Klímaszerelés Budapest ${d.name}`, url: `https://klimaepito.hu${url}`,
-  provider: { '@type': 'HVACBusiness', name: SITE.name, telephone: SITE.phoneTel, email: SITE.email, url: 'https://klimaepito.hu/' },
+  provider: { '@type': 'HVACBusiness', name: SITE.name, telephone: SITE.phoneTel, url: 'https://klimaepito.hu/' },
   areaServed: { '@type': 'AdministrativeArea', name: `Budapest ${d.name}`, geo: { '@type': 'GeoCoordinates', latitude: d.lat, longitude: d.lng }, containedInPlace: { '@type': 'City', name: 'Budapest' } },
 };
 const faqs = [
@@ -47,7 +47,7 @@ const faqs = [
 >
   <PageHero label="Hol dolgozunk" image="/images/site/hero-kerulet.webp" imageAlt="Kültéri klímaegység budapesti homlokzaton" crumbs={[{ name: 'Területek', href: '/teruletek' }, { name: d.name, href: url }]}>
     <Fragment slot="title">Klímaszerelés Budapest {d.name}</Fragment>
-    <Fragment slot="sub">{d.description} Kiszállási díj nélkül, ingyenes helyszíni felmérés, 2 év garancia.</Fragment>
+    <Fragment slot="sub">{d.description} Kiszállási díj nélkül, ingyenes helyszíni felmérés, a telepítésre 2 év garancia.</Fragment>
   </PageHero>
   <LocalBody place={`Budapest ${d.name}`} loc={loc} paragraphs={districtLocal[d.romanNumeral] ?? [d.description]} parts={d.neighborhoods} topicKeys={districtTopics[d.romanNumeral]} photo={i} review={review}
     info={[['Kerület', `Budapest ${d.name}`], ['Kiszállás', 'Díjmentes'], ['Helyszíni felmérés', 'Ingyenes'], ['Garancia a munkára', '2 év']]} />

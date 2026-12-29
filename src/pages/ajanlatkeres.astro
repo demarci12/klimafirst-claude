@@ -136,7 +136,7 @@ const SITE = await getSite();
                 Árajánlatot Kérek 
               </button>
               <p id="q-error" role="alert" class="hidden rounded-xl bg-orange-50 px-4 py-3 text-sm text-gray-900"></p>
-              <p class="text-xs text-gray-400 text-center">Adatait bizalmasan kezeljük. Telefonos vagy e-mailes visszahívást is vállalunk.</p>
+              <p class="text-xs text-gray-400 text-center">Adatait bizalmasan kezeljük. A megadott telefonszámon hívjuk vissza.</p>
             </div>
           </div>
 
@@ -157,7 +157,7 @@ const SITE = await getSite();
       </div>
 
       <!-- Direct contact alternatives -->
-      <div class="mt-5 grid grid-cols-2 gap-3">
+      <div class="mt-5 grid gap-3">
         <a href={`tel:${SITE.phoneTel}`} class="flex items-center gap-3 bg-white/10 text-white rounded-2xl p-3.5 hover:bg-white/20 transition-colors">
           <svg class="w-5 h-5 text-orange-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
             <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
@@ -167,22 +167,13 @@ const SITE = await getSite();
             <div class="font-bold text-sm">{SITE.phone}</div>
           </div>
         </a>
-        <a href={`mailto:${SITE.email}`} class="flex items-center gap-3 bg-white/10 text-white rounded-2xl p-3.5 hover:bg-white/20 transition-colors">
-          <svg class="w-5 h-5 text-blue-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-          </svg>
-          <div>
-            <div class="text-[10px] text-blue-300">E-mail</div>
-            <div class="font-bold text-sm">{SITE.email}</div>
-          </div>
-        </a>
       </div>
 
     </div>
   </section>
 
   <script>
-    import { sendLead } from '../lib/sendLead';
+    import { sendLead, showLeadError } from '../lib/sendLead';
 
     const answers: Record<string, string> = {};
     let currentStep = 1;
@@ -238,9 +229,8 @@ const SITE = await getSite();
       const phone = (document.getElementById('q-phone') as HTMLInputElement).value.trim();
 
       const errorBox = document.getElementById('q-error') as HTMLElement;
-      const fail = (msg: string) => { errorBox.textContent = msg; errorBox.classList.remove('hidden'); };
       errorBox.classList.add('hidden');
-      if (!name || !phone) return fail('Kérjük, adja meg a nevét és a telefonszámát.');
+      if (!name || !phone) return showLeadError(errorBox, { message: 'Kérjük, adja meg a nevét és a telefonszámát.' });
 
       const btn = document.getElementById('submit-btn') as HTMLButtonElement;
       btn.textContent = 'Küldés...';
@@ -249,7 +239,7 @@ const SITE = await getSite();
       const error = await sendLead({ ...answers, name, phone, email: value('q-email'), place: value('q-place'), website: (document.querySelector('input[name="website"]') as HTMLInputElement).value });
       btn.textContent = 'Árajánlatot Kérek';
       btn.disabled = false;
-      if (error) return fail(error);
+      if (error) return showLeadError(errorBox, error);
 
       showStep(5);
     });

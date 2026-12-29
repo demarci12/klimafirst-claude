@@ -23,7 +23,7 @@ const adj = t.adj.charAt(0).toUpperCase() + t.adj.slice(1);
 const schema = {
   '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Klímaszerelés, klímajavítás és klímatisztítás',
   name: `Klímaszerelés ${t.name}`, url: `https://klimaepito.hu${url}`,
-  provider: { '@type': 'HVACBusiness', name: SITE.name, telephone: SITE.phoneTel, email: SITE.email, url: 'https://klimaepito.hu/' },
+  provider: { '@type': 'HVACBusiness', name: SITE.name, telephone: SITE.phoneTel, url: 'https://klimaepito.hu/' },
   areaServed: { '@type': 'City', name: t.name, geo: { '@type': 'GeoCoordinates', latitude: t.lat, longitude: t.lng }, containedInPlace: { '@type': 'AdministrativeArea', name: county } },
 };
 const faqs = [
@@ -44,7 +44,7 @@ const faqs = [
 >
   <PageHero label={county} image="/images/site/hero-kerulet.webp" imageAlt="Kültéri klímaegység egy ház homlokzatán" crumbs={[{ name: county, href: hub }, { name: t.name, href: url }]}>
     <Fragment slot="title">Klímaszerelés {t.name}</Fragment>
-    <Fragment slot="sub">Klíma telepítés, javítás és tisztítás {t.loc}. Előre egyeztetett időpont, tételes árajánlat, 2 év garancia a munkára.</Fragment>
+    <Fragment slot="sub">Klíma telepítés, javítás és tisztítás {t.loc}. Előre egyeztetett időpont, tételes árajánlat, 2 év garancia a telepítésre.</Fragment>
   </PageHero>
   <LocalBody place={t.name} loc={t.loc} paragraphs={[t.text]} parts={t.parts} topicKeys={t.topics} photo={towns.indexOf(t)}
     info={[['Település', `${t.zip} ${t.name}`], ['Járás', `${t.district} járás, ${county}`], ['Időpont', 'Előzetes egyeztetéssel'], ['Garancia a munkára', '2 év']]} />

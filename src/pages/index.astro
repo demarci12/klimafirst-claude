@@ -35,7 +35,6 @@ const localBusinessSchema = {
   description: SITE.description,
   url: `${siteUrl}/`,
   telephone: SITE.phoneTel,
-  email: SITE.email,
   image: `${siteUrl}/images/og-default.jpg`,
   logo: `${siteUrl}/images/logo.png`,
   address: {
@@ -105,7 +104,7 @@ const heroTitle = homepageData.heroTitle ?? 'Klímaszerelés Budapest –\nProfi
 const heroSubtitle = homepageData.heroSubtitle ?? 'Fisher, Fujitsu, Toshiba és Daikin klímarendszerek telepítése, javítása és karbantartása. Ingyenes helyszíni felmérés, kiszállási díj nélkül Budapesten és környékén.';
 const heroTrustBadges: string[] = homepageData.heroTrustBadges ?? ['Kiszállási díj nélkül', '2 év garancia', 'Ingyenes helyszíni felmérés'];
 const jbStripTitle = homepageData.jbStripTitle ?? 'Juhász Balázs – Tulajdonos és Főszerelő';
-const jbStripText = homepageData.jbStripText ?? 'Nem call centert, hanem tapasztalt szakembert kap. Juhász Balázs 10+ éve személyesen végzi és felügyeli Budapest egész területén az összes klímaszerelési munkát.';
+const jbStripText = homepageData.jbStripText ?? 'Nem call centert, hanem tapasztalt szakembert kap. Juhász Balázs 5+ éve személyesen végzi és felügyeli Budapest egész területén az összes klímaszerelési munkát.';
 const jbStripLinkText = homepageData.jbStripLinkText ?? 'Ismerjen meg minket';
 const ctaTitle = homepageData.ctaTitle ?? 'Kész a Klímaszerelésre? Hívjon Minket Most!';
 const ctaSubtitle = homepageData.ctaSubtitle ?? 'Ingyenes helyszíni felmérés, kötelezettségmentes árajánlat. Kiszállási díj nélkül Budapest egész területén.';
@@ -113,7 +112,7 @@ const processSectionTitle = homepageData.processSectionTitle ?? 'Hogyan Dolgozun
 const brandsSectionTitle = homepageData.brandsSectionTitle ?? 'Forgalmazott Klíma Márkák';
 const brandsSectionSubtitle = homepageData.brandsSectionSubtitle ?? 'Csak elismert, megbízható gyártók termékeit értékesítjük és szervizeljük.';
 const servicesSectionTitle = homepageData.servicesSectionTitle ?? 'Klímaszerelési Szolgáltatásaink Budapesten';
-const servicesSectionSubtitle = homepageData.servicesSectionSubtitle ?? 'Teljes körű klímaszolgáltatás – a telepítéstől a karbantartásig. Minden munkára 2 év garanciát vállalunk.';
+const servicesSectionSubtitle = homepageData.servicesSectionSubtitle ?? 'Teljes körű klímaszolgáltatás – a telepítéstől a karbantartásig. A telepítésre 2 év garanciát vállalunk.';
 
 type Service = { title: string; description: string; href: string };
 type ProcessStep = { step: string; title: string; desc: string };
@@ -130,13 +129,13 @@ const serviceMeta: Record<string, { img: string; alt: string; cta: string }> = {
 };
 
 const reasons = [
-  { icon: 'truck', title: 'Kiszállási díj nélkül', text: 'Budapesten és környékén díjmentesen érkezünk.' },
+  { icon: 'truck', title: 'Kiszállási díj nélkül', text: 'Budapest minden kerületébe díjmentesen érkezünk.' },
   { icon: 'file-text', title: 'Tételes árajánlat', text: 'Amit az ajánlat tartalmaz, azt számlázzuk.' },
   { icon: 'house', title: 'Tiszta munkavégzés', text: 'Precízen dolgozunk, rendet hagyunk magunk után.' },
-  { icon: 'shield-check', title: '2 év garancia', text: 'Minden elvégzett munkánkra vállaljuk.' },
+  { icon: 'shield-check', title: '2 év garancia', text: 'A telepítésre vállaljuk, javításra 6 hónapot.' },
 ];
 
-const included = ['Ingyenes helyszíni felmérés', 'Kiszállási díj nélkül', 'Beltéri és kültéri egység', '2 év garancia a munkára'];
+const included = ['Ingyenes helyszíni felmérés', 'Budapesten kiszállási díj nélkül', 'Beltéri és kültéri egység', '2 év garancia a munkára'];
 const plans = pricing.installPrices.slice(0, 3).map((p, i) => ({
   ...p,
   title: ['3,5 kW-os klíma', '5,3 kW-os klíma', '7,1 kW-os klíma'][i],
@@ -147,7 +146,7 @@ const testimonials = referenciak.testimonials;
 
 <BaseLayout
   title="Klímaépítő.hu – Klímaszerelés Budapest | Telepítés, Javítás, Karbantartás"
-  description="Professzionális klímaszerelés, javítás és karbantartás Budapesten és környékén. Ingyenes helyszíni felmérés, kiszállási díj nélkül. Fisher, Fujitsu, Toshiba, Daikin. ☎ +36 20 339 4164"
+  description="Professzionális klímaszerelés, javítás és karbantartás Budapesten és környékén. Ingyenes helyszíni felmérés, Budapesten kiszállási díj nélkül. ☎ +36 20 339 4164"
   canonical="/"
   ogType="website"
   schema={[localBusinessSchema, websiteSchema]}
