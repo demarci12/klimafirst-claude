@@ -1,5 +1,5 @@
 ---
-title: "Milyen Klímát Vegyek? Teljes Vásárlói Útmutató 2025"
+title: "Milyen Klímát Vegyek? Teljes Vásárlói Útmutató"
 description: "Fisher, Fujitsu, Toshiba vagy Daikin? Segítünk kiválasztani a legjobb klímát az Ön otthonába – teljesítmény, ár és megbízhatóság alapján."
 pubDate: 2025-02-15
 author: "Juhász Balázs"
@@ -32,7 +32,7 @@ Az első és legfontosabb kérdés: **mekkora a klímázandó helyiség?** A tú
 
 ## 2. Inverteres vagy nem inverteres?
 
-2025-ben ez már nem igazi kérdés: **mindig inverteres klímát válasszon.** A modern inverteres egységek folyamatosan szabályozzák a kompresszor fordulatszámát, így:
+Ez ma már nem igazi kérdés: **mindig inverteres klímát válasszon.** A modern inverteres egységek folyamatosan szabályozzák a kompresszor fordulatszámát, így:
 
 - Akár **30–50%-kal kevesebb áramot** fogyasztanak
 - Gyorsabban érik el a kívánt hőmérsékletet

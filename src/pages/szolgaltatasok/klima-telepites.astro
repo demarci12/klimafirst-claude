@@ -1,4 +1,6 @@
 ---
+import pricing from '../../data/pricing.json';
+import { offer } from '../../lib/prices';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import FAQ from '../../components/FAQ.astro';
@@ -33,20 +35,11 @@ const serviceSchema = {
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Klíma Telepítés Árak',
-    itemListElement: [{ '@type': 'Offer', name: 'Split klíma telepítés (2.5 kW)', priceSpecification: { '@type': 'PriceSpecification', minPrice: 35000, priceCurrency: 'HUF' } }],
+    itemListElement: pricing.installPrices.filter((p) => /^Split/.test(p.service)).map((p) => offer(p.service)),
   },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '98', bestRating: '5' },
 };
 
-const priceItems = serviceData?.priceItems ?? [
-  { service: 'Split klíma telepítés (2.5 kW)', description: 'Beltéri + kültéri egység, szokásos falvastagság', price: '35.000', note: 'Munkadíj' },
-  { service: 'Split klíma telepítés (3.5 kW)', description: 'Beltéri + kültéri egység, szokásos falvastagság', price: '38.000', note: 'Munkadíj' },
-  { service: 'Split klíma telepítés (5.0 kW+)', description: 'Nagy teljesítményű egységek, irodai felhasználás', price: '45.000', note: 'Munkadíj' },
-  { service: 'Multi-split 2 beltéri egység', description: '1 kültéri + 2 beltéri egység telepítése', price: '65.000', note: 'Munkadíj' },
-  { service: 'Multi-split 3 beltéri egység', description: '1 kültéri + 3 beltéri egység telepítése', price: '85.000', note: 'Munkadíj' },
-  { service: 'Rézcső hosszabbítás (méterenkénti)', description: 'Standard 3/8" + 1/4" rézcső pár', price: '3.500', note: '/fm' },
-  { service: 'Klíma készülék ár (2.5–3.5 kW)', description: 'Fisher, Fujitsu vagy Toshiba split klíma', price: '130.000', highlight: true, note: 'Készülékár' },
-];
+const priceItems = serviceData?.priceItems ?? pricing.installPrices;
 
 const faqs = serviceData?.faqs ?? [
   { question: 'Mennyi idő alatt szerelik fel a klímát?', answer: 'Egy split klíma telepítése általában 3–6 óra alatt elvégezhető. Multi-split rendszereknél ez 1–2 napot vehet igénybe, a beltéri egységek számától függően.' },
@@ -130,9 +123,9 @@ const faqs = serviceData?.faqs ?? [
 
   <section class="py-8 bg-gray-50">
     <div class="container mx-auto px-4 max-w-4xl">
-      <PriceTable items={priceItems} title="Klíma Telepítés Árak 2025" />
+      <PriceTable items={priceItems} title="Klíma telepítés árak" />
       <div class="text-center mt-6">
-        <a href="/arak" class="text-blue-800 font-semibold hover:text-blue-600 transition-colors">Teljes árlistát megtekintése →</a>
+        <a href="/arak" class="text-blue-800 font-semibold hover:text-blue-600 transition-colors">Teljes árlista készülékárakkal →</a>
       </div>
     </div>
   </section>

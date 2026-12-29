@@ -2,6 +2,7 @@
 title: "Klíma Karbantartás Fontossága – Miért Ne Hagyd Ki Idén?"
 description: "A rendszeres klíma karbantartás meghosszabbítja a készülék élettartamát, csökkenti az energiafogyasztást és megelőzi a drága meghibásodásokat."
 pubDate: 2025-03-01
+updatedDate: 2026-12-29
 author: "Juhász Balázs"
 tags: ["karbantartás", "tippek", "energiatakarékosság"]
 image: "/images/blog/klima-karbantartas.jpg"
@@ -23,7 +24,7 @@ A beltéri egység belsejében állandóan nedvesség csapódik le, ami ideális
 
 ### 3. Meghibásodások és drága javítások
 
-A elhanyagolt klíma kompresszora hamarabb tönkremegy. A kompresszorcsere a legtöbb esetben **100 000–150 000 Ft**-os javítást jelent – ami akár az egész készülék értékével felér. Ezzel szemben az éves karbantartás ára mindössze **25 000–35 000 Ft**.
+Az elhanyagolt klíma kompresszora hamarabb tönkremegy. A kompresszorcsere a legtöbb esetben **100 000–150 000 Ft**-os javítást jelent – ami akár az egész készülék értékével felér. Ezzel szemben a beltéri egység mosása és fertőtlenítése **22 000 Ft + ÁFA**.
 
 ## Mit tartalmaz az éves karbantartás?
 
@@ -72,6 +73,6 @@ Vannak dolgok, amelyeket bármely klímatulajdonos elvégezhet maga:
 
 ## Összefoglalás
 
-Az éves klíma karbantartás befektetés, nem kiadás. A 25 000–35 000 Ft-os szervizköltség helyett elkerüli a 100 000+ Ft-os kompresszorcserét, évente akár 20 000–30 000 Ft-ot spórol az áramszámlán, és biztonságosan, penészmentes levegővel légkondicionálhatja otthonát.
+Az éves klíma karbantartás befektetés, nem kiadás. Egy 22 000 Ft + ÁFA díjú [klímatisztítással](/szolgaltatasok/klima-tisztitas) csökkenti a 100 000 Ft feletti kompresszorcsere esélyét, évente akár 20 000–30 000 Ft-ot spórol az áramszámlán, és biztonságosan, penészmentes levegővel légkondicionálhatja otthonát.
 
 Foglalja le tavaszi karbantartási időpontját még most, mielőtt beáll a nyári csúcsszezon: **+36 20 339 4164**.

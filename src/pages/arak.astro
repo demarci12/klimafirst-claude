@@ -8,6 +8,7 @@ import { getSite } from '../lib/getSite';
 const SITE = await getSite();
 import pricingJson from '../data/pricing.json';
 import { getPricing } from '../lib/queries';
+import { offer, gross, priceItem } from '../lib/prices';
 
 const rawPricing = await getPricing();
 const installPrices = rawPricing?.installPrices ?? pricingJson.installPrices;
@@ -15,34 +16,34 @@ const devicePrices = rawPricing?.devicePrices ?? pricingJson.devicePrices;
 const servicePrices = rawPricing?.servicePrices ?? pricingJson.servicePrices;
 const faqs = rawPricing?.faqs ?? pricingJson.faqs;
 
+const cheapest = [...devicePrices].sort((a, b) => a.price.localeCompare(b.price))[0].price;
+
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
 
 const priceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: 'Klímaszerelés Árak Budapest 2025',
+  name: 'Klímaszerelés árak Budapest',
   provider: { '@type': 'HVACBusiness', name: 'Klímaépítő.hu', telephone: SITE.phoneTel, url: `${siteUrl}/` },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Klímaszerelés Árlista 2025',
+    name: 'Klímaszerelés árlista',
     itemListElement: [
-      { '@type': 'Offer', name: 'Split klíma telepítés', priceSpecification: { '@type': 'PriceSpecification', minPrice: 35000, priceCurrency: 'HUF' } },
-      { '@type': 'Offer', name: 'Klíma karbantartás', priceSpecification: { '@type': 'PriceSpecification', minPrice: 15000, priceCurrency: 'HUF' } },
-      { '@type': 'Offer', name: 'Klíma javítás', priceSpecification: { '@type': 'PriceSpecification', minPrice: 8000, priceCurrency: 'HUF' } },
+      offer('Split klíma telepítés 3,5 kW'), offer('Klíma mosás és fertőtlenítés'), offer('Hibafeltárás'),
     ],
   },
 };
 ---
 
 <BaseLayout
-  title="Klímaszerelés Árak Budapest 2025 – Teljes Árlista | Klímaépítő.hu"
-  description="Klímaszerelés árak Budapesten 2025-ben. Telepítési munkadíjak, készülékárak, karbantartási és javítási díjak tételesen. Ingyenes árajánlat kérése. ☎ +36 20 339 4164"
+  title="Klíma árak szereléssel – klímaszerelés árlista | Klímaépítő.hu"
+  description="Mennyibe kerül a klíma szereléssel? Telepítés 80.000 Ft + ÁFA-tól, készülékek 184.000 Ft-tól, tisztítás és javítás tételes árlistája. ☎ +36 20 339 4164"
   canonical="/arak"
   schema={priceSchema}
   breadcrumbs={[{ name: 'Árak', url: '/arak' }]}
 >
-  <PageHero label="Áraink" image="/images/site/hero-arak.webp" imageAlt="Kültéri klímaegység fehér falon" crumbs={[{ name: 'Klímaszerelés Árak 2025', href: '/arak' }]}>
-    <Fragment slot="title">Klímaszerelés Árak Budapest 2025</Fragment>
+  <PageHero label="Áraink" image="/images/site/hero-arak.webp" imageAlt="Kültéri klímaegység fehér falon" crumbs={[{ name: 'Klímaszerelés árak', href: '/arak' }]}>
+    <Fragment slot="title">Klímaszerelés árak: klíma szereléssel, tisztítással, javítással</Fragment>
     <Fragment slot="sub">Átlátható, tételes árjegyzék a klíma telepítés, javítás, karbantartás és készülékek aktuális áraival. Ingyenes helyszíni felmérés után pontos, személyre szabott árajánlatot adunk.</Fragment>
   </PageHero>
 
@@ -52,23 +53,48 @@ const priceSchema = {
         <h2 class="font-bold text-blue-900 mb-2">Fontos tudnivalók az árakról</h2>
         <ul class="text-sm text-blue-800 space-y-1">
           <li>Ingyenes helyszíni felmérés és árajánlat – kötelezettség nélkül</li>
-          <li>Kiszállási díj nélkül Budapesten és környékén</li>
+          <li>Budapesten nincs kiszállási díj, Pest és Fejér megyében előre megmondjuk a feltételeket</li>
           <li>Az árak az alábbi feltételek mellett érvényesek: standard falvastagság, akadálymentes hozzáférés</li>
           <li>Minden munkára 2 év garancia</li>
         </ul>
       </div>
 
-      <PriceTable items={installPrices} title="Klíma Telepítés Munkadíjak 2025" />
+      <PriceTable items={installPrices} title="Klíma telepítés: munkadíjak" />
       <div class="mt-10">
-        <PriceTable items={devicePrices} title="Klímakészülékek Árai 2025" disclaimer="A készülékárak a mindenkori gyártói listaáron alapulnak, és változhatnak. Pontos ár az ajánlatban." />
+        <PriceTable items={devicePrices} title="Klímakészülékek árai" disclaimer="A készülékárak a mindenkori gyártói listaáron alapulnak, és változhatnak. Pontos ár az ajánlatban." />
       </div>
       <div class="mt-10">
-        <PriceTable items={servicePrices} title="Klíma Javítás és Karbantartás Árak 2025" />
+        <PriceTable items={servicePrices} title="Klíma javítás, tisztítás és karbantartás árak" />
       </div>
     </div>
   </section>
 
-  <FAQ items={faqs} title="Klímaszerelés Árak – Leggyakoribb Kérdések" />
+  <section class="py-10 bg-white">
+    <div class="container mx-auto px-4 max-w-5xl">
+      <div class="prose-klima">
+        <h2>Mennyibe kerül egy klíma szereléssel együtt?</h2>
+        <p>A végösszeg három tételből áll: a készülékből, a telepítés munkadíjából és a csövezésből. Egy szobába szánt, 3,5 kW-os split klímánál ezekkel számoljon:</p>
+        <table>
+          <thead><tr><th>Tétel</th><th>Listaár</th><th>27% ÁFÁ-val</th></tr></thead>
+          <tbody>
+            <tr><td>Készülék (a legkedvezőbb márka)</td><td>{cheapest} Ft-tól</td><td>az ajánlatban pontosítjuk</td></tr>
+            {['Split klíma telepítés 3,5 kW', 'Rézcső pár'].map((s) => <tr><td>{s}</td><td>{priceItem(s).price} Ft {priceItem(s).note}</td><td>{gross(s)}{s === 'Rézcső pár' && ' /fm'}</td></tr>)}
+          </tbody>
+        </table>
+        <h2>Mitől lesz drágább vagy olcsóbb?</h2>
+        <ul>
+          <li><strong>Teljesítmény:</strong> nagyobb helyiséghez erősebb gép kell, és a szerelés díja is magasabb. A <a href="/klima-meretezo-kalkulator">klíma méretező kalkulátor</a> megmutatja, mekkorára van szüksége.</li>
+          <li><strong>A csövezés hossza:</strong> a rézcsövet méterenként számoljuk, ezért olcsóbb, ha a két egység közel van egymáshoz.</li>
+          <li><strong>A fal és a hozzáférés:</strong> a vasbeton fal átfúrása vagy a nehezen elérhető kültéri egység több munkával jár.</li>
+          <li><strong>Több helyiség:</strong> multisplitnél a munkadíj a beltéri egységek számától függ. A rendszerekről a <a href="/szolgaltatasok/klima-telepites">klíma telepítés</a> oldalon olvashat.</li>
+        </ul>
+        <h2>Klímatisztítás ára</h2>
+        <p>A mosás és fertőtlenítés együtt {priceItem('Klíma mosás és fertőtlenítés').price} Ft + ÁFA, vagyis bruttó {gross('Klíma mosás és fertőtlenítés')} beltéri egységenként. Három beltéri egység felett kedvezményes a mosás ára. Hogy mit kap ezért, azt a <a href="/szolgaltatasok/klima-tisztitas">klímatisztítás</a> oldalon találja.</p>
+      </div>
+    </div>
+  </section>
+
+  <FAQ items={faqs} title="Klímaszerelés árak: gyakori kérdések" />
 
   <section class="py-12 bg-gray-50">
     <div class="container mx-auto px-4 max-w-xl">

@@ -16,6 +16,7 @@ const photos: Record<number, string> = {
 const n = (photo % 10) + 1;
 const all = [...pricing.installPrices, ...pricing.servicePrices];
 const rows = ['Split klíma telepítés 3,5 kW', 'Multisplit telepítés', 'Klíma mosás és fertőtlenítés', 'Hibafeltárás'].map((s) => all.find((p) => p.service === s)!);
+const pageOf = (s: string) => '/szolgaltatasok/klima-' + (/telepítés/.test(s) ? 'telepites' : /mosás/.test(s) ? 'tisztitas' : 'javitas');
 ---
 <section class="section">
   <div class="wrap layout">
@@ -34,7 +35,7 @@ const rows = ['Split klíma telepítés 3,5 kW', 'Multisplit telepítés', 'Klí
       <h2>Mennyibe kerül?</h2>
       <table>
         <thead><tr><th>Munka</th><th>Munkadíj</th></tr></thead>
-        <tbody>{rows.map((r) => <tr><td>{r.service}</td><td>{r.price} Ft {r.note}</td></tr>)}</tbody>
+        <tbody>{rows.map((r) => <tr><td><a href={pageOf(r.service)}>{r.service}</a></td><td>{r.price} Ft {r.note}</td></tr>)}</tbody>
       </table>
       <p>Tájékoztató munkadíjak, a készülék ára nélkül. <a href="/arak">Teljes árlista</a></p>
       {review && <blockquote><p>„{review.text}”</p><p><strong>{review.name}</strong>, {review.location}</p></blockquote>}

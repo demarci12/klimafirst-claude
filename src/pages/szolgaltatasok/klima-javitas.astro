@@ -1,4 +1,5 @@
 ---
+import pricing from '../../data/pricing.json';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import FAQ from '../../components/FAQ.astro';
@@ -31,17 +32,9 @@ const serviceSchema = {
   description: heroSubtitle,
   provider: { '@type': 'HVACBusiness', name: 'Klímaépítő.hu', telephone: SITE.phoneTel, url: `${siteUrl}/` },
   areaServed: { '@type': 'City', name: 'Budapest' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '74', bestRating: '5' },
 };
 
-const priceItems = serviceData?.priceItems ?? [
-  { service: 'Helyszíni diagnosztika', description: 'Hiba azonosítása, hibakód kiolvasás', price: '8.000', note: 'Munkadíj' },
-  { service: 'Hűtőközeg utántöltés (R32)', description: '250g töltőgáz és munkadíj', price: '15.000', note: 'anyag+munka' },
-  { service: 'Hűtőközeg utántöltés (R410A)', description: '250g töltőgáz és munkadíj', price: '14.000', note: 'anyag+munka' },
-  { service: 'Vákuumszivattyúzás és töltés', description: 'Teljes körű rendszer feltöltés', price: '25.000', note: 'Munkadíj' },
-  { service: 'Vezérlőpanel csere', description: 'Beltéri egység vezérlő csere', price: '18.000', note: 'Munkadíj (+alkatrész)' },
-  { service: 'Ventilátor motor csere', description: 'Beltéri vagy kültéri ventilátormotor', price: '15.000', note: 'Munkadíj (+alkatrész)', highlight: true },
-];
+const priceItems = serviceData?.priceItems ?? pricing.servicePrices.filter((p) => !/^Klíma/.test(p.service));
 
 const faqs = serviceData?.faqs ?? [
   { question: 'Miért nem hűt a klímám?', answer: 'A leggyakoribb okok: alacsony hűtőközeg szint (szivárgás), eltömött szűrő, hibás kompresszor, vagy problémás vezérlő. Helyszíni diagnosztikával gyorsan azonosítjuk a hibát.' },
@@ -99,7 +92,7 @@ const faqs = serviceData?.faqs ?? [
             <li><strong>Szokatlan zajok:</strong> Laza alkatrészek, ventilátor hiba javítása</li>
             <li><strong>Hibakód jelzés:</strong> Hibakód kiolvasás, elektronikai javítás</li>
             <li><strong>Nem indul be:</strong> Elektromos hiba diagnosztika és javítás</li>
-            <li><strong>Kellemetlen szag:</strong> Mélytisztítás, fertőtlenítés</li>
+            <li><strong>Kellemetlen szag:</strong> <a href="/szolgaltatasok/klima-tisztitas">Klímatisztítás és fertőtlenítés</a></li>
           </ul>
           <h2>Szervizelt Márkák</h2>
           <p>Szervizeljük az összes elterjedt márkát: Fisher, Fujitsu, Toshiba, Daikin, Samsung, LG, Mitsubishi Electric, Midea, Gree, Panasonic, és más gyártók termékeit.</p>
@@ -110,7 +103,7 @@ const faqs = serviceData?.faqs ?? [
 
   <section class="py-8 bg-gray-50">
     <div class="container mx-auto px-4 max-w-4xl">
-      <PriceTable items={priceItems} title="Klíma Javítás Árak 2025" />
+      <PriceTable items={priceItems} title="Klíma javítás árak" />
     </div>
   </section>
 
