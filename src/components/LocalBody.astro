@@ -16,7 +16,7 @@ const photos: Record<number, string> = {
 const n = (photo % 10) + 1;
 const all = [...pricing.installPrices, ...pricing.servicePrices];
 const rows = ['Split klíma telepítés 3,5 kW', 'Multisplit telepítés', 'Klíma mosás és fertőtlenítés', 'Hibafeltárás'].map((s) => all.find((p) => p.service === s)!);
-const pageOf = (s: string) => '/szolgaltatasok/klima-' + (/telepítés/.test(s) ? 'telepites' : /mosás/.test(s) ? 'tisztitas' : 'javitas');
+const pageOf = (s: string) => /Multisplit/.test(s) ? '/szolgaltatasok/multi-split-klima' : '/szolgaltatasok/klima-' + (/telepítés/.test(s) ? 'telepites' : /mosás/.test(s) ? 'tisztitas' : 'javitas');
 ---
 <section class="section">
   <div class="wrap layout">

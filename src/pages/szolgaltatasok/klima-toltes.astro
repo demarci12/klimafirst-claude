@@ -1,0 +1,59 @@
+---
+import ContentPage from '../../components/ContentPage.astro';
+import { gross, priceItem } from '../../lib/prices';
+const fix = 'Hűtőkör megbontásával járó javítások', diag = 'Hibafeltárás';
+const faqs = [
+  { question: 'Mennyibe kerül a klímatöltés?', answer: `A hibafeltárás ${priceItem(diag).price} Ft + ÁFA-tól, a hűtőkör megbontásával járó javítás ${priceItem(fix).price} Ft + ÁFA-tól indul. A végösszeg a szivárgás helyétől, a gáz fajtájától és mennyiségétől függ, ezért a hibafeltárás után mondunk pontos árat.` },
+  { question: 'Milyen gyakran kell gázt tölteni a klímába?', answer: 'Egy hibátlan klímába soha. A hűtőközeg zárt körben kering, nem fogy el. Ha évente utána kell tölteni, a gép szivárog.' },
+  { question: 'Tölthetem magam a klímát?', answer: 'Nem. Klímagázzal csak képesített vállalkozás dolgozhat. Az R32 ráadásul enyhén gyúlékony, a túltöltés pedig tönkreteheti a kompresszort.' },
+  { question: 'Honnan tudom, milyen gáz van a klímámban?', answer: 'A kültéri egység adattábláján szerepel a típusa és a gyári mennyiség. Az új lakossági gépekben többnyire R32 van, a régebbiekben R410A vagy R22.' },
+  { question: 'Megéri még tölteni egy régi, R22-es klímát?', answer: 'Általában nem. R22-vel az EU-ban már nem szabad utántölteni a klímákat. Ha egy ilyen gép szivárog, többnyire a csere az ésszerű megoldás.' },
+];
+---
+<ContentPage
+  title="Klímatöltés Budapest – ár, szivárgáskeresés | Klímaépítő.hu"
+  description="Klímatöltés és szivárgáskeresés Budapesten. Előbb a hibát keressük meg, utána töltünk. Hibafeltárás 8.000 Ft + ÁFA-tól. ☎ +36 20 339 4164"
+  path="/szolgaltatasok/klima-toltes"
+  h1="Klímatöltés és szivárgáskeresés Budapest"
+  sub="Gyengén hűt a klíma, vagy jegesedik? Megkeressük, hol szökik a gáz, kijavítjuk, és csak utána töltjük fel. Budapesten kiszállási díj nélkül."
+  label="Klímatöltés" image="/images/site/hero-toltes.webp" imageAlt="Mérőórák és vákuumszivattyú egy kültéri klímaegységre kötve"
+  prices={[diag, fix].map(priceItem)} priceTitle="Klímatöltés és szivárgáskeresés árak"
+  faqs={faqs} faqTitle="Klímatöltés: gyakori kérdések"
+  formTitle="Klímatöltés: kérjen időpontot" preselect="javitas"
+  linksTitle="Kapcsolódó oldalak"
+  links={[
+    { name: 'Klíma javítás', href: '/szolgaltatasok/klima-javitas' }, { name: 'Klíma karbantartás', href: '/szolgaltatasok/klima-karbantartas' },
+    { name: 'Klíma hibák és megoldások', href: '/tudastar/klima-hibak-megoldasok' }, { name: 'Teljes árlista', href: '/arak' }, { name: 'Kerületek', href: '/teruletek' },
+  ]}
+>
+  <p>A klíma <strong>nem fogyasztja el a gázt</strong>. Ha kevés van benne, valahol szivárog. Töltés előtt ezért mindig a szivárgást kell megkeresni, különben néhány hónap múlva ugyanott tart, és kétszer fizet.</p>
+  <h2>Honnan látszik, hogy kevés a hűtőközeg?</h2>
+  <ul>
+    <li><strong>Gyengén hűt vagy fűt</strong>, hiába megy folyamatosan.</li>
+    <li><strong>Jég vagy dér</strong> látszik a kültéri egység vékony csövén vagy a beltéri hőcserélőn.</li>
+    <li><strong>Olajos folt</strong> van a csőcsatlakozásoknál.</li>
+    <li><strong>Hibakódot ír ki.</strong> Gree klímánál például az F0 jelent hűtőközeghiányt.</li>
+  </ul>
+  <p>Ugyanezek a tünetek eltömődött szűrőtől is jelentkezhetnek. Nézze meg előbb a szűrőt, mert ha csak az poros, elég egy <a href="/szolgaltatasok/klima-karbantartas">karbantartás</a>.</p>
+  <h2>Hogyan dolgozunk?</h2>
+  <ol>
+    <li><strong>Hibafeltárás:</strong> megmérjük a nyomást és a kifújt levegő hőmérsékletét, és átnézzük a csatlakozásokat.</li>
+    <li><strong>Szivárgáskeresés:</strong> megkeressük, hol szökik a gáz. Leggyakrabban a peremes kötéseknél vagy egy sérült csőszakasznál.</li>
+    <li><strong>Ajánlat:</strong> megmondjuk a javítás és a töltés árát. Csak az Ön jóváhagyása után folytatjuk.</li>
+    <li><strong>Javítás és nyomáspróba:</strong> a kijavított rendszert ellenőrizzük, mielőtt gáz kerül bele.</li>
+    <li><strong>Vákuumozás és töltés:</strong> kiszívjuk a levegőt és a nedvességet, majd a gyári mennyiséget mérleggel töltjük vissza.</li>
+  </ol>
+  <h2>R32, R410A vagy R22: melyik van az Ön gépében?</h2>
+  <table>
+    <thead><tr><th>Gáz</th><th>Hol fordul elő</th><th>Mit érdemes tudni</th></tr></thead>
+    <tbody>
+      <tr><td>R32</td><td>Új lakossági klímák</td><td>Enyhén gyúlékony, ezért csak hozzá való szerszámmal szabad vele dolgozni</td></tr>
+      <tr><td>R410A</td><td>Nagyjából 2018 előtti inverteres gépek</td><td>Javítható és tölthető, de a gáz drágul</td></tr>
+      <tr><td>R22</td><td>Régi, nem inverteres gépek</td><td>Az EU-ban nem tölthető újra</td></tr>
+    </tbody>
+  </table>
+  <h2>Miért nem lehet házilag tölteni?</h2>
+  <p>A klímagáz erős üvegházhatású gáz, ezért a kezeléséhez képesítés kell. A képesített vállalkozásokat a <a href="https://nkvh.kormany.hu/itt-a-klimaszezon-kitol-hogyan-vasaroljunk-klimaberendezest-nemzeti-klimavedelmi-hatosag-ajanlasai" rel="noopener" target="_blank">Nemzeti Klímavédelmi Hatóság</a> nyilvántartásában lehet megkeresni.</p>
+  <h2>Javítani vagy cserélni érdemes?</h2>
+  <p>Ha a gép tíz évnél idősebb, és a hőcserélője lyukadt ki, a javítás ára könnyen megközelíti egy új készülékét. Ilyenkor mindkét árat megmondjuk, hogy össze tudja hasonlítani. Az új gépek árát a <a href="/keszulekek">klímakészülékek</a> oldalon találja.</p>
+</ContentPage>

@@ -1,0 +1,55 @@
+---
+import ContentPage from '../../components/ContentPage.astro';
+import { gross, priceItem } from '../../lib/prices';
+const inst = 'Split klíma telepítés 3,5 kW';
+const prices = ['Daikin', inst, 'Split klíma telepítés 5,3 kW', 'Multisplit telepítés', 'Rézcső pár'].map(priceItem);
+const faqs = [
+  { question: 'Mennyibe kerül egy Daikin klíma szereléssel?', answer: `A Daikin készülékek ára nálunk ${priceItem('Daikin').price} Ft-tól indul. A 3,5 kW-os gép felszerelése ${priceItem(inst).price} Ft + ÁFA, vagyis bruttó ${gross(inst)}. A csövezést méterre számoljuk.` },
+  { question: 'Mi a különbség a Sensira, a Comfora és a Perfera között?', answer: 'A Sensira a belépő modell. A Comfora csendesebb, és multi rendszerbe is köthető. A Perfera a legjobb hatásfokú a három közül, és légtisztító funkciója is van.' },
+  { question: 'Megéri a Daikin felára?', answer: 'Akkor igen, ha sokat használja: naponta fűt vele, vagy a hálószobába nagyon csendes gépet keres. Ha csak nyáron, pár hétig hűtene, egy olcsóbb márka is elég lehet.' },
+  { question: 'Köthető több beltéri egy Daikin kültérire?', answer: 'Igen, a Daikin multi rendszereiben akár 5 beltéri is lehet egy kültéri egységen. A Comfora és a Perfera alkalmas rá, a Sensira nem.' },
+  { question: 'Kérhető H tarifa Daikin klímára?', answer: 'Ha a modell SCOP értéke legalább 3,4, igen. A Daikin a honlapján külön H tarifás igazolásokat is közzétesz. A feltételek a <a href="/tudastar/h-tarifa-geo-tarifa-klima">H tarifa cikkben</a> vannak.' },
+];
+---
+<ContentPage
+  title="Daikin klíma – Sensira, Comfora, Perfera árak | Klímaépítő.hu"
+  description="Daikin klíma 339.000 Ft-tól, szereléssel Budapesten. Sensira, Comfora vagy Perfera? Megmutatjuk a különbséget, és hogy kinek éri meg a felár."
+  path="/keszulekek/daikin-klima"
+  h1="Daikin klíma szereléssel"
+  sub={`Daikin klímák ${priceItem('Daikin').price} Ft-tól. Csendes, hosszú távra szánt gépek, ha nemcsak nyáron használná a klímát.`}
+  label="Daikin" image="/images/site/hero-daikin.webp" imageAlt="Daikin beltéri klíma az ajtó fölé szerelve"
+  parent={{ name: 'Klímakészülékek', href: '/keszulekek' }}
+  prices={prices} priceTitle="Daikin klíma és telepítés árak"
+  faqs={faqs} faqTitle="Daikin klíma: gyakori kérdések"
+  formTitle="Daikin klíma árajánlat kérése" preselect="telepites"
+  linksTitle="Más márkák és segédletek"
+  links={[
+    { name: 'Gree klíma', href: '/keszulekek/gree-klima' }, { name: 'Midea klíma', href: '/keszulekek/midea-klima' }, { name: 'Fujitsu klíma', href: '/keszulekek/fujitsu-klima' },
+    { name: 'Multi split klíma', href: '/szolgaltatasok/multi-split-klima' }, { name: 'Fűtés klímával', href: '/szolgaltatasok/futes-klimaval' }, { name: 'Összes márka', href: '/keszulekek' },
+  ]}
+>
+  <p>A Daikin drágább, mint a Gree vagy a Midea. Akkor éri meg, ha <strong>sokat használja a gépet</strong>, fontos a csend, vagy több helyiségbe kér egy rendszert. Ritka nyári hűtésre olcsóbb klíma is megfelel.</p>
+  <h2>Sensira, Comfora vagy Perfera?</h2>
+  <table>
+    <thead><tr><th></th><th>Sensira</th><th>Comfora</th><th>Perfera</th></tr></thead>
+    <tbody>
+      <tr><td>Kinek való?</td><td>Belépő modell, főleg hűtésre</td><td>Hűtésre és fűtésre, jó áron</td><td>Rendszeres fűtésre, igényesebb otthonba</td></tr>
+      <tr><td>Hűtési energiaosztály</td><td>A++</td><td>A++</td><td>akár A+++</td></tr>
+      <tr><td>Beltéri zajszint, legkisebb fokozaton</td><td>20 dBA-től</td><td>19 dBA-től</td><td>19 dBA-től</td></tr>
+      <tr><td>Multi rendszerbe köthető</td><td>Nem</td><td>Igen, akár 5 beltéri</td><td>Igen, akár 5 beltéri</td></tr>
+    </tbody>
+  </table>
+  <p>A Comfora 2–3,5 kW-os méreteinek SCOP értéke 4,6 körüli. Források: <a href="https://daikin.hu/content/dam/Affiliates/DACE/DACE-HU/literature/2026/Daikin_Comfora_FTXP_PB.pdf" rel="noopener" target="_blank">Daikin Comfora adatlap</a> és <a href="https://daikin.hu/hu_hu/lakossagi/products-and-advice/product-categories/air-conditioners/perfera-oldalfali.html" rel="noopener" target="_blank">Perfera termékoldal</a>, 2026. december.</p>
+  <h2>Ha a kinézet is számít</h2>
+  <p>A Daikin Stylish és Emura kifejezetten a megjelenésre tervezett beltéri egység, több színben. Ha a forma nem fontos, a Perfera is teljes értékű választás.</p>
+  <h2>Daikin fűtésre: mire figyeljen?</h2>
+  <ul>
+    <li><strong>Fűtési határ:</strong> modellenként eltér, ezért az ajánlatban szereplő típus adatlapját nézze meg.</li>
+    <li><strong>Hideg helyre:</strong> a Daikin Nepura gépei kifejezetten fűtésre készültek, és a gyártó szerint −30 °C-ig működnek.</li>
+    <li><strong>Áramdíj:</strong> a <a href="/tudastar/h-tarifa-geo-tarifa-klima">H tarifa</a> a fűtési idényben jóval olcsóbbá teszi az üzemeltetést.</li>
+  </ul>
+  <h2>Vezérlés telefonról</h2>
+  <p>Az Onecta alkalmazással távolról is bekapcsolhatja és időzítheti a gépet. A belépő modelleknél a Wi-Fi külön tartozék lehet, ezt az ajánlatban jelezzük.</p>
+  <h2>Felszerelés</h2>
+  <p>A telepítés ára nem függ a márkától, csak a gép méretétől és a csövek hosszától. A menetét a <a href="/szolgaltatasok/klima-telepites">klíma telepítés</a> oldalon írtuk le, a szükséges teljesítményt a <a href="/klima-meretezo-kalkulator">kalkulátorral</a> becsülheti meg.</p>
+</ContentPage>

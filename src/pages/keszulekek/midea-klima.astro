@@ -1,0 +1,56 @@
+---
+import ContentPage from '../../components/ContentPage.astro';
+import { ft, gross, net, priceItem } from '../../lib/prices';
+const inst = 'Split klíma telepítés 3,5 kW', multi = 'Multisplit telepítés';
+const prices = ['Midea', inst, 'Split klíma telepítés 5,3 kW', multi, 'Rézcső pár'].map(priceItem);
+const faqs = [
+  { question: 'Mennyibe kerül egy 3,5 kW-os Midea klíma szereléssel?', answer: `A Midea készülékek ára nálunk ${priceItem('Midea').price} Ft-tól indul, a 3,5 kW-os gép felszerelése ${priceItem(inst).price} Ft + ÁFA (bruttó ${gross(inst)}). A csövezés ${priceItem('Rézcső pár').price} Ft + ÁFA méterenként. A pontos készülékár a modelltől függ.` },
+  { question: 'Jó márka a Midea?', answer: 'A Midea 1968-ban alapított kínai gyártó, a világ egyik legnagyobb klímagyártója. Az árához képest jó hatásfokú gépeket ad. Ha a legjobb fűtési hatásfok a cél, a drágább Oasis Plus modellt nézze.' },
+  { question: 'Hány fokig fűt a Midea klíma?', answer: 'Modellenként eltér. A multi split kültéri egységek a gyártó szerint −15 °C-ig fűtenek. Vásárlás előtt mindig a pontos típus adatlapját nézze meg, mert az üzletek adatai is különböznek.' },
+  { question: 'Hány beltéri köthető egy Midea kültérire?', answer: 'Típustól függően 2–5. A legnagyobb, 12,3 kW-os lakossági kültéri egység 5 beltérit szolgál ki.' },
+  { question: 'Vezérelhető telefonról?', answer: 'Igen, a Wi-Fi-s modellek a Midea SmartHome alkalmazással kapcsolhatók és időzíthetők.' },
+];
+---
+<ContentPage
+  title="Midea klíma – Xtreme Save, árak szereléssel | Klímaépítő.hu"
+  description="Midea klíma 218.000 Ft-tól, szereléssel Budapesten. Xtreme Save vagy Oasis Plus? Adatok, multi split lehetőségek és szerelési árak egy helyen."
+  path="/keszulekek/midea-klima"
+  h1="Midea klíma szereléssel"
+  sub={`Midea klímák ${priceItem('Midea').price} Ft-tól. Egy szobába és több helyiségbe is, mert egy kültéri egységre akár 5 beltéri köthető.`}
+  label="Midea" image="/images/site/hero-midea.webp" imageAlt="Midea kültéri klímaegység társasházi erkélyen"
+  parent={{ name: 'Klímakészülékek', href: '/keszulekek' }}
+  prices={prices} priceTitle="Midea klíma és telepítés árak"
+  faqs={faqs} faqTitle="Midea klíma: gyakori kérdések"
+  formTitle="Midea klíma árajánlat kérése" preselect="telepites"
+  linksTitle="Más márkák és segédletek"
+  links={[
+    { name: 'Gree klíma', href: '/keszulekek/gree-klima' }, { name: 'Daikin klíma', href: '/keszulekek/daikin-klima' }, { name: 'Multi split klíma', href: '/szolgaltatasok/multi-split-klima' },
+    { name: 'Méretező kalkulátor', href: '/klima-meretezo-kalkulator' }, { name: 'Klíma telepítés', href: '/szolgaltatasok/klima-telepites' }, { name: 'Összes márka', href: '/keszulekek' },
+  ]}
+>
+  <p>A Midea két esetben különösen jó választás: ha <strong>megfizethető inverteres klímát</strong> keres egy szobába, vagy ha <strong>több helyiséget</strong> szeretne egyetlen kültéri egységről hűteni és fűteni.</p>
+  <h2>Xtreme Save vagy Oasis Plus?</h2>
+  <table>
+    <thead><tr><th>3,5 kW-os modell</th><th>Xtreme Save</th><th>Oasis Plus</th></tr></thead>
+    <tbody>
+      <tr><td>Hűtési / fűtési teljesítmény</td><td>3,5 / 3,8 kW</td><td>3,5 / 3,8 kW</td></tr>
+      <tr><td>SCOP (fűtés)</td><td>kb. 4,2</td><td>5,1</td></tr>
+      <tr><td>Energiaosztály (hűtés / fűtés)</td><td>A++ / A+</td><td>A+++ / A+++</td></tr>
+      <tr><td>Hűtőközeg</td><td>R32</td><td>R32</td></tr>
+      <tr><td>Kinek való?</td><td>Hűtésre és átmeneti fűtésre, jó áron</td><td>Annak, aki egész télen klímával fűtene</td></tr>
+    </tbody>
+  </table>
+  <p>Az Oasis Plus adatainak forrása a <a href="https://midea.hu/category/lakossagi-legkondicionalok/products/mopp-12-sp-oasis-plus-oldalfali-split-r32-3-5-kw-cmid003235" rel="noopener" target="_blank">Midea magyar oldala</a>, 2026. december. A Midea több változatot árul hasonló néven, ezért az ajánlatunkban mindig a pontos típusszámot adjuk meg.</p>
+  <h2>Midea multi split: egy kültéri, több beltéri</h2>
+  <p>A Midea multi kültéri egységei 4,1 és 12,3 kW közötti méretben kaphatók, és típustól függően 2–5 beltérit szolgálnak ki. A telepítés munkadíja {priceItem(multi).price} Ft + ÁFA beltéri egységenként, két szobánál tehát {ft(2 * net(multi))} Ft + ÁFA. A <a href="/szolgaltatasok/multi-split-klima">multi split klíma</a> oldalon összehasonlítottuk a két külön klímával.</p>
+  <h2>Milyen méretet válasszon?</h2>
+  <ul>
+    <li><strong>2,6 kW:</strong> hálószoba, kisebb szoba, nagyjából 20 m²-ig</li>
+    <li><strong>3,5 kW:</strong> átlagos nappali, nagyjából 30 m²-ig</li>
+    <li><strong>5,3 kW:</strong> nagy nappali vagy amerikai konyhás tér</li>
+    <li><strong>7,1 kW:</strong> üzlet, iroda, nagy egybefüggő tér</li>
+  </ul>
+  <p>A szigetelés, a tájolás és az üvegfelület sokat számít. Használja a <a href="/klima-meretezo-kalkulator">méretező kalkulátort</a>, vagy kérjen ingyenes felmérést.</p>
+  <h2>Alkalmas H tarifára?</h2>
+  <p>A <a href="/tudastar/h-tarifa-geo-tarifa-klima">H tarifához</a> legalább 3,4-es SCOP kell. A táblázat mindkét modellje eléri ezt. A külön mért áramkört regisztrált villanyszerelőnek kell kialakítania.</p>
+</ContentPage>

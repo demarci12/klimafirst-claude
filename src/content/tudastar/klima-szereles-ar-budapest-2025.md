@@ -51,7 +51,7 @@ Panelházban, ahol a falak vastagok és vasalt betonból állnak, a falátvezet�
 
 ### 5. Multi-split rendszer
 
-Ha egyszerre több szobát szeretne klímázni egy kültéri egységgel, a multi-split rendszer ára magasabb, de összességében gazdaságosabb, mint több különálló split klíma.
+Ha egyszerre több szobát szeretne klímázni egy kültéri egységgel, a készülék drágább, a munkadíj viszont alacsonyabb, mint több különálló gépnél. Itt hasonlítottuk össze: [multi split klíma](/szolgaltatasok/multi-split-klima).
 
 ## Amire figyeljen az árajánlatban
 

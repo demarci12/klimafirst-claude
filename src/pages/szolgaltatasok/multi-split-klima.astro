@@ -1,0 +1,62 @@
+---
+import ContentPage from '../../components/ContentPage.astro';
+import { ft, net, priceItem } from '../../lib/prices';
+const multi = 'Multisplit telepítés';
+const rows = [2, 3, 4, 5].map((n) => ({ n, net: ft(n * net(multi)), gross: ft(Math.round(n * net(multi) * 1.27)) }));
+const faqs = [
+  { question: 'Mennyibe kerül egy multi split klíma 2 beltérivel?', answer: `A telepítés munkadíja két beltéri egységnél ${rows[0].net} Ft + ÁFA, vagyis bruttó ${rows[0].gross} Ft. Ehhez jön a készülék ára és a csövezés, ami ${priceItem('Rézcső pár').price} Ft + ÁFA méterenként.` },
+  { question: 'Hány beltéri egység köthető egy kültérire?', answer: 'Lakossági rendszereknél típustól függően 2–5. A Midea és a Daikin kínálatában is van 5 beltéris kültéri egység.' },
+  { question: 'Hűthet az egyik szobában, miközben a másikban fűt?', answer: 'A lakossági multi split rendszerek nem tudnak egyszerre hűteni és fűteni, mert a kültéri egység egy irányba dolgozik. A hőfok viszont szobánként külön állítható.' },
+  { question: 'Bővíthető később a rendszer újabb beltérivel?', answer: 'Csak akkor, ha a kültéri egységen van szabad csatlakozó, és a teljesítménye is elég. Ha tudja, hogy később bővítene, mondja el a felméréskor, és eleve nagyobb kültérit számolunk.' },
+  { question: 'Mennyi ideig tart a multi split telepítése?', answer: 'Jellemzően 1–2 nap, a beltéri egységek számától és a csövek útjától függően.' },
+];
+---
+<ContentPage
+  title="Multi split klíma – árak 2, 3, 4 beltérivel | Klímaépítő.hu"
+  description="Multi split klíma telepítés Budapesten: 60.000 Ft + ÁFA beltéri egységenként. Mikor jobb, mint két külön klíma? Árak és ingyenes felmérés."
+  path="/szolgaltatasok/multi-split-klima"
+  h1="Multi split klíma telepítés Budapest"
+  sub="Egy kültéri egység, 2–5 beltéri. Kiszámoljuk, hogy Önnél ez éri meg jobban, vagy a külön klímák. A felmérés ingyenes."
+  label="Multi split" image="/images/site/hero-multi.webp" imageAlt="Beltéri klíma egy tetőtéri szobában, az ajtó fölött"
+  prices={[multi, 'Rézcső pár', 'Split klíma telepítés 3,5 kW', 'Klíma alapszerelés, előcsövezés'].map(priceItem)} priceTitle="Multi split telepítés árak"
+  faqs={faqs} faqTitle="Multi split klíma: gyakori kérdések"
+  formTitle="Multi split árajánlat kérése" preselect="telepites"
+  linksTitle="Kapcsolódó oldalak"
+  links={[
+    { name: 'Klíma telepítés', href: '/szolgaltatasok/klima-telepites' }, { name: 'Midea klíma', href: '/keszulekek/midea-klima' }, { name: 'Daikin klíma', href: '/keszulekek/daikin-klima' },
+    { name: 'Gree klíma', href: '/keszulekek/gree-klima' }, { name: 'Méretező kalkulátor', href: '/klima-meretezo-kalkulator' }, { name: 'Teljes árlista', href: '/arak' },
+  ]}
+>
+  <p>A multi split klímánál <strong>egy kültéri egység több beltérit szolgál ki</strong>. Akkor jó választás, ha kevés a hely a homlokzaton, vagy a társasház csak egy kültéri egységet enged. Ha két külön gépnek is van helye, sokszor az az olcsóbb.</p>
+  <h2>Mennyibe kerül a telepítés 2, 3, 4 vagy 5 beltérivel?</h2>
+  <table>
+    <thead><tr><th>Beltéri egységek</th><th>Munkadíj + ÁFA</th><th>Bruttó munkadíj</th></tr></thead>
+    <tbody>{rows.map((r) => <tr><td>{r.n} beltéri</td><td>{r.net} Ft</td><td>{r.gross} Ft</td></tr>)}</tbody>
+  </table>
+  <p>Ebben a kültéri egység felszerelése is benne van. Külön tétel a készülék és a csövezés. A pontos árat ingyenes felmérés után, tételesen kapja meg.</p>
+  <h2>Multi split vagy külön klímák?</h2>
+  <table>
+    <thead><tr><th>Szempont</th><th>Multi split</th><th>Külön split klímák</th></tr></thead>
+    <tbody>
+      <tr><td>Kültéri egységek</td><td>Egy</td><td>Szobánként egy</td></tr>
+      <tr><td>Ha elromlik a kültéri</td><td>Az összes szoba leáll</td><td>Csak az az egy szoba áll le</td></tr>
+      <tr><td>Csövek</td><td>Minden beltéritől a közös kültériig futnak, ezért hosszabbak</td><td>Rövidebbek, ha a gép a külső falra kerül</td></tr>
+      <tr><td>Egyszerre hűt és fűt</td><td>Nem</td><td>Igen, a gépek függetlenek</td></tr>
+      <tr><td>Bővítés</td><td>Csak szabad csatlakozóval</td><td>Bármikor</td></tr>
+    </tbody>
+  </table>
+  <h2>Kinek ajánljuk?</h2>
+  <ul>
+    <li><strong>Társasházi lakásba</strong>, ahol egy kültéri egységre kap hozzájárulást. <a href="/tudastar/klima-kulteri-egyseg-engedely">Kell-e engedély a kültéri egységhez?</a></li>
+    <li><strong>Családi házba</strong>, ha a hálószobák egymás közelében vannak, és nem szeretne több gépet a falon.</li>
+    <li><strong>Felújításnál</strong>, amikor a csövek még a falba rejthetők.</li>
+  </ul>
+  <h2>Mekkora kültéri egység kell?</h2>
+  <p>Nem kell egyszerűen összeadni a szobákat, mert ritkán megy minden beltéri teljes erővel. Túl kicsit sem jó venni: ha télen mindenhol fűteni szeretne, a kültérinek egyszerre kell kiszolgálnia az összes szobát. Szobánként a <a href="/klima-meretezo-kalkulator">méretező kalkulátor</a> ad első becslést, a pontos párosítást a gyártó kombinációs táblázata alapján választjuk ki.</p>
+  <h2>Mire figyeljen a tervezésnél?</h2>
+  <ol>
+    <li><strong>Csőhossz:</strong> minden méter pénzbe kerül, és a gyártó is megszabja a legnagyobb távolságot.</li>
+    <li><strong>Kondenzvíz:</strong> minden beltéritől el kell vezetni a vizet, lehetőleg lejtéssel. <a href="/tudastar/klima-kondenzviz-elvezetes">Így lehet jól megoldani</a>.</li>
+    <li><strong>Fűtés:</strong> nézze meg, hány fokig fűt a kültéri egység, és van-e benne csepptálcafűtés.</li>
+  </ol>
+</ContentPage>

@@ -1,0 +1,59 @@
+---
+import ContentPage from '../../components/ContentPage.astro';
+import { gross, priceItem } from '../../lib/prices';
+const inst = 'Split klíma telepítés 3,5 kW';
+const prices = ['Gree', inst, 'Split klíma telepítés 5,3 kW', 'Split klíma telepítés 7,1 kW', 'Rézcső pár'].map(priceItem);
+const faqs = [
+  { question: 'Mennyibe kerül egy Gree klíma szereléssel?', answer: `A Gree készülékek ára nálunk ${priceItem('Gree').price} Ft-tól indul. Egy 3,5 kW-os gép felszerelése ${priceItem(inst).price} Ft + ÁFA (bruttó ${gross(inst)}), a csövezés ${priceItem('Rézcső pár').price} Ft + ÁFA méterenként.` },
+  { question: 'Alkalmas a Gree klíma fűtésre?', answer: 'Igen. A téliesített modellek, például a Comfort Pro, a gyártói adatok szerint −25 °C-ig fűtenek. Az alapmodellek, például a Pulse, −15 °C-ig, ezért inkább rásegítésre valók.' },
+  { question: 'Kérhető H tarifa Gree klímára?', answer: 'Ha a modell SCOP értéke legalább 3,4, igen. A Comfort Pro minden mérete megfelel ennek. A feltételeket a <a href="/tudastar/h-tarifa-geo-tarifa-klima">H tarifa cikkben</a> írtuk le.' },
+  { question: 'Mit jelent az F0 vagy az E6 hibakód a Gree klímán?', answer: 'Az F0 hűtőközeghiányra, az E6 a beltéri és a kültéri egység közötti kommunikációs hibára utal. Mindkettőhöz szerelő kell.' },
+  { question: 'Hogyan állítsam be fűtésre a távirányítót?', answer: 'A MODE gombbal lépjen a nap jelre, majd állítson be 21–23 °C-ot. A többi jelet a <a href="/tudastar/gree-klima-taviranyito-jelek">Gree távirányító útmutatóban</a> találja.' },
+];
+---
+<ContentPage
+  title="Gree klíma – modellek, árak szereléssel | Klímaépítő.hu"
+  description="Gree klíma 209.000 Ft-tól, szereléssel Budapesten. Melyik modell fűt télen is, mennyibe kerül a beszerelés, és mekkora gép kell? ☎ +36 20 339 4164"
+  path="/keszulekek/gree-klima"
+  h1="Gree klíma szereléssel"
+  sub={`Gree klímák ${priceItem('Gree').price} Ft-tól, felszereléssel együtt is. Segítünk eldönteni, elég-e az alapmodell, vagy téliesített gépre van szüksége.`}
+  label="Gree" image="/images/site/hero-gree.webp" imageAlt="Gree kültéri klímaegység telepítés előtt, a szerelő vállán"
+  parent={{ name: 'Klímakészülékek', href: '/keszulekek' }}
+  prices={prices} priceTitle="Gree klíma és telepítés árak"
+  faqs={faqs} faqTitle="Gree klíma: gyakori kérdések"
+  formTitle="Gree klíma árajánlat kérése" preselect="telepites"
+  linksTitle="Más márkák és segédletek"
+  links={[
+    { name: 'Midea klíma', href: '/keszulekek/midea-klima' }, { name: 'Daikin klíma', href: '/keszulekek/daikin-klima' }, { name: 'Gree távirányító jelek', href: '/tudastar/gree-klima-taviranyito-jelek' },
+    { name: 'Méretező kalkulátor', href: '/klima-meretezo-kalkulator' }, { name: 'Klíma telepítés', href: '/szolgaltatasok/klima-telepites' }, { name: 'Összes márka', href: '/keszulekek' },
+  ]}
+>
+  <p>A Gree akkor jó választás, ha <strong>kedvező áron</strong> szeretne inverteres klímát, és fontos, hogy télen is megbízhatóan fűtsön. A legfontosabb döntés az, hogy alapmodellt vagy téliesített gépet vesz.</p>
+  <h2>Melyik Gree klímát válassza?</h2>
+  <table>
+    <thead><tr><th>Mire használná?</th><th>Milyen Gree kell?</th><th>Fűtési határ</th></tr></thead>
+    <tbody>
+      <tr><td>Nyári hűtés, tavasszal és ősszel kis rásegítés</td><td>Alapmodell, például Pulse</td><td>−15 °C</td></tr>
+      <tr><td>Rendszeres fűtés télen</td><td>Téliesített modell, például Comfort Pro</td><td>−25 °C</td></tr>
+      <tr><td>Több szoba egy kültéri egységről</td><td>Free Match multi rendszer</td><td>Kültéri egységtől függ</td></tr>
+    </tbody>
+  </table>
+  <p>A téliesített gépben csepptálca- és karterfűtés van. Ezek akadályozzák meg, hogy a kültéri egység alján a leolvasztott víz jéggé fagyjon.</p>
+  <h2>A Gree Comfort Pro adatai méretenként</h2>
+  <table>
+    <thead><tr><th>Méret</th><th>SEER (hűtés)</th><th>SCOP (fűtés)</th><th>Energiaosztály</th></tr></thead>
+    <tbody>
+      <tr><td>2,7 kW</td><td>8,5</td><td>4,6</td><td>A+++ / A++</td></tr>
+      <tr><td>3,5 kW</td><td>8,5</td><td>4,8</td><td>A+++ / A++</td></tr>
+      <tr><td>5,3 kW</td><td>8,5</td><td>4,6</td><td>A+++ / A++</td></tr>
+      <tr><td>7,1 kW</td><td>8,5</td><td>4,6</td><td>A+++ / A++</td></tr>
+    </tbody>
+  </table>
+  <p>A Comfort Pro R32 hűtőközeggel működik, és beépített Wi-Fi-vel vezérelhető. Forrás: <a href="https://gree-magyarorszag.hu/klima/gree-comfort-pro-inverter-35-kw-klima-szett" rel="noopener" target="_blank">Gree Magyarország</a>, 2026. december.</p>
+  <h2>Mekkora Gree klíma kell?</h2>
+  <p>Átlagos szigetelésnél a 2,7 kW-os gép nagyjából 20 m²-ig, a 3,5 kW-os 30 m²-ig elég. Nagy üvegfelületnél, tetőtérben vagy fűtésre nagyobb kellhet. Számolja ki a <a href="/klima-meretezo-kalkulator">méretező kalkulátorral</a>, a felmérésen pedig pontosítjuk.</p>
+  <h2>Mit tartalmaz a felszerelés?</h2>
+  <p>A beltéri és a kültéri egység rögzítését, a bekötést, a vákuumozást és a próbaüzemet. A csövezést méterre számoljuk. A teljes menetet a <a href="/szolgaltatasok/klima-telepites">klíma telepítés</a> oldalon találja.</p>
+  <h2>Már van Gree klímája?</h2>
+  <p>Karbantartjuk és javítjuk is. Ha gyengül a gép, kezdje a <a href="/szolgaltatasok/klima-karbantartas">karbantartással</a>. Ha hibakódot ír ki, kérjen <a href="/szolgaltatasok/klima-javitas">hibafeltárást</a>.</p>
+</ContentPage>

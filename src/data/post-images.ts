@@ -10,6 +10,8 @@ const map: Record<string, { n: number; alt: string }> = {
   'mikor-erdemes-klimat-szerelni': { n: 7, alt: 'Beltéri klíma tetőtéri szobában' },
   'milyen-klimat-vegyek': { n: 8, alt: 'Beltéri klíma világos falon' },
   'inverteres-klima-elonyei': { n: 9, alt: 'Kültéri klímaegység panelház párkányán' },
+  'gree-klima-taviranyito-jelek': { n: 10, alt: 'Beltéri klímaegység világos falon' },
+  'klima-kondenzviz-elvezetes': { n: 11, alt: 'Kültéri klímaegység a falon, alatta kondenzvíz-cső' },
 };
 export const postImage = (slug: string) => {
   const m = map[slug] ?? { n: 5, alt: 'Kültéri klímaegység' };

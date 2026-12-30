@@ -1,0 +1,57 @@
+---
+import ContentPage from '../../components/ContentPage.astro';
+import { districts } from '../../data/districts';
+import { gross, priceItem } from '../../lib/prices';
+const full = 'Klíma mosás és fertőtlenítés';
+const prices = [full, 'Klíma mosás', 'Klíma fertőtlenítés', 'Hibafeltárás'].map(priceItem);
+const faqs = [
+  { question: 'Mennyibe kerül a klíma karbantartás?', answer: `A beltéri egység mosása és fertőtlenítése együtt ${priceItem(full).price} Ft + ÁFA, vagyis bruttó ${gross(full)}. Csak mosás ${priceItem('Klíma mosás').price} Ft + ÁFA. Három beltéri egység felett kedvezményes a mosás ára.` },
+  { question: 'Milyen gyakran kell karbantartani a klímát?', answer: 'Ha csak hűt vele, évente egyszer, a szezon előtt. Ha fűt is vele, évente kétszer: tavasszal és ősszel. Allergiásoknál, dohányzó vagy állatos háztartásban gyakrabban is szükség lehet rá.' },
+  { question: 'Elvész a garancia, ha nem tartatom karban a klímát?', answer: 'Több gyártó és forgalmazó éves, igazolt karbantartáshoz köti a kiterjesztett garanciát. A pontos feltétel az Ön jótállási jegyén szerepel. Őrizze meg a karbantartásról kapott számlát.' },
+  { question: 'Kell hűtőközeget tölteni minden karbantartáskor?', answer: 'Nem. A hűtőkör zárt, a gáz nem fogy el használat közben. Ha kevés van benne, valahol szivárog a rendszer, és először azt a hibát kell megkeresni.' },
+  { question: 'Karbantartják azt a klímát is, amit nem Önök szereltek?', answer: 'Igen, minden elterjedt márkát vállalunk. Időpontkéréskor írja meg a márkát, a beltéri egységek számát, és hogy a kültéri egység honnan érhető el.' },
+];
+---
+<ContentPage
+  title="Klíma karbantartás Budapest – ár, menete | Klímaépítő.hu"
+  description="Klíma karbantartás Budapesten: mosás és fertőtlenítés 22.000 Ft + ÁFA, ellenőrzéssel, kiszállási díj nélkül. Kérjen időpontot: ☎ +36 20 339 4164"
+  path="/szolgaltatasok/klima-karbantartas"
+  h1="Klíma karbantartás Budapest"
+  sub="Éves átvizsgálás és tisztítás, hogy a klíma a szezon közepén is hűtsön. Budapesten kiszállási díj nélkül, előre megmondott áron."
+  label="Karbantartás" image="/images/site/hero-karbantartas.webp" imageAlt="Szerelő a kültéri klímaegység nyomását ellenőrzi létrán"
+  prices={prices} priceTitle="Klíma karbantartás árak"
+  faqs={faqs} faqTitle="Klíma karbantartás: gyakori kérdések"
+  formTitle="Karbantartási időpont kérése" preselect="tisztitas"
+  linksTitle="Karbantartás kerületenként és városonként"
+  links={[...districts.map((d) => ({ name: d.name, href: `/budapest/${d.slug}` })), { name: 'Pest megye', href: '/pest-megye' }, { name: 'Fejér megye', href: '/fejer-megye' }]}
+>
+  <p>Egy split klíma karbantartása <strong>{priceItem(full).price} Ft + ÁFA</strong> (bruttó {gross(full)}) mosással és fertőtlenítéssel, és általában 1–2 óra. Évente egyszer elég, ha csak hűt vele, és kétszer, ha fűt is.</p>
+  <h2>Mit nézünk át?</h2>
+  <table>
+    <thead><tr><th>Rész</th><th>Mit csinálunk</th><th>Miért fontos</th></tr></thead>
+    <tbody>
+      <tr><td>Szűrők</td><td>Kivesszük és átmossuk</td><td>Az eltömődött szűrő gyengíti a légáramot</td></tr>
+      <tr><td>Beltéri hőcserélő és ventilátor</td><td>Átmossuk, majd fertőtlenítjük</td><td>Itt telepszik meg a por és a penész</td></tr>
+      <tr><td>Kondenzvíz-elvezetés</td><td>Ellenőrizzük, szükség esetén átmossuk</td><td>Dugulásnál a beltéri egység a falra csöpög</td></tr>
+      <tr><td>Kültéri egység</td><td>Szemrevételezzük a hőcserélőt, a rögzítést és a szigetelést</td><td>A lomb és a por akadályozza a hőleadást</td></tr>
+      <tr><td>Próbaüzem</td><td>Hűtésben és fűtésben is kipróbáljuk</td><td>Így derül ki, ha gyengül a gép</td></tr>
+    </tbody>
+  </table>
+  <p>Ha a kültéri egységet mosni is kell, vagy hibát találunk, előbb megmondjuk az árát, és csak az Ön jóváhagyása után dolgozunk tovább.</p>
+  <h2>Karbantartás vagy tisztítás: mi a különbség?</h2>
+  <p>A <a href="/szolgaltatasok/klima-tisztitas">klímatisztítás</a> a beltéri egység mosását és fertőtlenítését jelenti. A karbantartás ennél több: a kondenzvíz útját, a kültéri egységet és a működést is átnézzük. Ha a gépnek csak szaga van, elég a tisztítás. Ha egy éve nem látta szerelő, karbantartást kérjen.</p>
+  <h2>Mikor kérjen időpontot?</h2>
+  <ul>
+    <li><strong>Március–április:</strong> a hűtési szezon előtt könnyebb időpontot találni.</li>
+    <li><strong>Szeptember–október:</strong> ha <a href="/szolgaltatasok/futes-klimaval">klímával fűt</a>, a hideg előtt nézesse át újra.</li>
+    <li><strong>Most azonnal:</strong> ha a gép csöpög, dohos szagú, zörög, vagy gyengébben hűt, mint tavaly.</li>
+  </ul>
+  <h2>Mit tehet Ön két karbantartás között?</h2>
+  <ol>
+    <li>Szezonban kéthetente nézze meg a szűrőt, és ha poros, mossa ki langyos vízben. Csak szárazon tegye vissza.</li>
+    <li>Tartsa szabadon a kültéri egység környékét, szedje le róla a lombot.</li>
+    <li>Hűtés után hagyja néhány percig szellőztetni a gépet, hogy kiszáradjon. Gree klímánál erre való az X-FAN: <a href="/tudastar/gree-klima-taviranyito-jelek">itt írtuk le, hogyan kapcsolja be</a>.</li>
+  </ol>
+  <h2>Ha közben hiba derül ki</h2>
+  <p>A <a href="/szolgaltatasok/klima-javitas">klíma javítását</a> is vállaljuk, a javításra 6 hónap garanciával. Ha a gép kevés hűtőközeggel megy, a <a href="/szolgaltatasok/klima-toltes">klímatöltés és szivárgáskeresés</a> oldalon leírtuk, mi a teendő.</p>
+</ContentPage>

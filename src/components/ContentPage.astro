@@ -1,0 +1,67 @@
+---
+// Közös váz a szolgáltatás- és márkaoldalakhoz: a szöveg a slotba kerül
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import FAQ, { type FAQItem } from './FAQ.astro';
+import PriceTable, { type PriceItem } from './PriceTable.astro';
+import QuizForm from './QuizForm.astro';
+import PlaceLinks from './PlaceLinks.astro';
+import { getSite } from '../lib/getSite';
+import { offer } from '../lib/prices';
+
+export interface Props {
+  title: string;
+  description: string;
+  path: string;
+  h1: string;
+  sub: string;
+  label: string;
+  image: string;
+  imageAlt: string;
+  parent?: { name: string; href: string };
+  /** Az árlista tételei; a schemába a nettó munkadíjak kerülnek */
+  prices: PriceItem[];
+  priceTitle: string;
+  faqs: FAQItem[];
+  faqTitle: string;
+  formTitle: string;
+  preselect?: 'telepites' | 'javitas' | 'tisztitas' | 'futes';
+  links: { name: string; href: string }[];
+  linksTitle: string;
+}
+const p = Astro.props;
+const SITE = await getSite();
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const crumbs = [...(p.parent ? [p.parent] : []), { name: p.h1, href: p.path }];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: p.h1,
+  description: p.sub,
+  provider: { '@type': 'HVACBusiness', name: 'Klímaépítő.hu', telephone: SITE.phoneTel, url: `${siteUrl}/` },
+  areaServed: { '@type': 'City', name: 'Budapest' },
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: p.priceTitle, itemListElement: p.prices.filter((x) => /ÁFA/.test(x.note ?? '')).map((x) => offer(x.service)) },
+};
+---
+<BaseLayout title={p.title} description={p.description} canonical={p.path} schema={schema} breadcrumbs={crumbs.map((c) => ({ name: c.name, url: c.href }))}>
+  <PageHero label={p.label} image={p.image} imageAlt={p.imageAlt} crumbs={crumbs}>
+    <Fragment slot="title">{p.h1}</Fragment>
+    <Fragment slot="sub">{p.sub}</Fragment>
+  </PageHero>
+
+  <section class="py-12 bg-white">
+    <div class="container mx-auto px-4 max-w-4xl"><div class="prose-klima"><slot /></div></div>
+  </section>
+
+  <section class="py-8 bg-gray-50">
+    <div class="container mx-auto px-4 max-w-4xl"><PriceTable items={p.prices} title={p.priceTitle} /></div>
+  </section>
+
+  <FAQ items={p.faqs} title={p.faqTitle} />
+
+  <section class="py-12 bg-gray-50">
+    <div class="container mx-auto px-4 max-w-xl"><QuizForm title={p.formTitle} preselect={p.preselect} /></div>
+  </section>
+
+  <PlaceLinks title={p.linksTitle} links={p.links} />
+</BaseLayout>

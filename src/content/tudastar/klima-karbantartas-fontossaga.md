@@ -28,6 +28,8 @@ Az elhanyagolt klíma kompresszora hamarabb tönkremegy. A kompresszorcsere a le
 
 ## Mit tartalmaz az éves karbantartás?
 
+Árak és időpontkérés: [klíma karbantartás Budapest](/szolgaltatasok/klima-karbantartas).
+
 ### Beltéri egység:
 - Szűrők kivétele, mosása vagy cseréje
 - Hőcserélő (lamella) vegyszeres tisztítása

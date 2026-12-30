@@ -1,7 +1,8 @@
 ---
 title: "Fűtés Klímával – Valóban Gazdaságos? Számok és Valóság"
-description: "Megéri-e klímával fűteni 2025-ben? Összehasonlítjuk a gáz, a villany és a hőszivattyús klíma fűtési költségeit valós számokkal."
+description: "Megéri-e klímával fűteni? Összehasonlítjuk a gáz, a villany és az inverteres klíma fűtési költségét a 2026-os lakossági árakkal, H tarifával is."
 pubDate: 2025-01-20
+updatedDate: 2026-12-30
 author: "Juhász Balázs"
 tags: ["fűtés", "gazdaságosság", "hőszivattyú", "energia"]
 image: "/images/blog/futes-klimaval.jpg"
@@ -9,7 +10,7 @@ imageAlt: "Inverteres klíma fűtési módban télen"
 keywords: ["fűtés klímával", "klíma fűtési költség", "hőszivattyú gazdaságos"]
 ---
 
-„Megéri klímával fűteni?" – ezt a kérdést egyre többen teszik fel, különösen az emelkedő gázárak és az energiahatékonysági szempontok miatt. A rövid válasz: igen, a modern inverteres klímával való fűtés a legtöbb esetben gazdaságosabb, mint a hagyományos elektromos fűtés, és egyes esetekben a gázfűtéssel is felveszi a versenyt. De nézzük a konkrét számokat!
+„Megéri klímával fűteni?" – ezt a kérdést egyre többen teszik fel, különösen az emelkedő gázárak és az energiahatékonysági szempontok miatt. A rövid válasz: igen, az inverteres klíma jóval olcsóbb, mint a hagyományos elektromos fűtés, H tarifával pedig a gáznál is kedvezőbb. De nézzük a konkrét számokat!
 
 ## Hogyan fűt a klíma?
 
@@ -24,43 +25,25 @@ Például egy A++ besorolású, 2,5 kW-os inverteres klíma tipikus COP értéke
 
 ## Fűtési költség-összehasonlítás
 
-Nézzük meg, mennyibe kerül egy 50 m²-es lakás fűtése különböző módszerekkel egy fűtési szezonon át (október–április, ~210 nap, napi 8 óra fűtés).
+Vegyünk egy jól szigetelt, 50 m²-es lakást, amelynek egy fűtési idényben **6720 kWh hő** kell (4 kW, napi 8 óra, 210 nap). A bruttó lakossági árak 2026 végén, az egyetemes szolgáltatásban:
 
-**Szükséges hőteljesítmény:** ~4 kW (jól szigetelt lakás)
+- **Áram:** évi 2523 kWh-ig kb. 36 Ft/kWh, felette 70,1 Ft/kWh
+- **H tarifa:** kb. 23 Ft/kWh október 15. és április 15. között
+- **Gáz:** a kedvezményes sávban 2,9 Ft/MJ, vagyis kb. 10,4 Ft/kWh
 
-### 1. Gázkazán (kondenzációs)
-
-- Hatásfok: ~95%
-- Gázfogyasztás: 4 kW / 10,5 kWh/m³ × 8 h × 210 nap / 0,95 = ~675 m³
-- Gázár (2025): ~200 Ft/m³ (kedvezményes háztartási ár)
-- **Éves fűtési cost: ~135 000 Ft**
-
-### 2. Elektromos konvektor / villanyhősugárzó
-
-- Hatásfok: 100% (de 1:1 átalakítás)
-- Fogyasztás: 4 kW × 8 h × 210 nap = 6 720 kWh
-- Villanydíj: 90 Ft/kWh
-- **Éves fűtési cost: ~605 000 Ft** ← extrém drága!
-
-### 3. Inverteres klíma (COP = 3,0 átlagosan)
-
-- Fogyasztás: 4 kW / 3,0 COP × 8 h × 210 nap = 2 240 kWh
-- Villanydíj: 90 Ft/kWh
-- **Éves fűtési cost: ~202 000 Ft**
-
-### 4. Inverteres klíma + H tarifa éjszakai fűtéssel (COP = 3,0, éjszakai ár: 55 Ft/kWh)
-
-- Fogyasztás: 2 240 kWh
-- **Éves fűtési cost: ~123 000 Ft** ← olcsóbb, mint a gáz!
-
-## Összehasonlítás táblázatban
-
-| Fűtési mód | Éves cost (50 m²) | Megjegyzés |
+| Fűtési mód | Szükséges energia | Költség egy idényre |
 |---|---|---|
-| Gázkazán | ~135 000 Ft | Rezsicsökkentett ár |
-| Elektromos konvektor | ~605 000 Ft | Rendkívül drága |
-| Klíma normál tarifán | ~202 000 Ft | Napközbeni villanydíj |
-| Klíma + H tarifa | ~123 000 Ft | Éjszakai olcsó áram |
+| Klíma, H tarifával (SCOP 4) | 1680 kWh áram | kb. 39 000 Ft |
+| Klíma, kedvezményes áramsávban (SCOP 4) | 1680 kWh áram | kb. 60 000 Ft |
+| Gázkazán (95% hatásfok), kedvezményes sávban | 7074 kWh gáz | kb. 74 000 Ft |
+| Klíma, a kedvezményes sáv felett (SCOP 4) | 1680 kWh áram | kb. 118 000 Ft |
+| Elektromos konvektor, a sáv felett | 6720 kWh áram | kb. 471 000 Ft |
+
+Az alapdíjakat és a beruházást nem számoltuk bele. A táblázatból három dolog látszik:
+
+1. **A H tarifa a legolcsóbb**, de külön mért áramkör és legalább 3,4-es SCOP kell hozzá. A feltételeket itt írtuk le: [H tarifa klímához](/tudastar/h-tarifa-geo-tarifa-klima).
+2. **Közös mérőn a keret dönt.** A háztartás többi fogyasztása is a 2523 kWh-ba számít, ezért a klímás fűtés egy része könnyen a drágább sávba kerül. Ilyenkor a kedvezményes gáz olcsóbb lehet.
+3. **A konvektor minden esetben drágább a klímánál**, mert 1 kWh áramból csak 1 kWh hőt ad.
 
 ## Mikor nem ajánlott klímával fűteni?
 
@@ -82,11 +65,13 @@ Ha a klímát elsődleges fűtési forrásként kívánja használni:
 
 1. **Megfelelő teljesítmény:** a fűtési teljesítmény legyen elegendő a legkeservesebb téli napokra is
 2. **„All Weather" modell:** –20°C-ig biztosan működjön
-3. **Programozhatóság:** timer és wifi-vezérlés a H tarifa kiaknázásához
+3. **Programozhatóság:** időzítő és wifi-vezérlés, hogy távolról is indíthassa a fűtést
 4. **Karbantartás:** évente szervizelve a hatékonyság megmarad
 
 ## Összefoglalás
 
-A klímával való fűtés 2025-ben **reális és gazdaságos alternatíva** – különösen, ha H tarifás éjszakai fűtéssel kombinálja. Az elektromos konvektorhoz képest 3x olcsóbb, a gázfűtéssel közel azonos, de szükség esetén akár annál is gazdaságosabb.
+A klímás fűtés **H tarifával a legolcsóbb**, a kedvezményes áramsávban pedig a gázzal is felveszi a versenyt. A keret felett viszont a kedvezményes gáz az olcsóbb. Azt, hogy Önnél melyik eset áll fenn, az éves villanyszámla és a lakás szigetelése mutatja meg.
 
-Ha érdekli, hogy az Ön lakásában mennyibe kerülne a klímás fűtés, hívjon minket ingyenes helyszíni felmérésre: **+36 20 339 4164**.
+Ha érdekli, az Ön lakásában mennyibe kerülne a klímás fűtés, hívjon minket ingyenes helyszíni felmérésre: **+36 20 339 4164**.
+
+**Források:** [Klímahome: árak az MVM Next díjtáblái alapján](https://klimahome.hu/futes-inverteres-klimaval-vagy-gazzal.html), [MVM tájékoztató a H tarifáról](https://mvmemaszhalozat.hu/elmu/file/downloadfile?id=c5889a11-8ac6-4908-b00c-088af0a2309f). Az árakat 2026. december 30-án néztük meg.

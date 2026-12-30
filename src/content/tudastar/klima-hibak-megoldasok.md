@@ -24,9 +24,11 @@ keywords: ["klíma nem hűt", "klíma hiba", "klíma meghibásodás javítás"]
 2. Győződjön meg, hogy a klíma hűtés üzemmódban van (nem fűtés, nem csak ventillátor)
 3. Ellenőrizze a kültéri egységet: nincs-e eltömve növényzettel, nincs-e közvetlenül fal mellé szorítva
 
-Ha ezek rendben vannak, valószínűleg hűtőközeg-töltés szükséges – ehhez hívjon szakembert.
+Ha ezek rendben vannak, valószínűleg szivárog a hűtőközeg. Ilyenkor [szivárgáskeresés és klímatöltés](/szolgaltatasok/klima-toltes) kell, ehhez hívjon szakembert.
 
 ## 2. A klíma csöpög belülről
+
+A helyes elvezetésről külön cikkünk van: [klíma kondenzvíz elvezetése](/tudastar/klima-kondenzviz-elvezetes).
 
 **Lehetséges okok:**
 - **Eltömött kondenzlefolyó** – a leggyakoribb ok. A szennyeződés, penész és algák eltömhetik a lefolyócsövet.

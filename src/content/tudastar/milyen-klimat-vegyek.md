@@ -62,6 +62,8 @@ A Toshiba kiváló kompromisszum a Fisher és a Fujitsu között. Stabil minős�
 
 ### Daikin – A prémium kategória csúcsa
 
+Részletek: [Daikin klíma modellek és árak](/keszulekek/daikin-klima).
+
 A Daikin a világ legnagyobb klímagyártója és a prémium szegmens vezető márkája. Egyedülálló technológiák, kiemelkedő energiahatékonyság és a leghosszabb garancia jellemzi.
 
 **Ajánlott:** prémium igényekre, allergiásoknak, azoknak, akik a leghosszabb élettartamot keresik.
@@ -70,9 +72,9 @@ A Daikin a világ legnagyobb klímagyártója és a prémium szegmens vezető m�
 
 **Split klíma:** egy kültéri egység – egy beltéri egység. Ez a legelterjedtebb megoldás.
 
-**Multi-split klíma:** egy kültéri egység – több (2–5) beltéri egység. Ideális, ha több szobát szeretne egyszerre klímázni. A kültéri egység hangosabb és drágább, de összességében gazdaságosabb, mint több különálló split.
+**Multi-split klíma:** egy kültéri egység – több (2–5) beltéri egység. Ideális, ha több szobát szeretne egyszerre klímázni. Egy kültéri egységnek kell helyet találni, viszont ha az elromlik, minden szoba leáll.
 
-**Hüvelykujjszabály:** ha 2 vagy több szobába kell klíma, a multi-split általában jobb választás.
+**Hüvelykujjszabály:** ha csak egy kültéri egységnek van helye, a [multi-split](/szolgaltatasok/multi-split-klima) a jó választás. Ha többnek is, két külön gép sokszor olcsóbb.
 
 ## 5. Mire figyeljen még a vásárlásnál?
 

@@ -5,7 +5,7 @@ export const topics: Record<string, Topic> = {
   csaladi: {
     title: 'Családi ház: egy erős gép vagy több kisebb?',
     text: 'Egyetlen nagy klíma a nappaliban ritkán hűti le a hálószobákat is, mert a hideg levegő nem fordul be a folyosóra. Két-három helyiségnél a multisplit egy kültéri egységgel dolgozik, külön gépekkel viszont az egyik hibája nem állítja le a többit. Az ajánlatban mindkét változatot kiszámoljuk, ha a ház adottságai engedik.',
-    link: ['Klíma telepítés menete és árai', '/szolgaltatasok/klima-telepites'],
+    link: ['Multi split vagy külön klímák? Összehasonlítás és árak', '/szolgaltatasok/multi-split-klima'],
   },
   futes: {
     title: 'Ha fűteni is szeretne a klímával',

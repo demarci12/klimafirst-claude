@@ -1,82 +1,99 @@
 ---
-title: "H Tarifa és GEO Tarifa Klímához – Hogyan Spóroljon az Áramszámlán?"
-description: "Az éjszakai H tarifa és a GEO tarifa jelentősen csökkenti a klíma üzemeltetési költségét. Útmutató a kedvezményes áramtarifák kihasználásához."
+title: "H tarifa klímához: kinek jár, mennyibe kerül, hogyan igényelje?"
+description: "H tarifa klímára: október 15. és április 15. között egész nap kedvezményes áram, ha a gép SCOP értéke legalább 3,4. Feltételek, árak, igénylés lépésenként."
 pubDate: 2025-01-30
+updatedDate: 2026-12-30
 author: "Juhász Balázs"
-tags: ["tarifa", "energia", "spórolás", "elektromosság"]
+tags: ["tarifa", "energia", "spórolás", "fűtés"]
 image: "/images/blog/h-tarifa-klima.jpg"
-imageAlt: "Klíma üzemeltetési költség kalkuláció"
-keywords: ["H tarifa klíma", "GEO tarifa", "klíma áramfogyasztás díja"]
+imageAlt: "Kültéri klímaegység cseréptetőn"
+keywords: ["H tarifa klíma", "H tarifa feltételei", "H tarifa igénylés", "GEO tarifa"]
 ---
 
-Sokan nem tudnak arról, hogy a megfelelő áramtarifa kiválasztásával jelentősen csökkenthetik klímájuk üzemeltetési költségét. A Magyarországon elérhető kedvezményes tarifák – különösen a H tarifa és a GEO tarifa – klímával kombinálva évi tíz-húszezer forintos megtakarítást is hozhatnak. Ebben a cikkben elmagyarázzuk, hogyan működnek ezek a tarifák.
+A H tarifa a hőszivattyúk kedvezményes áramdíja. **Október 15. és április 15. között egész nap érvényes**, nem csak éjszaka. Inverteres split klímára is igényelhető, ha a gép SCOP értéke legalább 3,4, és külön mért áramkörre van fixen bekötve.
+
+*A cikk korábbi változata tévesen éjszakai tarifaként írta le a H tarifát. 2026. december 30-án javítottuk.*
 
 ## Mi az a H tarifa?
 
-A **H tarifa** (más nevén „hőszivattyú tarifa" vagy „éjszakai tarifa") egy kedvezményes áramtarifa, amelyet azok vehetnek igénybe, akik hőszivattyút, elektromos fűtést vagy más nagytéljesítményű háztartási gépet üzemeltetnek. A tarifa lényege, hogy az **éjszakai áramfogyasztásra** (általában 22:00–06:00 között) jelentősen kedvezőbb egységárat kínál.
+A H tarifa idényjellegű díjszabás hőszivattyús és megújuló energiát hasznosító fűtéshez. A levegő–levegő hőszivattyú, vagyis a fűteni is tudó split klíma is ide tartozik.
 
-### Hogyan működik?
+- **Mikor érvényes:** október 15-től április 15-ig, a nap minden órájában azonos áron.
+- **Mi történik nyáron:** a külön mért áramkör fogyasztását az A1 árszabás szerint számolják el, így a hűtés nem kedvezményes.
+- **Mi a helyzet a 2523 kWh-s kerettel:** a fűtési idényben H áron elszámolt áram nem fogyasztja az éves kedvezményes keretet.
 
-A H tarifa esetén az áramszolgáltató kétkulcsos mérést alkalmaz:
-- **Csúcsidős áram** (nappal): magasabb egységár
-- **Völgyidős áram** (éjszaka): kedvezményes, akár 30–40%-kal olcsóbb egységár
+## Kinek jár? A feltételek
 
-Ahhoz, hogy H tarifán legyünk, **külön mérőóra** szükséges – ezt az áramszolgáltató telepíti (általában díjmentesen vagy kis egyszeri díjért).
+1. A klíma **SCOP értéke legalább 3,4** az átlagos (mérsékelt) éghajlati övre. Ezt az adatlapon és az energiacímkén találja.
+2. A gép **külön mért áramkörön** van, saját, kéttarifás mérővel.
+3. A bekötés **fix**, tehát nem konnektorba dugott készülékről van szó.
+4. A külön mért körön csak a hőszivattyú és a működéséhez szükséges eszközök vannak.
 
-## Mi az a GEO tarifa?
+Fűtőpanelre, infrapanelre, villanybojlerre és elektromos kazánra a H tarifa **nem** jár.
 
-A **GEO tarifa** speciálisan hőszivattyús berendezésekre (geotermikus hőszivattyú, levegő-víz hőszivattyú) kialakított kedvezményes tarifa. Ebben az esetben a kedvezményes ár általában **a nap 24 órájában** érvényes – nem csak éjszaka –, viszont a berendezés teljesítményének el kell érnie egy minimális értéket (általában 1,5–2 kW hőteljesítmény).
+## Mennyibe kerül a H tarifás áram?
 
-A modern inverteres split klímák **levegő-levegő hőszivattyúként** is minősíthetők, ami azt jelenti, hogy egyes esetekben GEO tarifa igénybevételére is jogosultságot adhatnak.
+2026 végén, az egyetemes szolgáltatásban ezek a bruttó lakossági árak:
 
-## Mennyit lehet spórolni?
+| Árszabás | Ár kWh-nként |
+|---|---|
+| H tarifa, fűtési idényben | 22,68–23,52 Ft (elosztótól függ) |
+| A1, évi 2523 kWh-ig | kb. 36 Ft |
+| A1, 2523 kWh felett | 70,1 Ft |
 
-Nézzük meg egy konkrét példán:
+Az árak változhatnak, ezért igénylés előtt nézze meg a szolgáltató aktuális díjtábláját.
 
-**Feltételezések:**
-- 2,5 kW-os inverteres klíma, fűtési COP: 3,5
-- Napi 6 óra fűtési üzemelés, 5 hónapon át (október–február)
-- Napközbeni árszint: 90 Ft/kWh
-- H tarifa éjszakai árszint: 55 Ft/kWh
+## Mennyit lehet vele spórolni?
 
-**Normál tarifán:**
-- Éves fogyasztás: ~2,5 kW / 3,5 COP × 6 h × 150 nap = ~643 kWh
-- Éves költség: 643 kWh × 90 Ft = **57 870 Ft**
+Vegyünk egy helyiséget, amelynek egy fűtési idényben 4000 kWh hő kell, és egy 4-es SCOP értékű klímát. A gép ehhez nagyjából 1000 kWh áramot használ.
 
-**H tarifa éjszakai üzemeltetéssel (teljes éjszaka programozva):**
-- Éves fogyasztás: ugyanannyi (~643 kWh), de éjszaka fogyasztva
-- Éves költség: 643 kWh × 55 Ft = **35 365 Ft**
-- **Megtakarítás: ~22 500 Ft/év**
+| Elszámolás | 1000 kWh ára |
+|---|---|
+| H tarifa (23 Ft) | 23 000 Ft |
+| A1 a kedvezményes kereten belül (36 Ft) | 36 000 Ft |
+| A1 a keret felett (70,1 Ft) | 70 100 Ft |
 
-Ez csupán egyetlen klímára vonatkozó számítás. Ha multi-split rendszere van, a megtakarítás arányosan több.
+A különbség tehát 13 000 és 47 000 Ft között van idényenként. Minél többet fűt klímával, annál többet számít. A valós fogyasztás a szigeteléstől, a beállított hőfoktól és az időjárástól is függ.
 
-## A programozhatóság szerepe
+## Mikor nem éri meg?
 
-A H tarifa teljes értékű kihasználásához elengedhetetlen a **programozható termosztát** vagy az okos (wifi-s) klíma. Ha a klíma éjszaka 3–4 fokkal alacsonyabb hőmérsékletre fűt elő, az épület hőtömege reggelig megtartja a hőt.
+A külön mérőhely kialakítása villanyszerelői munka, és pénzbe kerül. Ha a klímával csak ősszel és tavasszal fűt rá néhány napot, a beruházás lassan térül meg. Kérjen árat a mérőhelyre, és hasonlítsa össze a fenti számokkal.
 
-**Praktikus beállítás télen:**
-- 22:00–06:00: klíma 22°C-ra fűt (H tarifa, olcsó áram)
-- 06:00–22:00: klíma 19°C-on tartja (de alig kell dolgoznia, mert a fal felhalmozta a hőt)
+## Mi a különbség a H és a B GEO tarifa között?
 
-## Hogyan igényelheti a H tarifát?
+A B GEO egy másik hőszivattyús árszabás. A kettő **kizárja egymást**, ugyanarra a gépre csak az egyiket lehet választani. Ha a B GEO is szóba jön Önnél, az elosztó mondja meg, melyik érhető el és melyik kedvezőbb.
 
-1. Vegye fel a kapcsolatot áramszolgáltatójával (pl. E.ON, NKM Energia, ELMÜ-ÉMÁSZ)
-2. Töltse ki a tarifa-váltási kérelmet
-3. Az áramszolgáltató kétkulcsos mérőt telepít (ez néhány hét)
-4. A tarifa az óracsere után lép életbe
+## Hogyan igényelje? Lépésről lépésre
 
-**Fontos:** a kétkulcsos mérő telepítésének egyszeri költsége van, és a kettős kábellel rendelkező mérőóra-szekrény is szükséges – ellenőrizze előre.
+1. **Nézze meg a klíma SCOP értékét.** Új gépnél ezt még vásárlás előtt tegye meg, és kérdezze meg az elosztót, elfogadja-e az adott típust.
+2. **Hívjon regisztrált villanyszerelőt.** A külön áramkört és a mérőhelyet csak ő alakíthatja ki.
+3. **Adja be az igénybejelentést** a területi elosztóhoz a hőszivattyús nyilatkozattal vagy betétlappal. Kell hozzá a gép típusa, villamos és fűtési teljesítménye, valamint a SCOP értéke.
+4. **Az elosztó felszereli a mérőt.** Onnantól a fűtési idényben H áron számolnak el.
 
-## A klíma és a napelemes rendszer kombinációja
+Mi a klíma adatlapjával és a készülék adataival tudunk segíteni. A villanyszerelői munkát és az elosztói ügyintézést külön kell intézni.
 
-Ha napelemes rendszere is van, a klíma és a napelemek kombinálása a leghatékonyabb megoldás. Napközben a napelem termeli az áramot, a klíma azt fogyasztja el – szinte ingyen. Télen a H tarifa éjszakai olcsó áramát hasznosítja.
+## Kell hozzá időzítés vagy éjszakai fűtés?
 
-## Összefoglalás
+Nem. Az ár a nap minden órájában ugyanaz, ezért nem érdemes éjszakára előfűteni. Az inverteres klíma egyenletes, alacsony fokozaton a leghatékonyabb: állítson be 20–22 °C-ot, és hagyja dolgozni.
 
-A H tarifa és a GEO tarifa komoly megtakarítást hozhat klímával kombinálva. A legfontosabb lépések:
+## Gyakori kérdések
 
-1. Kérjen kétkulcsos mérőt az áramszolgáltatótól
-2. Válasszon programozható vagy wifi-s klímát
-3. Programozza a fűtést az éjszakai olcsó tarifás időszakra
+### Kérhetek H tarifát a már felszerelt klímámra?
 
-Ha segítségre van szüksége a megfelelő klíma kiválasztásában vagy a programozásban, hívjon minket: **+36 20 339 4164**.
+Igen, ha a SCOP értéke eléri a 3,4-et, és a gép átköthető külön mért, fix áramkörre.
+
+### Lakásban is lehet H tarifa?
+
+Elvileg igen, de a külön mérőnek helyet kell találni a mérőszekrényben vagy a lépcsőházban. Társasházban ezt előre egyeztesse a közös képviselővel és a villanyszerelővel.
+
+### Napelem mellett is kérhető?
+
+Ez az elszámolási módtól függ, ezért kérdezze meg az elosztót, mielőtt átalakíttatja a mérőhelyet.
+
+## Olvasson tovább
+
+- [Megéri klímával fűteni? Számok és valóság](/tudastar/futes-klimaval-gazdasagos-e)
+- [Fűtésre alkalmas klíma telepítése](/szolgaltatasok/futes-klimaval)
+- [Gree klíma: modellek és fűtési adatok](/keszulekek/gree-klima)
+
+**Források:** [MVM tájékoztató a H tarifáról](https://mvmemaszhalozat.hu/elmu/file/downloadfile?id=c5889a11-8ac6-4908-b00c-088af0a2309f), [Daikin Magyarország: H-tarifa](https://daikin.hu/hu_hu/lakossagi/szolgaltatasok/h-tarifa.html), [Klímahome: árak az MVM Next díjtáblái alapján](https://klimahome.hu/futes-inverteres-klimaval-vagy-gazzal.html). Az árakat 2026. december 30-án néztük meg.
